@@ -1,0 +1,255 @@
+SOURCE: BSH Hausgeraete Gruppe (Bosch group) - Overview 8D Problem Solving for Suppliers, V1.1, August 2021 (source: Bosch Booklet 16)
+URL: https://media3.bsh-group.com/Documents/25319795_Overview_ProblemSolving_with_8D_EN-v1.pdf
+RETRIEVED: 2026-12-21 (text extracted from the PDF with pypdf; relevant pages only)
+NOTE: copyrighted supplier document; excerpt kept for verification of quotes only, do not republish
+=== PAGE 1 ===
+BSH Hausgeräte Gruppe
+August 2021
+Overview 8D Problem Solving for Suppliers
+Source: Bosch Booklet 16
+V1.1
+
+
+=== PAGE 4 ===
+Aug 2021 Overview PS with 8D for suppliers
+Define responsibilities
+2. Problem Solving with 8D procedure for suppliers
+Page 4
+The scope may 
+vary depending 
+on complexity of 
+the topic.
+BSH reaction rule:
+2 – 14 – 60 – 90* days
+Use only
+with BSH agreed
+8D-Report template
+e.g. from IQOS
+Funnel model
+Problem solving funnel
+Bosch Booklet 16, page 7-8
+*BSH reaction rule defined in the supplier contract applies to faulty parts which are caused by suppliers. Days in D8 can deviate and need to be agreed with BSH!
+Apply D1 to D3 automatically at once, in particular D3
+2 days
+14 days 60 days
+90* days
+D1:
+D5: D6: D7:D4:
+D3:
+D8:
+D2:
+2 days
+14 days 60 days
+90* days
+Problem solving team
+Problem description
+Containment actions
+Cause and 
+effect analysis
+Define
+Corrective
+actions
+Implement
+Corrective
+actions
+Establish
+preventive
+actions
+Final
+meeting
+
+=== PAGE 8 ===
+Aug 2021 Overview PS with 8D for suppliers
+Page 8
+2.    Problem Solving with 8D procedure for suppliers
+D3: Containment actions - customer protection
+Determine the most suitable containment actions 
+ Safeguard the situation by defining containment actions directly on the customer’s premises, 
+in transport, in warehouse, in order to prevent a reoccurrence of the problem at the customer, e.g.
+• Lots on hold/ sorting manufactured products 
+• Incoming inspection for delivered products
+• Appropriate identification of sorted lots
+ Containment actions must be documented; often they bear no relation to the cause of the problem 
+ Assess the effectiveness of the measures and of possible unrequested side effects before 
+implementation
+ Take all (potential) products into consideration
+ Forwarding information to other BSH factories
+Activities
+Challenge
+BSH reaction rule
+After 2 Days:
+Status of defined 
+containment actions
+GOAL:  instant information and support to the customer, implemented containment actions including documentation
+Containment actions Bosch 
+Booklet 16, page 53
+
+
+=== PAGE 10 ===
+Aug 2021 Overview PS with 8D for suppliers
+Page 10
+2.    Problem Solving with 8D procedure for suppliers
+D4: Cause and effect analysis
+ Identify relevant functions, cause and effect relationships through 
+fundamental considerations, sketches, flow charts (physical, 
+chemical, technical, …) and compare target and actual state.
+ Derive all possible causes from these considerations.
+ Think in all directions (inside and outside of the object; 5 or 7 M) 
+for possible causes and consider stress & strength of the object
+ Apply “5xWhy" questioning technique to determine and verify the 
+causal functional relation  the technical root cause (TRC).
+ Provide a risk assessment to estimate customer risk. It includes: 
+A) estimation whether, how many failures to be expected; B) gravity 
+of the outcome, depends on severity and probability; C) hazard 
+possible health/safety effect on the customer
+ Identify the managerial root causes (MRC) which causes the 
+technical root cause (extended 5xWhy). 
+Activities
+Challenge Determine technical and managerial root cause (TRC & MRC)
+BSH reaction rule
+After 14 Days:
+Status of TRC and MRC for occurrence 
+and non-detection
+GOAL: technical and managerial root cause is confirmed
+
+
+=== PAGE 11 ===
+Aug 2021 Overview PS with 8D for suppliers
+2.    Problem Solving with 8D procedure for suppliers
+D4: Cause and effect analysis
+TRC and MRC for Occurrence and Non-Detection
+Page 11
+GOAL: TRCs, MRCs for occurrence and non-detection determined
+OCCURRENCE
+ NON-DETECTION
+Why has the problem occurred? Why has not the problem been detected earlier? 
+Technical Root Cause(s)TRC
+Managerial Root Cause(s)MRC
+technical / physical /chemical 
+responsible for the occurrence of 
+the problem
+conditions in the management 
+system, in the business process 
+or in the company organization
+that are responsible for the 
+occurrence of the problem 
+Technical Root Cause(s)TRC
+Managerial Root Cause(s)MRC
+technical / physical /chemical 
+responsible for the non-
+detection of the problem
+conditions in the management 
+system, in the business process or 
+in the company organization that 
+are responsible for the for the 
+non-detection of the problem
+Managerial Root Cause: 
+Systemic root cause and 
+leadership root cause
+Technical Root Cause: 
+Interaction of causing
+conditions
+
+=== PAGE 13 ===
+Aug 2021 Overview PS with 8D for suppliers
+Page 13
+2.    Problem Solving with 8D procedure for suppliers
+D5: Defining corrective actions and proving effectiveness
+ Define potential corrective actions to eliminate the root causes (occurrence & non-detection; TRC & 
+MRC)
+ Consider all corrective actions that can eliminate the problem 
+ Perform theoretical (e.g. DRBFM, FMEA) and/or practical examination of the measures, in order to 
+prove the effectiveness and prevent unexpected secondary effects  Don’t create new problems!
+ Determine and confirm “optimum" corrective action(s) 
+ Determine and release an action plan with introduction timing and responsibilities (e.g. customer 
+agreement)
+ Ask “Why is the defined measure effective?
+Activities
+Challenge Develop and evaluate "optimum" corrective actions for technical and managerial root cause(s)
+GOAL: Corrective actions with effectiveness evidence
+BSH reaction rule
+After 60 Days:
+Detailed report with defined 
+corrective actions
+Defining corrective actions
+Bosch Booklet 16, page 54
+If it´s not possible to prove effectiveness, the definition of the root causes and/or the 
+corrective actions are wrong. Step D4 and D5 have to be repeated.
+
+
+=== PAGE 14 ===
+Aug 2021 Overview PS with 8D for suppliers
+Page 14
+2.    Problem Solving with 8D procedure for suppliers
+D6: Implementing corrective actions and tracking effectiveness
+ Implement previously selected Corrective Actions
+ Validate effectiveness after implementing and ensure that there are no 
+negative consequences, e.g. monitor process internally as well as the 
+process at the customer.
+ Document results
+ Decide about continuing containment actions internally and at the customer.
+ Removal of the containment actions after implementation and after 
+proving effectiveness of the corrective actions if agreement with customer 
+done
+Activities
+Challenge Implement action plan to introduce corrective actions for technical and managerial root cause(s).
+GOAL: Corrective Actions with confirmed effectiveness are established. Containment Actions from D3 are removed
+Actual = Target
+Implementing corrective actions
+Bosch Booklet 16, page 55
+
+
+=== PAGE 15 ===
+Aug 2021 Overview PS with 8D for suppliers
+Page 15
+2.    Problem Solving with 8D procedure for suppliers
+D7: Establishing preventive actions
+Activities
+Challenge Establish preventative actions to avoid occurrence of comparable problems in other business or production 
+processes and products 
+ Ensure there is no risk of reoccurrence by adapting the monitoring systems for the processes and 
+all affected procedural guidelines. 
+(e.g. update FMEA, Control Plan, drawings, inspection plans, procedures, test and work 
+instructions, design rules, trainings)
+ Transfer acquired experience via Lessons Learned to other/comparable products, processes, 
+production sites and divisions:
+ Are other customers affected?
+ Will further problems be caused as a result of this problem?
+ Does the knowledge gained allow other potential defects to be identified and prevented?
+GOAL: Updated standards (QM-system, work instr.) are released, Experiences exchanged (Lessons-Learned)
+Preventive actions Bosch 
+Booklet 16, page 55
+1Lessons Learned Bosch 
+Booklet 16, page 40-42
+
+
+=== PAGE 16 ===
+Aug 2021 Overview PS with 8D for suppliers
+Page 16
+2.    Problem Solving with 8D procedure for suppliers
+D8: Final meeting
+Activities
+Challenge Conduct final meeting of the 8D project team.
+Prerequisite: Completion of all steps D1 to D7 
+(all actions and their verification are finalized)!
+ Conduct a critical 8D evaluation of all steps and actions during 
+the concluding discussion, use BSH 8D Evaluation Sheet
+ “How often were the deadlines met?“
+ “How often were the targets achieved?“
+ “Which improvements can be helpful for future problem 
+solving processes?”
+ Documentation of the results
+ Signature and conclusion of 8D report by the customer and 
+the sponsor @supplier
+ Archive the completed 8D report
+GOAL: Evaluation D1 to D7 and conclusion of problem solving with agreement of the involved persons
+BSH reaction rule
+After 90* Days:
+Completion of problem solving 
+with 8D method
+Final meeting Bosch 
+Booklet 16, page 55
+Evaluation sheet
+Key Questions
+
+

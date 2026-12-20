@@ -1,0 +1,92 @@
+SOURCE: Elsmar Cove forum thread
+TITLE: Why do suppliers submit bad parts // Quality Incoming Inspection | Elsmar Cove Quality and Business Standards Discussions
+URL: https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/
+RETRIEVED: 2026-12-21 via Playwright (Cloudflare)
+PAGES: 2
+NOTE: quoted text from earlier posts is abbreviated as [QUOTED: ...]
+
+===== PAGE 1 (https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/) =====
+### scarpino | Registered | 2023-05-16T10:25:10-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700392
+Hello all,  I'd like to hear some new opinions as to why you think incoming inspection / supplier quality is necessary and why suppliers can't provide good - made to print parts all the time.  We've never had a formal quality department and I'm trying to develop some training and influence as to why it's necessary and common practice in manufacturing to have supplier quality.  My explanations never seem to be heard.  Thanks for the help! Working with machine shops on project based orders, "1-off's".
+
+### Dazzur | Involved In Discussions | 2023-05-16T10:36:27-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700394
+It's necessary because you want to find non conforming material (Poor quality product) before your customer does. This can lead to damaged reputation, financial loss, recalls etc. what ever really. Having a good inspection process alleviates this risk.
+
+That's the end goal really.
+
+Of course that's over simplifying, receiving  poor quality product from your supplier costs time & money by hindering your own manufacturing/purchasing/quality processes.  I'm sure some one here can provide a much much scholarly answer than me.
+
+### scarpino | Registered | 2023-05-16T10:39:17-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700395
+[QUOTED:  Dazzur said: It's necessary because you want to find non conforming material (Poor quality product) before your customer does. This can lead to damag ...]
+Thanks for your reply.  This is always my answer, but the people in my organization still argues the fact that suppliers should never have any defects.  So my question is how do I best respond to their "Why are they sending bad parts" differently that helps sell the need for quality?
+
+### Michael_M |  | 2023-05-16T10:40:26-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700396
+This is subjective and only from personal experience from things I have seen in the past (or thought myself when I was younger):
+  
+1. It's close enough, someone without authority decides to pass the discrepant part along.
+2. That is not an important dimension. Someone, not the engineer, 'knows' what the function of the part is.
+3. We have too much money invested, send it anyway.  Management does not want to make it again.
+4. Honest, actual mistake such as miss-reading a tool, device, or print incorrectly.
+
+Having in in-coming inspection department does not catch 100% of incoming issues however, it does allow you to catch some of the issues (if you have any).  Additionally, (IMO) if your vendor hears that you will not be inspecting incoming parts, human nature says 'go ahead' (similar to speeding, it's technically against the law but the majority of people do it).
+
+I don't know what country you are in, but these are thoughts from the United States.  You know the culture of your company, you however, don't know the culture of your vendors company.  Even with my negative seeming answers, I firmly believe 95% of employees want to do a good job.  You just need something to watch for the 5%.
+
+### Pancho | wikineer | 2023-05-16T10:45:08-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700398
+Doing away with inspections would be awesome.  I wish we could get there.
+
+Some suppliers are better than others, but we have yet to find one that never ships bad product.  We inspect every input for all characteristics that are critical to our quality.  Then we inspect during our processes and we inspect after processing.  Occasionally we get a part of a process running so well that we drop some inspections.  But, sadly, it is quite rare. 
+
+However, you don't need a "formal quality department" to inspect inputs. We try to make quality everyone's job. Your receiving personnel can inspect inputs if you provide them with the documents, tools and training.  Similarly, your process personnel can inspect WIP or finished.
+
+### scarpino | Registered | 2023-05-16T10:51:05-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700399
+[QUOTED:  Michael_M said: This is subjective and only from personal experience from things I have seen in the past (or thought myself when I was younger): 1. I ...]
+this is a great response, thank you.
+
+### scarpino | Registered | 2023-05-16T10:53:22-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700401
+[QUOTED:  Pancho said: Doing away with inspections would be awesome. I wish we could get there. Some suppliers are better than others, but we have yet to find  ...]
+THank you.  I don't think we need a specific department either, but often we never get certain parts inspected in time and only find discrepant material during the assembly process.  This is something I fight with every day.
+
+### Dazzur | Involved In Discussions | 2023-05-16T10:57:48-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700402
+[QUOTED:  scarpino said: Thanks for your reply. This is always my answer, but the people in my organization still argues the fact that suppliers should never h ...]
+Suppliers will always have defects, it is a fact of life, accept it. 
+What are your requirements to supplier review/approval? (if any) and what problems are actually arising as of right now as a consequence of poor supplier quality?
+
+you shouldn't be "selling" Quality, it should be something identified & recognised as determinantal to the success of an organisation, it sounds like your company has deep pockets and is not yet affecting their bottom line.
+
+### Golfman25 |  | 2023-05-16T11:13:30-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700404
+[QUOTED:  scarpino said: Thanks for your reply. This is always my answer, but the people in my organization still argues the fact that suppliers should never h ...]
+Define "bad" part.  Sure it's easy to say "not to print."  But for those of us who have been around a while, prints sometimes don't communicate everything.  Or they are made for one process and contain physical impossibilities for other processes.  We are frequently "retraining" our customer's newer inspection personnel on how their parts need to be checked.  
+
+We are dock to stock due to our track record.  They will spot check a certain number of receipts.
+
+### Mike S. | Happy to be Alive | 2023-05-16T15:36:28-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/#post-700410
+[QUOTED:  scarpino said: This is always my answer, but the people in my organization still argues the fact that suppliers should never have any defects. Click  ...]
+Yes, and no one should ever steal, or commit adultery, or assault anyone, or drink and drive, or ......
+
+I'll bet your company's customers get a bad part now and then.  What do those "people in your organization" think is the cause of that?
+
+Sure, we should all be trying to continually improve and work toward not needing any receiving inspection, and rarely certain companies can do it, and if you can, that's great.
+
+===== PAGE 2 (https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/page-2) =====
+### GStough |  | 2023-05-16T16:34:51-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/page-2#post-700412
+[QUOTED:  Mike S. said: Yes, and no one should ever steal, or commit adultery, or assault anyone, or drink and drive, or ...... I'll bet your company's custome ...]
+Exactly what I was going to say, Mike S.!
+
+### Johnnymo62 | USA Semiquincentennial | 2023-05-16T16:47:09-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/page-2#post-700414
+I often see suppliers with an ineffective Quality Management System sending parts that aren't acceptable.  They don't follow their own processes and controls.
+
+### outdoorsNW | Quite Involved in Discussions | 2023-05-16T18:37:44-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/page-2#post-700419
+Incoming inspection can catch mistakes where actions by your company are a significant factor.
+
+Sometimes you receive "bad" parts because there is more than one way to interpret the requirements.   The supplier misses the customer's interpretation the same way your design engineer missed the supplier's interpretation.  The supplier is sending what they believe to be correct.
+
+Or the requirement is listed in two places with different requirements and nobody until incoming inspection catches the problem.
+
+Another reason for incoming inspection is that your buyer messes up and sends the wrong print version and the supplier does not notice or is told by the buyer to build to the print sent.  A doc control mistake that is corrected before the parts are received can have the same result.
+
+### Ed-Zhang | Starting to get Involved | 2023-09-12T23:30:41-0400 | https://elsmar.com/elsmarqualityforum/threads/why-do-suppliers-submit-bad-parts-quality-incoming-inspection.86896/page-2#post-706194
+[QUOTED:  scarpino said: Thanks for your reply. This is always my answer, but the people in my organization still argues the fact that suppliers should never h ...]
+Why are they sending bad parts....... they don't want to do it on purpose, but it might happen when some incidence happened.
+just image you will have to catch a flight at morning, of course you don't want to miss it, but will you also set an alarm to remind you?
+sorry for my rust English

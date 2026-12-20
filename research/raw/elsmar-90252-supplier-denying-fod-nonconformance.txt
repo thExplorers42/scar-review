@@ -1,0 +1,153 @@
+SOURCE: Elsmar Cove forum thread
+TITLE: Supplier Denying FOD Nonconformance | Elsmar Cove Quality and Business Standards Discussions
+URL: https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/
+RETRIEVED: 2026-12-21 via Playwright (Cloudflare)
+PAGES: 3
+NOTE: quoted text from earlier posts is abbreviated as [QUOTED: ...]
+
+===== PAGE 1 (https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/) =====
+### magneto259 | Involved In Discussions | 2024-08-01T05:31:31-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718934
+Hello All,
+
+I am new to the supplier quality world and dealing with difficult suppliers has me tip toeing around while engaging in verbal judo with them. How would you guys deal with this scenario? We have a supplier that supplies complex machined parts. We received a lot of parts covered in FOD which is a clear violation of our cleanliness standard on the engineering drawing. Receiving inspection wrote them up, I processed the NCR and assigned responsibility to the supplier and initiated the corrective action. Their quality manager responded with he personally cleaned the parts prior to our source inspector buying off on them so there's no way the FOD got on the part in their facility. After talking to our onsite source inspector he noted he didn't see any FOD, but could have missed it and will be more diligent in the future. He did say, he performed the inspection approximately a month before we received the parts. I suspect they left the parts out for a unspecified amount of time, prior to packaging and the parts got contaminated. Now I have to try and prove that. I haven't told their quality manager I know the length of time between the source inspection and the receipt of the parts yet. I did ask them "What is your process for packaging after source inspection? Are they stored in a clean room/area prior to packaging?
+
+Any insight would be appreciated. Thanks in advance!
+
+### Mike S. | Happy to be Alive | 2024-08-01T08:15:11-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718937
+Not an unusual scenario.  I don't know the specifics, amount/type of FOD, etc.  buts sometimes it just isn't clear when/where something happened.  Did you send the supplier pictures as soon as you opened the boxes and saw the FOD?  Is there a history of good deliveries (no FOD)?  
+
+Sometimes in a case like this I try to remember that the end goal isn't that I'm proven right, it's that the problem doesn't reoccur, and that sometimes there is no way to prove anything and only God knows what happened, and he ain't telling.     I'll settle for supplier awareness and monitor for reoccurrence and close the issue.
+
+### magneto259 | Involved In Discussions | 2024-08-01T08:44:01-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718940
+Hello Mike, 
+I appreciate your reply. Yes, we immediately took pictures to document the finding. We have had numerous issues with this particular supplier. I don't want to burn them at the stake, I just want them to acknowledge the issue and lets work together to make sure it doesn't happen again. I'm going to talk with the supplier later today. I like your suggestion to just "settle for supplier awareness and monitor for reoccurrence". I was thinking of something along those lines to get them on the issue but not hit their supplier scorecard. I appreciate your insight. Thanks
+
+### optomist1 | A Sea of Statistics | 2024-08-01T08:51:46-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718941
+I am likely parroting others above, pictures, pictures and or video clips...such evidence is tough to refute....especially with cantankerous suppliers...
+
+hope this helps
+Optomist1
+
+### magneto259 | Involved In Discussions | 2024-08-01T09:04:20-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718945
+[QUOTED:  optomist1 said: I am likely parroting others above, pictures, pictures and or video clips...such evidence is tough to refute....especially with canta ...]
+Well they have the pictures we took and still said nope, we didn't do that. The QA manager told me he personally cleaned and packed them. This is where the war of words started. It was a month between our source inspection to when we received them. That is a plenty of time to get covered in debris in a place that does machining. I appreciate your response!
+
+### ScottK | Not out of the crisis | 2024-08-01T09:14:17-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718947
+In the past I ran into a situation where the bags that some parts were packaged in came with FOD in them.
+We had to change bag suppliers to one who would guarantee FOD free.
+
+I'd ask the supplier and source inspector if FOD free packaging is being used.
+
+### magneto259 | Involved In Discussions | 2024-08-01T09:22:11-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718950
+[QUOTED:  ScottK said: In the past I ran into a situation where the bags that some parts were packaged in came with FOD in them. We had to change bag suppliers ...]
+The gap is on us, our source inspector looked at them then they got packaged. We only look at the machined part, not the packaging operation. So, from the inspection to when we receive them is a mystery. The onsite inspector said they were clean when he looked at them and the company claims since he signed off on them as good its on us at that point. I appreciate your insight.
+
+### ScottK | Not out of the crisis | 2024-08-01T09:43:32-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718952
+[QUOTED:  magneto259 said: The gap is on us, our source inspector looked at them then they got packaged. We only look at the machined part, not the packaging o ...]
+I would still disagree with that quality manager.  They are still responsible for packaging unless your organization specifies the exact packaging material. How are the parts handled after this cleaning step and before they are packed?
+
+### Kronos147 |  | 2024-08-01T09:53:42-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718953
+Perhaps the two organizations could agree upon an additional source inspection of the packaging for the next few orders.
+
+### Golfman25 |  | 2024-08-01T09:59:58-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/#post-718954
+[QUOTED:  magneto259 said: Hello Mike, I appreciate your reply. Yes, we immediately took pictures to document the finding. We have had numerous issues with thi ...]
+But you really aren't working "together", are you?  Supplier says not us.  Your onsite inspector says he didn't see anything.  But yet your still trying to "pin" it on the supplier.  How about a different tact?  Work with them to monitor the parts from inspection, to packing, to shipping, to your place.  It is likely nobody's "fault" but something that just isn't getting addressed during that chain of custody.  Customers show us part all the time claiming we "sent them like that" when there is no freaking way we sent that part.   It is very frustrating.
+
+===== PAGE 2 (https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2) =====
+### magneto259 | Involved In Discussions | 2024-08-01T12:08:20-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-718963
+[QUOTED:  ScottK said: I would still disagree with that quality manager. They are still responsible for packaging unless your organization specifies the exact  ...]
+I agree as well. It calls out ASTM D-3951. Unfortunately, our source inspector doesn’t see the packaging process. They are carted away after inspection. I think this is where the contamination occurs. It’s a small facility and I think they are sitting the parts in the production area waiting to pack and ship.
+
+### magneto259 | Involved In Discussions | 2024-08-01T12:09:03-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-718964
+[QUOTED:  Kronos147 said: Perhaps the two organizations could agree upon an additional source inspection of the packaging for the next few orders. Click to exp ...]
+I agree we need the source inspector to do that as part of their inspection but we would need to do a product verification plan at this point to adjust what they are inspecting. I was thinking of something along the same lines though.
+
+### magneto259 | Involved In Discussions | 2024-08-01T12:19:12-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-718965
+[QUOTED:  Golfman25 said: But you really aren't working "together", are you? Supplier says not us. Your onsite inspector says he didn't see anything. But yet y ...]
+They claim they are immediately packaged in foam, wrapped in plastic, placed in a crate and packaging material between the individual parts. I agree we need to get our source inspector to view the entire process. We would have to create a plan to include the additional inspection steps. Its odd this lot of parts only had the FOD on one surface, all on the exact same surface. Looks like they sat in a manufacturing area for some time collecting the debris on that surface. It was a span of 4 weeks between the time the source inspector bought them off and when we received them. Its hard to work with them when they are not open to the fact that there is an issue.
+
+### Golfman25 |  | 2024-08-01T14:36:57-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-718975
+[QUOTED:  magneto259 said: They claim they are immediately packaged in foam, wrapped in plastic, placed in a crate and packaging material between the individua ...]
+Likewise it hard to work with a customer when they try to pin every issue on the supplier.  The QM said he cleaned and packed them.  How do you know for absolute certainty they didn't sit open at your place?  How do you know one of your guys isn't trying to cover his "mistake?"   My point is rather than pointing fingers, let them know you need their help in identifying possible contamination opportunities.  Kind of like walking thru a FMEA.  There will be 2 or 3 spots at their location.  And 2-3 spots at your location.  Find the hole and fix the glitch.  You'll catch more bees with honey, than vinegar.   Good luck.
+
+### Randy |  | 2024-08-01T18:42:37-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-718989
+Just ask them......"Would you be willing to get on an airplane with your garbage as is when it leaves your place?" This requires on a YES or NO.
+
+If this seems blunt, too bad, I've been on a couple aircraft that ended up having FODed junk in them and we ended up plowing dirt, banging around and holding on. Doesn't matter, fixed or rotary wing, it's not fun! Personally pi^^es me off when people blow off the seriousness of FOD especially in aviation, I've lost friends and colleagues because of it.
+
+### Jen Kirley | Quality and Auditing Expert | 2024-08-01T20:02:02-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-718990
+Lots of good comments on this.
+
+What do your requirements say? If cleanliness is one of the requirements, then clearly the supplier still has responsibility after the inspection is done: right up to the point of leaving on the truck.
+
+If it turns out that the source inspector should also do a product inspection, so be it: open a box just before shipment, look at a sample and check for cleanliness that meets your requirement. At this point the inspector can note the traceability and see how long the parts were staged where. The inspector can look around for how debris would land on the parts. Would they be staged near a vent, or next to a machine, etc. Can the inspector take pictures on hos phone and send them to you? Or maybe the supplier would prefer an audit. I am thinking not.
+
+So the QM says he personally cleans and packs these? That seems to me like work for someone besides the QM. Or maybe he doesn't do this for every single lot.
+
+I agree with @Golfman25: start with pictures, compare them to requirements, and ask for the supplier to partner with you to solve this problem so everyone can get back to  what they'd prefer doing: counting money.
+
+### magneto259 | Involved In Discussions | 2024-08-02T05:53:02-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-718996
+[QUOTED:  Golfman25 said: Likewise it hard to work with a customer when they try to pin every issue on the supplier. The QM said he cleaned and packed them. Ho ...]
+Good morning. I totally get what you are saying. When the parts in question came in the receiving dock they don't unwrap those parts, just verify quantity in the crate. From there, it goes approximately 50 feet to our receiving inspection area. At that point our inspectors will remove the parts and start their inspection. At no extended period of time (couple hours at best) will the parts remain out in the open for any contamination to collect. It is a warehouse setting but is extremely clean. This issue was noticed as soon as the part was touched. I have been in contact with the source inspector and he said they don't take them to shipping until he leaves the facility. It could be a war of words at this point as they said they "immediately take them to shipping after inspection" versus after he leaves the building. I tired to set up a phone call but they have yet to respond. Figuring out some potential points where they could have become contaminated is pretty much what I would like to see happen but their quality manager doesn't seem to receptive to work through it.
+
+### magneto259 | Involved In Discussions | 2024-08-02T05:58:28-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-718997
+[QUOTED:  Randy said: Just ask them......"Would you be willing to get on an airplane with your garbage as is when it leaves your place?" This requires on a YES ...]
+I totally agree. To some it may seem insignificant but the crud on this part will potentially damage the parts bolted onto this upstream.  I have heard about the general getting hit in the head with a flashlight when he flipped the sun visor down on a helicopter. He was not amused. I have read the analysis on a crash where a speck of cleaning media clogged an oil port on the engine of a helicopter and that's what brought it down and killed everyone. So yeah, FOD is a huge deal.
+
+### Golfman25 |  | 2024-08-02T08:56:36-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-719003
+[QUOTED:  magneto259 said: Good morning. I totally get what you are saying. When the parts in question came in the receiving dock they don't unwrap those parts ...]
+So what is on the Parts?  How do you know your guys aren’t misleading vs the supplier?  Heck, if you have a guy there, why not have him get involved And follow the parts further?   You may have to work up the chain if they QM isn’t responsive.
+
+### magneto259 | Involved In Discussions | 2024-08-02T11:09:01-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-2#post-719016
+I agree, this has been a good thread so far. This has been a valuable resource to toss ideas off of others in this role in the world.
+
+It states on the drawing finished parts shall be free of foreign debris. Suppliers we work with generally hang their hat on the “your source inspector signed off on it” as there is nothing we can say about it now. Unfortunately, we would have to put a PVP in place for the source inspector to do an “enhanced” inspection further that what he’s doing now. I will have to further probe as to what his requirements are. I believe at the moment, it’s just the part meets the print. I was thinking the same questions you were tossing out there. I’m not sure if he can take pictures but I can look into it.
+
+The QM said he wears multiple hats so I am just taking his word for it at this point.
+
+We did submit pictures with the nonconformance and corrective action.
+
+[QUOTED:  Jen Kirley said: Lots of good comments on this. What do your requirements say? If cleanliness is one of the requirements, then clearly the supplier s ...]
+
+===== PAGE 3 (https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3) =====
+### Jen Kirley | Quality and Auditing Expert | 2024-08-02T11:44:01-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719018
+Okay, it sounds like a PVP is a good next step, since the requirements are not 100% fulfilled at the current inspection step. It is disappointing, though not really surprising to hear the supplier is trying to duck the cleanliness responsibility.  Still, the source of the contaminants yet to be identified this is still in investigation.
+
+Can you do a supplier visit to have a look for yourself?
+
+### John Predmore |  | 2024-08-02T12:29:49-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719019
+What I gained from your situation is the product is source inspected before packaging and then the sealed cartons sit, typically for weeks, before shipped.  It has not been determined how or when FOD is introduced to the parts.  [In case any reader doesn't know the acronym, FOD is Foreign Object Debris.]
+
+One measure that could provide answers is to conduct what we used to call a Dock Audit.   Randomly sample a final-goods package out of the warehouse, open the box and inspect the condition of its contents, the morning before the product is shipped.   This special one-time audit is conducted by an internal auditor or senior quality staff of the supplier, or it could be a customer auditor, or it could be done by a third-party auditor depending on criticality and what your budget might be.  After the auditor documents the contents and condition, the contents are re-packaged by operations workers and sealed.  Then, if desired, the same package can be audited and compared upon arrival and opened on the customer's dock.
+
+### Johnnymo62 | USA Semiquincentennial | 2024-08-02T15:55:50-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719029
+[QUOTED:  John Predmore said: What I gained from your situation is the product is source inspected before packaging and then the sealed cartons sit, typically  ...]
+Back in the day, on an aircraft carrier the debris causes Foreign Object Damage to aircraft.  Thus anything that may cause damage was FOD.
+
+I think that your Source Inspector should be only inspecting parts by opening packages and then checking the parts coming out.
+
+### optomist1 | A Sea of Statistics | 2024-08-02T15:58:09-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719030
+A persistent FOD problem would seem to indicate other larger problems, escalate....
+
+### magneto259 | Involved In Discussions | 2024-08-02T19:37:15-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719031
+[QUOTED:  Golfman25 said: So what is on the Parts? How do you know your guys aren’t misleading vs the supplier? Heck, if you have a guy there, why not have him ...]
+It is a gritty black dust. To me it looks like a combination of dust and possible metal grindings. The source inspector said he will keep an eye out. They are not a high volume part. We build maybe 20 of these systems a year.
+
+### magneto259 | Involved In Discussions | 2024-08-02T19:38:36-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719032
+[QUOTED:  Jen Kirley said: Okay, it sounds like a PVP is a good next step, since the requirements are not 100% fulfilled at the current inspection step. It is  ...]
+I can’t as they are on the other side of the states and it’s not in my job description or I definitely would.
+
+### magneto259 | Involved In Discussions | 2024-08-02T19:45:11-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719033
+Well I had a candid call with the owner earlier. He doesn’t want a hit on his score card so I am going to work with him on it as long as he puts a plan together to look at the parts before leaving the building. I told him I’ll need objective evidence and an email send to me to file and repeat issues will definitely generate a corrective action. I appreciate all the helpful responses. This is a great resource for sure. Thanks everyone.
+
+### Golfman25 |  | 2024-08-02T20:34:43-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719034
+[QUOTED:  magneto259 said: It is a gritty black dust. To me it looks like a combination of dust and possible metal grindings. The source inspector said he will ...]
+Please tell me you use multiple parts per system.  20 pcs per yer — clean them and move forward.  My guess is the QM may have much larger issues to address.  The owner is going to look into it, but what if he doesn’t find anything?   Dust and metal fines don’t just fall out of the air.  Are you sure about your inspector?
+
+### magneto259 | Involved In Discussions | 2024-08-03T06:46:27-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-3#post-719035
+[QUOTED:  Golfman25 said: Please tell me you use multiple parts per system. 20 pcs per yer — clean them and move forward. My guess is the QM may have much larg ...]
+This is the base housing for an extremely complex and expensive system. We get quite a few parts from this supplier across multiple platforms. To me if they agreed to the PO requirements for FOD free then they should be held accountable. We have had multiple issues across multiple parts over the years. Anywhere from tolerance issues to part marking. When we issue a corrective action we insist it’s applied systemically across all parts. I totally agree they don’t fall out of the sky but I can’t get out to their site. As far as the inspector, at this point, all I can do it take him at his word.
+
+### Golfman25 |  | 2024-08-03T08:03:57-0400 | https://elsmar.com/elsmarqualityforum/threads/supplier-denying-fod-nonconformance.90252/page-4#post-719036
+[QUOTED:  magneto259 said: This is the base housing for an extremely complex and expensive system. We get quite a few parts from this supplier across multiple  ...]
+Let us know how it turns out.

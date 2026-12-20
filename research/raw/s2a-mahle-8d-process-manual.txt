@@ -1,0 +1,399 @@
+SOURCE: MAHLE Supplier Quality Assurance (SQA) - 8D Process: 8 Disciplines of Problem Solving (PDF created 2021-11-09)
+URL: https://www.mahle.com/media/global/purchasing/supplier-portal/8d-e-learning/manual_8d-process_en-ex.pdf
+RETRIEVED: 2026-12-21 (text extracted from the PDF with pypdf; relevant pages only)
+NOTE: copyrighted supplier document; excerpt kept for verification of quotes only, do not republish
+=== PAGE 1 ===
+ 
+ 
+Supplier Quality Assurance (SQA) 
+ 
+ 
+ 
+8D PROCESS 
+  8 DISCIPLINES OF PROBLEM 
+    SOLVING  
+  
+
+=== PAGE 5 ===
+8D Process 
+ 
+   
+Supplier Quality Assurance (SQA)  5 
+1-5-20 Rule 
+ 
+1-5-20 Rule: timeline for supplier feedback. 
+  
+1 1 day or 24 hours after receiving the complaint, the supplier has to define and 
+communicate containment actions (D1-D3). 
+5 Five working days after the request, the supplier has to define and communicate 
+a root cause analysis and corrective actions (D1-D5). 
+20 Twenty working days after the request, the supplier has to communicate the 
+implemented corrective actions and actions to prevent recurrence (D1-D8). 
+D1: Formation of a problem-solving team 
+Establish a cross functional team of people with different product/process skills and 
+knowledge. 
+Procedure 
+In this step the best possible problem-solving team is defined.   
+The problem-solving team should meet the following conditions: 
+▪ Cross functional   
+→ Members from various fields are nominated, for example from the areas of 
+production, quality, development, ...including Production, Quality, Engineering, etc. 
+ 
+▪ Team of experts   
+→  Members should have knowledge, experience, and Competence to… 
+… analyze the root cause 
+… define and implement corrective actions and 
+… monitor their effectiveness 
+ 
+▪ Team members should preferably be listed with function. 
+▪ The team leader is responsible for the correct execution of the 8 steps. 
+Results 
+Problem-solving team is defined. 
+ 
+ 
+ 
+ 
+ 
+ Moderator defined 
+ Cross-functional team with different skills & knowledge 
+ Communication is the key 
+ Required resources identified and approved by management champion 
+
+
+=== PAGE 8 ===
+8D Process 
+ 
+   
+Supplier Quality Assurance (SQA)  8 
+D3: Containment actions 
+Define and implement containment actions to isolate the problem from any customer 
+and avoid delivery and assembly of suspect parts. 
+Procedure 
+1 Containment is to protect the customer  
+2 Problem must be stopped everywhere (whole supply chain starting backwards from 
+customer to your internal processes). Suspect parts needs to be segregated and 
+quarantined.  
+3 Define interim containment actions in addition the regular process flow (what action: 
+100% inspection, sorting, rework, … of suspect parts) 
+▪ Containment actions are only sensible if they ensure that  
+no further defective parts come to the customer. Not all immediate actions are 
+measures within the meaning of step D3! 
+→ For example, it is not enough just to fix the error on your own production line. 
+Bad parts can then still reach the customer and be assembled. Better: e.g., 
+100% inspection, sorting checks, rework of suspicious parts, ... 
+▪ For each containment action responsibility and planned start date has to be 
+defined. The current status should be monitored. 
+4 Do a risk assessment to be careful of unwanted side-effects which can be caused 
+by the containment actions What could that be? 
+5 Collect data & monitor the status to verify the effectiveness (typical tools: 
+monitoring/run chart, MSA / Inspection instruction) using data and facts. 
+6 Define clean point → when are we sure to deliver good parts to the customer.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 3: Procedure 
+D3  
+• Protect MAHLE from receiving bad parts
+• Define clean point / break point / ...6
+• Verify the effectiveness5
+• Risk assessment4
+• Interim containment action (until D6) cannot solve the problem!3
+• Whole supply chain2
+•Protect the customer1
+
+
+=== PAGE 9 ===
+8D Process 
+ 
+   
+Supplier Quality Assurance (SQA)  9 
+ 
+D4: Root cause analysis 
+Determine, identify, and verify root causes (technical, quality assurance & PDP)  
+1.1 Application 
+After doing the problem description in D2 we have to follow up with the root cause 
+analysis in D4. 
+ Root cause types 
+To ensure that similar problems do not occur in the future, all levels of cause must be 
+considered. All potential sources of error must be considered! 
+We need to analyze the occurrence case & non-detection of: 
+▪ The Technical root cause explains the occurrence of the defect on the product.  
+▪ The Quality Assurance root cause explains why the defective product was not 
+detected and did escape to the customer. 
+▪ For deeper analysis we must consider failures in development phase (PDP) to 
+answer why the problem was not prevented. 
+→ This distinction must be considered when processing subsequent steps. Individual 
+analysis tools may have to be used several times depending on the necessity and 
+complexity and of the problems! 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 4: Root Cause Analysis 
+➔ The identified 
+technical root causes 
+are the starting points 
+for the systematic 
+consideration! 
+ 
+Customer Production Development 
+Product failure 
+effect 
+Problem description 
+Product failure 
+Root Cause Analysis 
+QUALITY ASSURANCE 
+Root Cause 
+TECHNICAL 
+Root Cause 
+PDP / System Root Cause 
+(Quality Assurance) 
+PDP / System Root Cause 
+(Technical) 
+Symptom 
+Problem 
+Why 
+produced? 
+Why not 
+detected? 
+ 
+Why not 
+prevented
+? 
+
+=== PAGE 13 ===
+8D Process 
+ 
+   
+Supplier Quality Assurance (SQA)  13 
+or confirm it as potential cause: Yes if bad part out of specification and standard ok. 
+                       No if nok part in specification and standard ok. 
+ Identify the root cause 
+1.2.3.1  5 Why Analysis 
+With the 5 Why Analysis the deeper causes of a problem are investigated in order to 
+identify the root cause. The method prevents initiated actions from addressing only 
+superficial symptoms, instead of the actual root causes, which would not effectively 
+prevent the problem from recurring. It is used for simple, clearly defined problems. 
+Procedure 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 8: 5 Why analysis 
+→ The number 5 is just a rule of thumb. Sometimes the root cause is already found 
+after 2-3 rounds of asking, “Why”; but sometimes, it must be asked more than 5 times. 
+→ The basic idea is to break down a problem by asking it repeatedly (usually 5x) about 
+the WHY so far that it can no longer be further broken down, so that it is brought to the 
+lowest common denominator, which ideally leads to the root causes actually sought. 
+Result: Root Cause is identified. 
+1. Define the problem clearly and unambiguously with the team.  
+2. Ask: Why (does the problem occur)?   
+3. After the answer, ask again: Why? 
+4. Repeat this process about 5 times 
+ 
+
+
+=== PAGE 15 ===
+8D Process 
+ 
+   
+Supplier Quality Assurance (SQA)  15 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 9: Example FTA 
+ 
+ Confirm root cause 
+Pick the safest, easiest, quickest, cheapest way to confirm the root cause by 
+▪ Reproducing the defect, turn the failure on/off, … 
+Switch on/off the root cause to show that the problem disappears 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+Different root cause types 
+ Verify and confirm each root cause using data and facts 
+ Identify the root causes systematically 
+Different tools depending on complexity 
+soup failed
+soup does 
+not taste 
+well
+cooking 
+time too 
+short
+timer 
+defect
+timer 
+setting 
+wrong
+power 
+breakdown
+too salty
+soup has 
+wrong 
+consistency
+too liquid too pasty
+X 
+ 
+X 
+ 
+X 
+ 
+X 
+ 
+X 
+ 
+X 
+ 
+
+=== PAGE 17 ===
+8D Process 
+ 
+   
+Supplier Quality Assurance (SQA)  17 
+D6: Implement corrective action 
+ 
+D6 is about the implementation and validation of the corrective actions. 
+Procedure 
+1.1 Implementation plan 
+To ensure a correct implementation an action plan with dates and responsibilities is 
+necessary. 
+1.2 Proof of effectiveness 
+After the implementation, the effectiveness of the implemented actions must be 
+checked: 
+➢ Quick check   →  provocation test 
+➢ Long term check  → process capability, failure analysis, … problem solved? 
+➢ Containment actions (D3) can be removed for effective corrective actions 
+1.3 Update standards 
+After check and validation of the effectiveness of the corrective actions, related 
+documents like work instruction or control plan need to be updated and operators need 
+to be trained to the new procedures.  
+→ In the automotive industry, only process improvement actions are valid as corrective 
+actions in the sense of the 8D process. Personnel measures such as reminders, 
+employee training or training are not considered to improve processes. 
+Result 
+The corrective actions are implemented and validated. 
+ 
+ 
+ 
+ 
+ 
+  
+ Follow up corrective action plan 
+ Confirm long-term effectiveness using data and facts. 
+ Withdraw containment action 
+ Update relate standards 
+
+
+=== PAGE 18 ===
+8D Process 
+ 
+   
+Supplier Quality Assurance (SQA)  18 
+D7: Take preventive action 
+Define and implement actions to prevent a recurrence of this failure in the future. 
+1.1 Update relevant documents 
+ 
+New standards to prevent recurrence should be updated or established, e.g. 
+▪ Drawing modified (internal / external drawing)  
+▪ FMEA's   
+▪ Control plan (generic)   
+▪ List Special Characteristics (product and process)  
+▪ Product standard (handbook, guideline, …)   
+▪ Process standard (handbook, guideline, …)   
+▪ Maintenance plan (preventive and predictive)  
+▪ Supplier Quality Assurance documentation  
+ 
+1.2 Share information 
+ Read across (Yokoten):  
+ 
+Transfer to products & processes which are existing today. 
+➢ where else can the problem occur today? 
+➢ ensure that similar products or processes are also investigated for the                        
+problem. 
+ Lessons learned: 
+ 
+Prevent failure for future products and processes. 
+➢ ensure that future products or process designs will not repeat the same failure 
+➢ Update documentation: transfer lessons learned into standards (design 
+standards, FMEA, …) 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+Lessons learned: failure prevention → identify and correct systemic 
+weaknesses 
+ Read across / Yokoten: transfer to similar products 
+ Update relevant standards (drawings, control plan, FMEA, …) 
+ Prevent recurring problems 
+
+
+=== PAGE 19 ===
+8D Process 
+ 
+   
+Supplier Quality Assurance (SQA)  19 
+D8: Closure and team celebration 
+Recognize the collective effort of the team. 
+In this step different aspects of conclusion can be done: 
+▪ Finalize the 8D-Report 
+▪ Congratulate your team 
+▪ Share findings or customer feedback with the team 
+▪ Approval of the 8D-report 
+▪ Every 8D process must be completed by the plant or quality manager!  
+ 
+ 
+ 
+ 
+ 
+ 8D approval 
+ Recognize the team 
+ All actions closed & documentation completed 
+ Review the process → MAHLE 8D Assessment 
+

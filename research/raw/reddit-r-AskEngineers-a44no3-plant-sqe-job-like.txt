@@ -1,0 +1,39 @@
+SOURCE: Reddit (via arctic-shift archive API, retrieved 2026-12-21)
+TITLE: Plant Supplier Quality Engineers what is your job like?
+URL: https://www.reddit.com/r/AskEngineers/comments/a44no3/
+POSTED: 2018-12-07 by u/crehret (score 2, 4 comments)
+
+Just wanted hear from anyone who currently or has held a position like this and what was it like and day-to-day.
+
+===== COMMENTS =====
+### u/AutoModerator | 2018-12-07 | score 1 | https://www.reddit.com/r/AskEngineers/comments/a44no3/comment/ebbgas6/
+It looks like your post contains career-related content. If you haven't already, be sure to include the following in your post:
+
+* The country you're in (or asking about). If you're in the U.S., mention which state metropolitan area you're in and/or potentially moving to, especially when asking questions about salary.
+
+* Which industry you work in — be specific.
+
+Remember to check the [**Frequently Asked Questions page**](https://www.reddit.com/r/AskEngineers/wiki/faq) to see if your question has already been answered. I also encourage you to post your questions in the [**Weekly Career Discussion Thread.**](https://www.reddit.com/r/engineering/search?q=flair%3A%22weekly+discussion%22&restrict_sr=on&sort=new&t=all)
+
+### Popular Questions:
+
+* [*What's your day-to-day like as an engineer?*](https://www.reddit.com/r/AskEngineers/wiki/faq#wiki_what.27s_your_day-to-day_like_as_an_engineer.3F)
+
+* [*What are the job prospects for X engineering? (U.S. Only)*](https://www.reddit.com/r/AskEngineers/wiki/faq#wiki_what_are_the_job_prospects_for_x_engineering.3F_.28u.s._only.29)
+
+* [*How do I figure out how much salary to ask for? (U.S. Only)*](https://www.reddit.com/r/AskEngineers/wiki/faq#wiki_how_do_i_figure_out_how_much_salary_to_ask_for.3F_.28u.s._only.29)
+
+---    
+
+*I am a bot, and this action was performed automatically. Please [contact the moderators of this subreddit](/message/compose/?to=/r/AskEngineers) if you have any questions or concerns.*
+
+### u/seaniebeag | 2018-12-07 | score 2 | https://www.reddit.com/r/AskEngineers/comments/a44no3/comment/ebbgi52/
+I worked in a quality position in an automotive supply chain plant for 6 months. Spend most of my time apologising to customers.
+
+Wasn't a good company 
+
+### u/MikeMang4 | 2018-12-08 | score 1 | https://www.reddit.com/r/AskEngineers/comments/a44no3/comment/ebbtf2x/
+First internship was in quality for an Aerospace company. Definitely wasn't my cup of tea. All I really did was record when measurements were out of spec and whether or not they were accepted by stress and aero. And TONS of Excel. At least I learned Excel better by the end, it's a great tool.
+
+### u/rotaryredd | 2018-12-08 | score 1 | https://www.reddit.com/r/AskEngineers/comments/a44no3/comment/ebbzut2/
+Done this twice and not again... once in oil and gas. Which was mundane audits at the supplier with lots of traveling. And once in automotive, which was terrible, especially when you have suppliers that suck and refuse to change because it’s owned by the same parent corporation and “what are you going to do? Go somewhere else?”. It’s mostly just auditing, chargebacks, and getting into email arguments at its worst, but def not for me... I’d much rather be solving process issues and dealing with the customer. 

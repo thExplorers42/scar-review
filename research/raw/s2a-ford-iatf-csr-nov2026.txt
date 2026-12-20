@@ -1,0 +1,62 @@
+SOURCE: Ford Motor Company - Customer-Specific Requirements for IATF-16949:2016, Effective 09-November-2026 (for programs utilizing the SCCAF process). Copyright (c) 2026 Ford Motor Company.
+URL: https://www.iatfglobaloversight.org/wp/wp-content/uploads/2026/11/Ford-IATF-CSR_Nov-2026-SCCAF.pdf
+LISTED ON: https://www.iatfglobaloversight.org/oem-requirements/customer-specific-requirements/
+RETRIEVED: 2026-12-21 (text extracted with pdf.js in a browser because the site blocks scripted downloads; relevant pages only)
+NOTE: copyrighted; excerpt kept only to verify quotes.
+
+=== PAGE 35 ===
+8.7.1.6 Customer notification
+The organization shall notify Ford (including but not limited to Plant Incoming Quality, MP&L,
+and Site STA) within 24 hours or sooner in the event non-conforming product has been shipped.
+
+=== PAGE 38 ===
+*Zero-tolerance metrics are defined as:
+- Q1 Score below 85 points
+- Q1 Manufacturing Site Assessment
+- Program & Launch Support
+- Commodity PPM for both Production and Service
+- QR Rate (6 month) for both Production and Service
+- Stop Shipments
+- Field Service Actions
+- Delivery for both Production and Service
+- Warranty R/1000
+Note 2: Sustained Q1 score < 85 OR RED zero-tolerance metrics may be reported to the
+relevant IATF Oversight Office and result in an IATF performance complaint. [...] Ford considers this measure as a means for verifying if any QMS's failure or
+deviation might be the root cause for poor performance, therefore Ford expects a systemic
+approach from the supplier.
+
+=== PAGE 40 ===
+10.2 Nonconformity and corrective action
+10.2.1 and 10.2.2
+The organization shall have processes and systems in place to prevent shipment of non-
+conforming product to any Ford Motor Company facility.
+The organization should analyze any non-conforming product or process output using the 8D
+methodology and 3x5 Why to ensure root cause correction and problem prevention.
+Customer Concerns
+Organizations shall respond to Quality Concerns by:
+Note: The clock starts once Ford has sent the notification to the organization
+- Responding in 24 hours
+- Implementing containment in the Ford plant. The organization and/or third party must
+follow local procedures and site rules while carrying out containment.
+- Providing certified stock
+- Delivering an 8D, beginning with Symptom and Emergency Response Actions (D0)
+through Interim Containment Actions (D3)
+- Within 48 hours of notification by the Ford plant, the organization shall notify Ford
+Service if the product quality issue is suspected of affecting any FCSD shipments
+- Within 15 calendar days delivering the 8D or (six sigma) 6 panel with preliminary or
+verified root cause, and a plan to implement corrective and preventive actions with
+supporting data
+
+=== PAGE 41 ===
+A summary of the Quality Concern Reporting Process is available through the Supplier Quality Hub.
+- VO CR/QR Escalation and Dispute Flow Chart
+- PTO CR/QR Escalation and Dispute Flow Chart
+Global 8D system and supporting problem solving tools are available via the Ford Supplier
+Portal (https://www.simpsn.ford.com/home) and the Supplier Quality Hub.
+Returned Product Test/Analysis
+The organization shall have a documented system for internal notification, analysis and
+communication of all Ford plant returns and warranty returned parts.
+The organization shall communicate the results of analysis to the responsible Ford and
+organization work groups and include the results in the associated 8D report.
+10.2.3 Problem solving
+No Ford Customer-Specific Requirement for this section.

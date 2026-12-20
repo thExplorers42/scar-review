@@ -1,0 +1,324 @@
+SOURCE: Cooper Standard - Global Supplier Quality Manual, Revision 8 (update 04-1-22)
+URL: https://www.cooperstandard.com/sites/default/files/2022-04/Global_Supplier_Quality_Manual_rev_08_update_04-1-22.pdf
+RETRIEVED: 2026-12-21 (text extracted from the PDF with pypdf; relevant pages only)
+NOTE: copyrighted supplier document; excerpt kept for verification of quotes only, do not republish
+=== PAGE 1 ===
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Global Supplier Quality Manual  
+ 
+Revision 8 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PAGE 7 ===
+  
+Cooper Standard Global Supplier Quality Manual   Page 7 of 14 
+ 
+Record Retention 
+ 
+1. Records will be retained at the supplier as followed 
+a. PPAP records:  15 years past life of program 
+b. Material certification:  3 years 
+c. Inspection reports:  3 years 
+d. All other part quality documents not specified: 3 years 
+ 
+Note 1:  For products and materials going to General Motors, refer to GM specification GMW15920 
+outlining +50 years record retention requirements. 
+ 
+Note 2:  Retention periods are minimum unless superseded by customer or other legal authority.  
+ 
+ 
+ 
+ 
+Supplier Performance Scorecard 
+ 
+Supplier Performance Rating System, (SPRS) 
+ 
+1. SPRS is used to monitor supplier performance on a monthly basis. This system will put 
+variable data in a numeric database, which will be used to provide feedback to both the 
+supplier and CS about on-going performance.  The supplier will have access to their monthly 
+performance through the CS Supplier Portal at 
+https://cooperstandard.sharepoint.com/Sites/Partner/SitePages/Home.aspx. 
+ 
+Repercussions of Poor Supplier Performance 
+ 
+1. The SPRS performance index information will be used to determine future sourcing decisions 
+and supplier development activities.  In addition, suppliers that exhibit poor performance or 
+Non/Poor-Responsiveness to corrective actions will be notified by CS to provide their specific 
+corrective action reports and their overall improvement plan. A site IQR may occur with the 
+CSA SDE function. Suppliers who continue to exhibit poor performance beyond 30 days may 
+become subject CS2 implementation with an CSA SDE determined 3rd party (at the supplier 
+cost) to ensure Wall of Quality emplacement. The 3rd party may also provide systematic 
+engineering support to ensure the suppliers systematic countermeasures are effective to 
+maintain satisfactory compliance to the CSA SPRS system. CSA SDE will manage this 
+activity with the 3rd party. Suppliers who do not show acceptable improvement during CS2 
+(within 60 days from implementation) may become subject to New Business Hold status, 
+and/or could be resourced and removed from the Approved Source List, depending on the 
+severity of the quality issue.  All prior purchase commitments made with a supplier will be 
+considered void if this supplier is removed from the Approved Source List due to 
+unacceptable performance. 
+ 
+ 
+ 
+ 
+Defective Material Notification (DMN/CONCERN) 
+   
+DMN/CONCERNs will be issued for the following 
+ 
+
+=== PAGE 8 ===
+  
+Cooper Standard Global Supplier Quality Manual   Page 8 of 14 
+ 
+DMN/CONCERNs will be issued when the supplier’s product (bulk, raw, component, assembly, etc) 
+has been determined to not meet design/print/functional requirements.  Reason may include 
+dimensional, appearance, fit, form, and/or function that cannot be used within the CS facility or is 
+returned from an upstream customer.  The origin of the reject can occur at any process step (CS 
+facility, CS’s customer, or dealership warranty). Other examples for issuing a DMN/CONCERN include 
+not meeting the engineering specifications, foreign material present in the product, damaged material, 
+incorrect material shipped, short shipments, mislabeling, packaging, PPAP, failure to maintain annual 
+validation records, safety issues, launch, late corrective action responses, missing/expired required 
+upload documents, non-responsiveness, etc.  
+ 
+Each CS plant will issue specific instructions if material is rejected. When supplier product is rejected 
+from either a CS plant or one of the CS customer locations, rejections must occur in accordance with 
+the SQM. Suppliers to CS will be responsible for costs incurred due to the supply of defective material.  
+The supplier is responsible for replacing non-conforming material in a timely manner to meet CS 
+delivery requirements. In the event CS detects non-conforming purchased items, and production 
+scheduling and inventories prohibit return to the supplier, CS reserves the right to perform the 
+necessary separation of non-conforming product at the Suppliers expense. Additional associated costs 
+as a result of the non-conformance may be charged back to the supplier.  
+ 
+Concerns will be issued for the following 
+ 
+1. Concerns are for any minor issue which does not directly affect the quality of a CS 
+manufacturing process but the supplier needs to be aware.   
+2. Possible reasons for concerns could include these limited examples; sorting cost or return of 
+product not included on previous DMN/CONCERNs, a label not on all four sides of the skid, 
+slightly damaged packaging.   
+3. Should a supplier pro-actively call the CS Plant with a potential issue that CS is not aware of, 
+this would also be coded as Concern. 
+ 
+Supplier Response 
+ 
+1. Should a DMN/CONCERN be issued, the supplier is expected to immediately contact the CS 
+Plant to understand the issue and agree on the proper level of support needed to maintain 
+production at CS.  Then, throughout the DMN/CONCERN corrective action process there are 
+time limits (as applicable) for timely completion.  
+a. Immediately upon issuances identify appropriate containment actions with the Cooper 
+DMN/CONCERN Author. 
+b. Target within 24 hours to have root cause preliminarily identified along with interim 
+corrective actions identified/implemented. 
+c. Target within 7 calendar days to have root cause confirmed with permanent corrective 
+action identified. 
+d. Target within 14 calendar days to have permanent corrective actions implemented.  
+e. If more time is needed, please address/confirm with the Cooper DMN/CONCERN 
+author. 
+f. The first upload of the CS Corrective Action form into the DMN/CONCERN is to be 
+within the first 24 hours and acknowledgement of the incident (clear problem 
+statement) and interim containment actions identified/implemented. 
+g. Future uploads the CS Corrective Action form into the DMN/CONCERN are to be no 
+more than every 7 calendar days thereafter to document progress until the permanent 
+corrective action is approved by DMN/CONCERN Author at Cooper Standard.  
+2. If the above timing is not meet, CS may issue a Customer Dissatisfaction DMN/CONCERN.  If 
+a DMN/CONCERN continues to go unanswered or continues to receive poor response after 
+on-going documented attempts by the CS, then CS Management will intervene and develop 
+
+=== PAGE 9 ===
+  
+Cooper Standard Global Supplier Quality Manual   Page 9 of 14 
+ 
+next steps (e.g. supplier meeting, placement on New Business Hold, removal from ASL, 
+and/or resourcing of current business). 
+3. Always refer to the portal for the newest version of the CS Corrective Action Form and do not 
+use obsolete versions  
+4. As part of the evidence of the permanent corrective action, ALL Documentation (Control Plan, 
+PFMEA, WI, etc.) shall be up-dated and uploaded into the DMN/CONCERN system as 
+evidence of change.  These documents shall clearly identify the DMN/CONCERN# on both the 
+Control Plan & PFMEA.  If the DMN/CONCERN is a repeat issue that shall also be noted on 
+the Control Plan & PFMEA.  The new RPN # on the PFMEA shall reflect the actions taken 
+utilizing the latest AIAG PFMEA Edition.   
+5. Operator Error is not an acceptable root cause and a DMN/CONCERN with this reason will be 
+Rejected. 
+6. The duration of certifying stock is until the Permanent Corrective Action is implemented, plus a 
+verification period (as defined by the CS plant) to confirm the PCA effectiveness. 
+ 
+ 
+Supplier DMN Appeal / Dispute Process  
+ 
+1. The supplier may appeal / dispute the issuance of a DMN/CONCERN or specific information 
+contained in the DMN/CONCERN. To appeal / dispute, the supplier shall use the following 
+process: 
+ 
+a. The supplier shall provide objective evidence to the issuing location demonstrating the 
+rationale for the appeal. / dispute  
+b. Any request for change or appeal / dispute to a DMN/CONCERN must be submitted 
+within 15 working days of issuance of the DMN/CONCERN.  Requests after this time 
+frame will not be reviewed. 
+c. If 15 working days are not enough time to determine if a DMN/CONCERN appeal / 
+dispute is needed, then the supplier shall submit a written communication to the 
+DMN/CONCERN Author requesting additional time.  
+d. Any changes to a DMN/CONCERN will be reflected in the next monthly scorecard 
+refresh / posting.   
+ 
+2. If the supplier does not agree on the outcome of the appeal / dispute, the supplier may pursue 
+the appeal further within 15 working days of the CS plant decision.  The 2nd level appeal / 
+dispute should be directed to the CS Divisional Supplier Quality Manager and Divisional 
+Commodity Manager, for further consideration.  
+ 
+Controlled Shipping / Containment 
+ 
+1. The purpose of the containment is to ensure only conforming product is shipped uninterrupted 
+to CS plants.  Controlled shipping is a requirement for a supplier to implement a redundant 
+inspection process to sort for non-conforming material resulting from ineffective supplier 
+process controls.  Controlled shipping must become a corrective action process, not just an 
+inspection process. The redundant inspection is in addition to normal controls.  In addition to 
+providing defect free product, controlled shipping results will help identify system failures and 
+in-effective corrective actions previously taken. Suppliers required to implement either a Level 
+1or 2 containment shall be notified via email or in a formal letter by the CS plant. 
+ 
+Determination of the need for Contained Shipping-Level 1 or 2 
+ 
+1. CS makes the determination whether the supplier can effectively correct the nonconforming 
+material situation through the DMN/CONCERN process and isolate the end customer from the 
+problem. One or several of the following may be considered for implementation of Contained 
+Shipping: 
+ 
+
+=== PAGE 10 ===
+  
+Cooper Standard Global Supplier Quality Manual   Page 10 of 14 
+ 
+a. Excessive issuance of DMN/CONCERNs to the same supplier  
+b. Repeat DMN/CONCERNs for the same component or component family  
+c. Duration and severity of the problem 
+d. Incapable processes 
+e. Inability to show Improvement within IQR (in-coming quality review) process (typically 
+60 days invoked) 
+f. Impact on CS’s Customer 
+g. Severity of quality problem 
+h. Inadequate containment and/or resolution of nonconformance via the DMN Process. 
+i. Major Disruptions at either CS plant or CS’s customer 
+j. APQP, Safe Launch, PPAP and / or Launching problems 
+ 
+2. Based on consideration of the above, CS decides whether Level 1 or Level 2 would be 
+appropriate. Input for this decision may be provided by the various CS departments as 
+appropriate. 
+ 
+Level 1 Controlled Shipping includes a problem solving process as well as a one additional 
+redundant inspection process.  The supplier is required to perform a 100% certification using an 
+additional off line inspection process, of all products prior to shipment to CS. This certification shall be 
+over and above the present controls in place and may be assigned to and managed by the supplier or 
+a designated CS third party source – this will be dependent on the severity of the issue (i.e. safety 
+related etc.). the cost in either case will be the responsibility of the supplier. The inspection process is 
+enacted by the supplier’s employees at the supplier’s location to isolate CS from receipt of 
+nonconforming parts/material. As defined by CS, the supplier and /or CS third party shall clearly 
+identify each container to identify that it has been undergone Level 1 certification. As defined by CS, 
+each individual part may be required to be marked to show certification. Exit criteria may be reliability 
+based in that a minimum quantity of 1379 pcs/part # (.995R/.999C) shall be inspected with no non-
+conformance found – or unless otherwise defined and agreed to by the affected CS plant. Either may 
+cause for satisfying the CS1 exit criteria and must be approved be the CS plant quality manager and 
+CS SDE functions.  
+ 
+Level 2 Controlled Shipping includes a problem solving process as well as two redundant inspection 
+processes.  First by the supplier per level 1 above, then if necessary, by a separate 3rd party company.  
+The supplier is required to contract with a CS directed 3rd party to certify and inspect off line all 
+products prior to shipment to CS.  Level 2 containment is imposed on a supplier when level 1 is not 
+successful (if done by the supplier), early production issues, or as deemed necessary by CS. The 
+third-party sorting company is selected by CS and paid for by the supplier. In special cases, the Level 
+2 Controlled Shipping inspection may be required to be performed outside the supplier’s facilities at a 
+location defined by CS. Suppliers are required to notify their registrar when place on Level 2 
+containment. As defined by CS, each individual part may be required to be marked to show 
+certification. Exit criteria may be reliability based in that a minimum quantity of 6905 pcs/part # 
+(.995R/.999C) shall be inspected with no non-conformance found – or unless otherwise defined and 
+agreed to by the affected CS plant. Either may cause for satisfying the CS2 exit criteria and must be 
+approved be the CS plant quality manager and CS SDE functions. 
+ 
+The key steps of the Controlled Shipping process 
+1. An agreement within CS Divisional Quality and CS Plant management that current controls by 
+the supplier are not sufficient to insulate CS from the receipt of nonconforming parts/material. 
+2. Determination by CS which level of controlled shipping is required and how it is to be 
+implemented. 
+3. Provide formal written communication to the supplier of action (Level 1 or Level 2) to be taken 
+including an exit criteria.  
+4. Supplier and/or designated 3rd party will provide containment status, sort results and 
+effectiveness on a regular basis – if not in real time. 
+5. Review of irreversible corrective action plans. 
+
+=== PAGE 11 ===
+  
+Cooper Standard Global Supplier Quality Manual   Page 11 of 14 
+ 
+6. Once corrective action is proven to be effective, removal of contained shipping status once 
+reliability/confidence limits have been demonstrated (i.e. .995 or .999R, with both 999C). 
+ 
+Supplier Initiated Changes / Engineering Change Request (ECR) Process 
+ 
+1. Prior to implementing any post PPAP or post Launch change, obtain written CS approval to 
+proceed.  Changes needing CS prior written approval including but not limited to material, 
+process, manufacturing location, sub-supplier, tool modifications shall be communicated 
+through the respective CS Buyer in the divisional purchasing department.  If you have any 
+question regarding the CS form to be used, contact the CS plant directly for clarification prior 
+to the change implementation.  All costs associated to non-approved changes are the 
+responsibility of the supplier for payment.    
+ 
+  
+ 
+ 
+ 
+Cost Recovery 
+ 
+Supplier Cost Recovery & Debits Process 
+ 
+1. All costs associated with supplier rejections are entered by the DMN/CONCERN Author and 
+processed through the DMN/CONCERN workflow approval process. 
+ 
+2. The Acceptance Criteria for product shipped to CS is Accept on Zero, Reject on One.  
+Although this appears to be very strict, it has been the acceptance criteria for companies 
+supplying the automotive industry for a number of years. 
+ 
+3. The quality standards for products supplied to CS include the criteria set forth on the approved 
+drawings, specifications, written communications, the business rules set forth in the Supplier 
+Manual and any other requirements specified by the CS plant in order to produce final 
+products which are acceptable to the end customers.  Suppliers will be made aware of specific 
+quality requirements through communications which may include any or all of the following; 
+Launch Readiness Review Meetings, APQP meetings, Supplier Assessments, Process 
+Review Meetings, SQM and actual production experience at the CS plant. CS will attempt to 
+make the supplier aware of quality requirements prior to the start of production, however 
+actual production experience and end customer feedback may necessitate changes to the 
+originally expectations.  
+ 
+4. Supplier charge backs are meant to recover lost cost incurred by CS.  This may include cost 
+associated with supplier Non-conforming product, PPAP issues, Delivery issues, Safety 
+issues, Launch issues, Warranty issues, upload Documentation issues, and Packaging issues.  
+Standardized costs are outlines in regional supporting documentation. 
+ 
+5. The supplier may appeal / dispute the issuance of a Supplier Chargeback contained in the 
+DMN/CONCERN.  To appeal / dispute, the supplier shall use the following process: 
+ 
+a. The supplier shall first check / select the dispute field in the DMN and complete the 
+entire corrective action in the DMN/CONCERN system and upload all supporting 
+documentation into the DMN/CONCERN system.  Then request a meeting with the CS 
+plant to discuss the rationale for the appeal / dispute.    
+i. If less than $10,000 USD the CS Plant Quality Manager, SDE and Plant 
+Manager will provide the appeal / dispute outcome decision.      
+

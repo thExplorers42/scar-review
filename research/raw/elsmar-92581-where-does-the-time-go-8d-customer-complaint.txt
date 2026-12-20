@@ -1,0 +1,82 @@
+SOURCE: Elsmar Cove forum thread
+TITLE: Where does the time go when writing an 8D for a customer complaint? | Elsmar Cove Quality and Business Standards Discussions
+URL: https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/
+RETRIEVED: 2026-12-21 via Playwright (Cloudflare)
+PAGES: 1
+NOTE: quoted text from earlier posts is abbreviated as [QUOTED: ...]
+
+===== PAGE 1 (https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/) =====
+### Achyuta | Registered | 2026-10-22T02:45:56-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736462
+Hi all, I'm new here. Honest disclosure first: I'm not a quality engineer. I'm building a tool that drafts 8D reports from complaint notes, so I have a bias. I'm not selling anything here and won't post any links. I'd rather learn how this really works than guess.
+
+For a typical customer complaint at your shop:
+1. Which part takes the most time: the investigation itself, or writing it up in the format the customer wants?
+2. How often does a customer make you use their own 8D template instead of yours?
+3. What usually gets an 8D rejected by the customer and sent back?
+
+Corrections to my assumptions are very welcome. Thanks.
+
+### Matt_C | Involved In Discussions | 2026-10-22T08:15:16-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736463
+From the plant side, for what it's worth:
+1. The investigation takes the time, not the write-up. Most of it is waiting: getting the returned parts back, pulling lot and traceability records, getting machine and inspection data out of whoever has it, reproducing the defect, and getting the right people in a room. The write-up itself is maybe a couple of hours if the investigation was done properly. Where writing does eat time is when the investigation was thin and you're trying to make it read like it wasn't. Customers usually see through that.
+2. Customer templates are common with automotive and aerospace customers, many of whom want their own form or want it entered in their supplier portal. Re-keying into a portal is annoying but not where the real effort goes.
+3. The usual reasons an 8D gets sent back:
+- Root cause is really a restatement of the problem, or it's "operator error" with nothing behind it.
+- No escape point, meaning no explanation of why your inspection didn't catch it. A lot of customers want root cause for both occurrence and escape.
+- Corrective action is retraining or "reminded the operator." Customers want something that changes the process: error-proofing, a fixture, a control plan or PFMEA update.
+- Containment doesn't cover everything: stock at the customer, in transit, in your warehouse and WIP, with quantities and results.
+- No evidence of effectiveness, just a statement that the action was done.
+- Late. Many customers want containment within 24 to 48 hours and the full 8D in a set number of days.
+If you're building something, the hard part to help with is the thinking between D4 and D5, not the formatting. A tool that makes a weak root cause read well would make things worse.
+
+### Achyuta | Registered | 2026-10-22T08:32:51-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736464
+[QUOTED:  Matt_C said: From the plant side, for what it's worth: 1. The investigation takes the time, not the write-up. Most of it is waiting: getting the retu ...]
+Thank you, this is exactly the kind of correction I was hoping for. The point about a tool polishing a weak root cause really landed.
+
+One follow-up if you're willing: would a check before sending help, something that flags the issues you listed (root cause that restates the problem, no escape point, retraining-only actions, incomplete containment, no effectiveness evidence)? Or do experienced engineers catch those anyway, and it's mostly newer engineers or small shops without a quality team who miss them?
+
+### Matt's Quality Handle | Quite Involved in Discussions | 2026-10-22T08:44:21-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736466
+[QUOTED:  Achyuta said: Thank you, this is exactly the kind of correction I was hoping for. The point about a tool polishing a weak root cause really landed. O ...]
+It's all about the portals. Like what was mentioned, if I have 10 different customers, I'll likely have 10 different ways I need to submit corrective actions. Most OEM automotive, as well as the larger T1 suppliers have dedicated portals.
+So the workflow isn't as simple as:
+
+Receive form 
+Do CAPA,
+Document on form
+email form back.
+
+It's usually like:
+
+Receive notification
+Do CAPA
+Document on internal form
+Log onto customer portal, copy/paste into their web forms.
+Would this tool sit between and interact seamlessly with the wide variety of customer portals?
+
+### Achyuta | Registered | 2026-10-22T08:47:04-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736467
+[QUOTED:  Matt's Quality Handle said: It's all about the portals. Like what was mentioned, if I have 10 different customers, I'll likely have 10 different ways ...]
+Thank you, that's a workflow I hadn't understood. Honest answer: a tool that logs into customer portals for you isn't something I'd want to build, since it would mean holding your portal passwords and every portal is different. What I'm picturing is closer to: you write it once on your internal form, and it gives you each portal's fields ready to paste, cut to their length limits.
+
+A few questions if you don't mind:
+1. Roughly how long does the portal entry take per corrective action?
+2. Which portals are the worst?
+3. Do most of them let you attach your own 8D as a PDF, or does everything have to go into their fields?
+
+### Johnnymo62 | USA Semiquincentennial | 2026-10-22T09:00:58-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736469
+Try reading the automotive 8D forms.  It gives you the sequence of activities, 0-8.
+
+### Miner | Forum Moderator | 2026-10-22T09:08:18-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736471
+Excellent feedback from @Matt_C.  I would add that customers don't like it when you implicate them in the root cause (even when they are the cause or a contributing cause).  For example, we would get a return for a broken motor shaft where the root cause was the customer misaligning the motor on installation.  Another example would be an automotive weatherstrip leaks because the customer stuffed the weatherstrip into the door radius during installation causing it to pucker.
+
+### Bev D | Heretical Statistician | 2026-10-22T11:33:51-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736476
+Yup.  Had a foreign military aerospace customer who had misinstalled some parts we supplied to a major aircraft engines manufacturer.  They wanted more money from us than our annual revenue.  We had a face to face meeting and I had to prove it was not our fault and not the engine manufacturers fault leaving them to decide it was their fault without admitting it or saying it. (Think Gilda Radner in SNL “never mind”).
+
+### Bev D | Heretical Statistician | 2026-10-22T11:38:15-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/#post-736477
+Expanding a bit on what @Matt's Quality Handle said:  Depending on the complexity of the ‘defective’ part the investigation might include numerous experiments to close in on the causal mechanism.  I’ve had investigations take a day up to several months.  This makes the containment step incredibly important.  Automotive customers are typically the only ones wantign the true cause reported in a specific period of time.  Others may require only the containment step in a short period of time and the causal step takes what it takes as long as believable updates are given.
+
+### Miner | Forum Moderator | 2026-10-22T12:10:46-0400 | https://elsmar.com/elsmarqualityforum/threads/where-does-the-time-go-when-writing-an-8d-for-a-customer-complaint.92581/page-2#post-736478
+Automotive customers are the worst in my experience.  I've had several co-workers that were engineers from automotive OEMs, and they said that the OEM playbook used the following process:
+
+Immediately blame the supplier unless they can prove their innocence
+If the supplier can prove their innocence, blame the assembly plant
+Only if the supplier and the assembly plant can prove their innocence can you start to consider a design issue

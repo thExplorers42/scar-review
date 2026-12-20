@@ -1,0 +1,40 @@
+SOURCE: General Motors - IATF 16949 Customer Specific Requirements, Posted October 15th, 2025, Effective October 30th, 2025. (c) 2025 General Motors Company - All rights reserved.
+URL: https://www.iatfglobaloversight.org/wp/wp-content/uploads/2025/10/IATF-16949-GM-Customer-Specific-Requirements-October-2025.pdf
+RETRIEVED: 2026-12-21 (pdf.js text extraction in a browser; relevant pages only)
+NOTE: copyrighted; excerpt kept only to verify quotes.
+
+=== PAGE 20 === 9.1.2.1 Customer satisfaction - Supplemental
+New Business Hold
+General Motors will notify the organization if the organization is placed in the Special Status of New
+Business Hold. General Motors can submit an IATF Performance Complaint against the organization
+based on the issues leading to the Special Status of New Business Hold.
+GM Quality Performance Requirements (also known as GM QPR)
+Organizations shall achieve and maintain a Sourceability Level of 3, 4 or 5. If the organization's
+Sourceability Level falls below Level 3, a performance complaint will be submitted against the
+organization on behalf of GM.
+
+=== PAGE 21 ===
+CSII (Controlled Shipping Level 2)
+The organization shall notify its Certification Body within 5 business days after being placed in
+Controlled Shipping - Level 2 (CS II) Status. [...]
+For CSII activities that are open during an audit, the organization's Certification Body shall verify that
+an effective corrective action is in process and, if closed, that the corrective actions have been
+implemented and read across to the entire organization's site for similar processes and/or products.
+
+=== PAGE 24 ===
+10.2.3 Problem solving
+The organization's documented problem-solving process shall include:
+1. Tracking of issues through closure.
+2. Daily review of issues by a multi-disciplined team including plant management.
+3. Daily reviews are documented.
+4. All levels of the organization are included in the problem-solving process.
+5. Robust method to identify the verifiable root cause(s) of each issue.
+6. Timely closure of corrective action(s) including exit criteria.
+7. Initial containment is well documented using a containment worksheet or similar.
+
+=== PAGE 25 ===
+10.2.4 Error-proofing
+Error proofing devices shall be tested to failure or simulated failure at the beginning of each shift at a
+minimum, otherwise according to the control plan. In the event of error proofing device failure, a
+reaction plan that includes containment should be included in the control plan.
+[Revision history p27: "3.1 Replaced PRR with SPPS"]

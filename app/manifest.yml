@@ -1,0 +1,40 @@
+modules:
+  jira:issueContext:
+    - key: scar-review-context
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Supplier response review
+      label: Supplier response review
+  trigger:
+    - key: comment-trigger
+      function: on-comment
+      events:
+        - avi:jira:commented:issue
+      filter:
+        ignoreSelf: true
+  llm:
+    - key: scar-llm
+      model:
+        - claude
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: on-comment
+      handler: index.onComment
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/c3956479-c6c4-4cde-bc7a-624dabeb1a02

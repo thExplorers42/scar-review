@@ -1,0 +1,437 @@
+SOURCE: Reddit (via arctic-shift archive API, retrieved 2026-12-21)
+TITLE: Why is quality engineering so awful?
+URL: https://www.reddit.com/r/AskEngineers/comments/dqicr0/
+POSTED: 2019-11-02 by u/jubulexx (score 403, 123 comments)
+
+I'm a quality engineer at a large automotive OEM and feeling extremely burned out after only a year here. I find myself working mandatory overtime almost every weekend to "support production" when it's running. (working 6 days per week...). I get paid 1.5X OT but I would rather just have every weekend off.
+
+As a quality engineer I find either the world is completely falling apart and I am swamped with too much work or I'm so bored I contemplate the meaning of life while at work. The job is boring regardless of how much work I have. ISO Documentation, worthless reports no one reads, and the constant stress of being responsible for the quality of the product going out of the building.
+
+Why does a quality engineer even need an engineering degree? I feel my mechanical engineering skills degrade every second i'm employed there.
+
+Is quality engineering like this outside of the automotive industry? Were any of you quality engineers and decide to switch to another job?
+
+===== COMMENTS =====
+### u/WPI94 | 2019-11-02 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f677k92/
+Yeah, easy knowledge advancement. I’m a CQE.
+
+### u/fireball9199 | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67gvlr/
+To be fair, I graduated about 3 years ago, and am currently working on two super cars, went to the ring over the summer, and have been on countless track trips at other race tracks and it is literally my dream job.
+
+### u/TeamToken | 2019-11-02 | score 12 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67j22q/
+Well done, you’re in the top 0.001% of Engineers in Automotive lol. 
+
+Definitely not impossible if ones dedicated enough, but for me the good stuff in Auto was just too niche to be worth it. Awesome that it worked out for you.
+
+### u/fireball9199 | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67jokt/
+All that with a 2.5 gpa too, if you have the right experience anything is possible
+
+### u/UEMcGill | 2019-11-02 | score 10 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67kl1c/
+I can't speak to Japaneese culture but I can to American and German. I've left meetings where I had no resources to commit and no decisions to make.
+
+"why are you leaving?"
+
+"I'm good, call me if you need me"
+
+Rarely ever called after that.
+
+### u/[deleted] | 2019-11-02 | score 4 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67lei5/
+[deleted]
+
+### u/thumpernc24 | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67oarw/
+It definitely won’t hurt if you can get something like that but if I was hiring and you had quality experience it wouldn’t be a “must have”.
+
+### u/utspg1980 | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67tl78/
+>Why does a quality engineer even need an engineering degree? 
+
+I'm not in the same industry as you, but some don't. In aero a lot of QEs are old 20+ year mechanics/machinists. Some are 5-10 year mechanics who got an associates "engineering" degree.
+
+### u/trishul14 | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67uwoc/
+I used to be a process quality engineer at a large firm. 6 months that is all I gave it.
+
+### u/mrbombasticat | 2019-11-02 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67xptb/
+^ Exactly what I'm observing, and because the job is so demanding and aweful at the same time, most use it as a stepping stone.
+
+### u/fauxscot | 2019-11-02 | score 4 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f67y97y/
+Good point.  The guy in question was a real tool, and we were fighting enormous schedule and customer pressure....  a 2 year program compressed into a year (we missed!).   his intrusion was not in THAT program but in an adjacent program I had just finished up... a few hundred grand of test equipment for a new accessory for an existing product.    the big program was 30 million bux of test facility and it was consuming 200% of everyone's reserves.  horrible workload.   so the steel rule thing was just a gnat of a problem and we were being eaten by crocodiles.     bring a traffic cop mentality to that fight and you are going to get a good case of resistance.      
+
+i called for a new jar of missile lube, hollered at the QA manager and arranged a meeting with the program manager of the smaller project.  they worked it out.
+
+### u/mrbombasticat | 2019-11-02 | score 5 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f681dpo/
+"And we need it on monday at the latest." *(It's friday afternoon.)*
+
+### u/winowmak3r | 2019-11-02 | score 4 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f681phm/
+While I was working for a Japanese auto company in the states it wasn't that Japanese auto is disorganized as much as it is there are seemingly fundamental differences in how the Japanese and Americans do business, at least on a production floor level. Getting US workers to buy into the whole Kanban thing was like pulling teeth and a refusal to do it (at least on the line I was on) or very lackluster implementation was the number one reason why we ended up working so many hours. Simple checks to prevent the line running defective parts for hours on end would have easily got us at least Sundays off but they were rarely done or done incorrectly. Instead it was a "Need 100 parts but we have a 90% failure rate? That means we have to make 1000 to make our quota." It was absolute madness and no one seemed to be doing anything about it. I've heard similar stories elsewhere in automotive. The margins are so slim and competition is so fierce that there's a permanent sense of "crisis mode" that can just chew through employees like crazy.
+
+### u/fauxscot | 2019-11-02 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6822jx/
+True.  It was contextual and the issue was less the calibration, and more the attitude.  (We had used the shipping font/stencils for decades without problem, and as a new guy, he was focusing on what i'll charitably call a lower priority thing. ).  Management and he worked it out. 
+
+Honestly, it's really hard to approach that job and be effective without the right attitude.   You are guaranteed to get in the way of someone's desires, and doing that month after month there will be times when it's not well received.    I don't envy them one bit.
+
+### u/winowmak3r | 2019-11-02 | score 4 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f682eho/
+I've witnessed it first hand and have heard from family members who work/live in Detroit and are involved in automotive and it's the same everywhere. Insane pressure and absolutely no work/life balance. They'd just assume burn you out until you leave and then hire another doe eyed newly grad with no family and an eagerness to "prove themselves" and start over.
+
+### u/MasterFubar | 2019-11-02 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6856id/
+The golden rule of QA is: don't put anything in the standards unless you absolutely *have* to. Because once you put a rule in your company's quality standards it MUST be enforced, as strictly as required in the standard.
+
+What I've seen over the years is that some people are very eager to regulate everything in a very detailed way. They can't see the implications and ramifications of their requirements, but a QA inspector is not there to waive non-compliance away. If it's in the rules, it must be done. Don't like the rules, have them changed.
+
+### u/UEMcGill | 2019-11-02 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6856om/
+Yeah I have a few reports that I have automated in excel for my now boss. All he has to do is press a button and it auto filters everything. I eliminated an hour long conference call with that.
+
+### u/Catsdrinkingbeer | 2019-11-02 | score 15 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f685opr/
+I had a standard design job for my first job, then worked in a brewery as my second job. I learned more in 6 months at the brewery than I did 3 years behind a desk. Everyday was essentially "in the field", and I worked with so many contractors. I'm a much better engineer now because of the time I spent in a field that was more hands on, and working dire rly with contractors gave me a whole new understanding to how to be better at my job.
+
+### u/etherteeth | 2019-11-02 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f687lga/
+>However, it's essential. One of the best QA guys I ever met approached his job as "How can I help you?" and even answered the phone that way. If I had a problem, he had a problem. To this day, he was the most memorable quality guy I ever met and I loved him. Hard worker.
+
+IMO this is the right way to approach the job, and I wish more people had this attitude. QA isn't my primary responsibility, but working at a small company it's one of many hats that I wear, and this is the mentality I try to approach it with. It's easy for the relationship between QA and production to become adversarial, but I've seen a lot of problems arising from that. As you said, specs exist for a reason, but it's also important to think of what goes into meeting the specs. If production is having trouble hitting a spec, it's worthwhile to try to think of *why* they're having so much trouble and what can be done at a process level to make their job easier, rather than simply cracking the whip and telling them to do better. And ultimately when production is able to speak out on parts of a process that need improvement, it helps me design better products and processes. On the other side of the coin, I've seen "crack the whip" type QA people foster an environment where production actively tries to hide things from them, because the production supervisors are pushing them to make numbers and QA is simply viewed as a hindrance to that. But if QA frames the job as trying to *help* make production's job easier then that promotes transparency about quality issues, and ultimately leads to better product going out the door.
+
+### u/Jmauld | 2019-11-02 | score 7 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f687r9p/
+Right now you are reacting to quality issues, which is why you are on a rollercoaster.  Come up with a plan to make engineering and manufacturing responsible for each part of the process that they can be held responsible for.  Create metrics that they can be held accountable for.  Show management what the lack of a quality program is costing them so that they will put those metrics into the performance review for each group.   You have to take control of quality in the company. That’s why they hired you. It’s not necessarily that they don’t care. They need you to show them why they should care.
+
+### u/Eliarch | 2019-11-02 | score 7 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6890h9/
+I'll be devil's advocate for the asshole QE. I know it's stupid on the surface of things, but I've seen companies get nailed on ISO for uncalibrated measurement tools.  And even pocket rules count.  It's easy to be inside quality and spend your career on maintaining iso requirements just to get a "so what" attitude from peers on things like this.  There are certainly piss poor attitudes out there, but there are also plenty of engineers that just don't give a flip over regulations and standards.
+
+### u/X2WE | 2019-11-02 | score 8 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f689t9a/
+Who don’t engineers ever leave their cocoon? It’s the same story every where
+
+### u/DeismAccountant | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f68cd2w/
+In hindsight, this is exactly the kind of career I should’ve gone to school for, because I keep asking myself these questions Every. Single. Day I work at Wal-Mart.  And then I’m accused of not wanting to do my job when I really try to think things over.
+
+### u/Umutuku | 2019-11-02 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f68f929/
+> Having internal groups in an an intentional oppositional role is essential
+
+That's how you get stuck in meetings where everyone knows what's up, but they aggressively agree at each other for two hours because they can't be seen giving an inch to the other guys in front of their constituency.
+
+### u/CowOrker01 | 2019-11-02 | score 17 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f68ow2v/
+Exactly this.
+
+"Why can't you skip some of the testing?"
+
+"Sure, write down your name, and which tests you want skipped."
+
+### u/thingpaint | 2019-11-02 | score 9 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f68pibi/
+I call it a #yolo release
+
+### u/Savannahbelled | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f68stz6/
+Just a cog in the system😪
+
+### u/GregLocock | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f68t9m8/
+In my brief but interesting time as a design engineer I found my supplier quality assurance engineers very helpful. So basically when we had a quality issue with a supplier, we'd wander along to the supplier and (a) find out what the root causes were and (b) the SQA would set up SPC typically to maker sure it didn't happen again.
+
+I also worked in a metrology lab measuring engine blocks etc off the production line (before CMM). That was not very exciting but it was quite different. 
+
+We actually got told off for spending too much time on the assembly line, rather than doing the exciting paperwork filled life of a design engineer. That observation was treated with utter contempt.
+
+### u/AsensibleAhole | 2019-11-02 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f68wtsf/
+The problem with Quality Engineering in most places is that quality is a discreet function of business. I.E. It's not built into the process.
+
+Same goes for safety.  Too often, Operations, Safety, and Quality are all treated as discreet units.   There is little consideration to how to make them work together for the benefit of the system.
+
+### u/BrotherSeamus | 2019-11-02 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f68xknc/
+1. True quality is more difficult to quantify than immediate aspects like production, performance, and safety. You might not know the real quality of your products until years after they've left the factory. Companies driven by raw daily numbers are strongly incentivized to sacrifice long term quality for short term production.
+
+2. Even if you come up with good metrics, they are often very expensive or time consuming to collect. Most companies are unwilling to devote a lot of resources to tasks that do not directly add value.
+
+3. Despite this, companies still want to *appear* dedicated to making quality products. That's how you end up with onerous documentation requirements and trend-chasing statistical metrics. They *seem* like they should work, and it is very difficult to prove that they don't.
+
+### u/unreqistered | 2019-11-02 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f690lfl/
+I always felt there were two type of QA Engineers, the ones consumed by paperwork and the much rarer ones that actually work on quality improvement.
+
+### u/Devi1s-Advocate | 2019-11-02 | score 17 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f692r3b/
+Because everyone yells at us, middle management wants us to solve their dumb self inflicted problems, and the production employees blame us for the garbage that management implements because "someone" had "a good idea".
+
+### u/mustbeaguy | 2019-11-02 | score 5 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f699chj/
+I can give some perspective.  
+
+I've been a Quality Engineer for 10+ years.  I'm in manufacturing but not automotive, but know colleagues (and currently work with a few) that have.  They've come from Automotive (big A), and Tier 1 and 2 suppliers.  My industry is not as lean and has wider margins.  Thus we can afford not to be a 24/7 operation which has its benefits (i.e. less OT).  
+
+In your case, I can say for sure that being in automotive has a lot to do with the misery.
+
+Based on what I have seen, I would not want to work in automotive at all, at least not tied to production.  However, the silver lining is that those who have come from automotive are really at the top of their game.  I see it as the engineering equivalent of surviving New York.  The automotive industry is a crucible that can forge a very good engineer.  My colleagues who came from automotive have honed some career leaping habits.  You may think these are small, but they contribute well on a day to day basis and the results add up.  I try to emulate them, but it's a different experience to have them developed in the crucible that is the automotive industry.  Here are some off the top of my head: the exemplify 5S at both their desks and in thought which has lead to superior time management, their reports are very concise, their problem solving approach is already in the 8D mindset which is a great time saver come report time, their forceful enough (some more than others) to achieve results without being completely alienating.  
+
+Quality Engineering definitely requires a certain personalty type, different from other engineering disciplines.  One has to be persuasive without actual authority because you'll asking many different departments to do things they don't want to do while not being their boss; be anal about following the "rules" but also know when to break them (which requires deep knowledge of the product, its design intent, and its actual use; comfortable operating in the grey because you may have to act without all the data; confident enough to discern when not to act as well; and most importantly be delusional enough to think that you can make a difference.
+
+On the negative side, you are absolutely right in that your engineering education will be wasted.  If this is a major concern, then you should switch to another role.  QEs are meant to be generalists.  QEs need to have a wide breadth of knowledge but depth of knowledge is not as crucial, though useful.  One only needs enough of an engineering background to understand the problem and the fix, but not necessarily come up with the fix itself.  This is one thing I do fear is that if I ever lose my job, I can't really fall back on my degree knowledge.  I'm kinda stuck getting another job as a QE or move into management.  
+
+You will have to do some soul searching.  Do you really hate the job or the industry?  Do you like the tasks that you do but just hate the hours, or the time crunch factor?  This might be an indication that you just hate the industry.  If that's the case just look for a QE job that's NOT automotive.  
+
+Or do you hate that you don't get to work on something more technical?  If that's the case, you could transfer to another department.  
+
+I'm really interested to know your thoughts!
+
+### u/THedman07 | 2019-11-03 | score 4 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69eptr/
+I'm told that's the trick to an effective ISO9001 implementation. It's not about regulating absolutely everything. It's about actually sticking to the procedure you do create.
+
+### u/THedman07 | 2019-11-03 | score 5 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69f7fo/
+It's never appropriate to be an asshole about something like that. There are 1000 ways he can handle the problem without being a dick.
+
+If your regulations cover every single measurement device that might exist in the manufacturing environment including those used for non-critical measurements, you're doing it wrong.
+
+### u/THedman07 | 2019-11-03 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69fqqb/
+I was at a company with an adversarial relationship between one department and several others... It wasn't great... Also I was part of the department that was usually in the wrong.
+
+It's strange to me that it has to be said that people at a company should act like they're on the same team. I was actually more or less called out in an annual review for cooperating with another department too much.
+
+### u/SyuMetal | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69fsuc/
+Did you do FSAE? And are you canadian/american?
+
+### u/greenthat0 | 2019-11-03 | score 5 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69j36a/
+Designers dream are engineers nightmare
+
+### u/Wings-n-blings | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69mift/
+We are living in the same exact hell. I can’t wait to get out of automotive and quality both. I miss small projects for a specific customer with very specific requirements.
+
+### u/ren_reddit | 2019-11-03 | score 4 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69rr7m/
+Or maybe someone from production should get of their ass and point out problems when the products are signed over to production during 0-series, like they bloody hell should.. And if you don't have this step in your process, then that's where your problems are rooted.. 
+I absolutely WASTE 10% of my most valuable time solving mundane and trivial problems in production. Problems labeled: "Stupid design engineers Bla. Bla. Bla" but problems which are in reality ALWAYS caused by Quality problems in manufacturing..
+
+### u/fireball9199 | 2019-11-03 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69sz4c/
+I did not, I wanted to, but my schedule never really liked up, I did mentor a FIRST robotics team all 5 years though. Also, I am American. Also also, I'm pretty much an open book, so I'll answer just about any question someone has.
+
+### u/ren_reddit | 2019-11-03 | score 5 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69tq8o/
+Listen to this guy kid's...He knows... It's vitally important to fight the "meeting to meet" culture..   If you have no input or say at a meeting, don't be there.
+
+### u/n_eats_n | 2019-11-03 | score 4 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f69tqev/
+I call them corporate eunches. Plenty of responsibilities without power.
+
+### u/Eliarch | 2019-11-03 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6a312y/
+Not saying this guy was in the right for being a dick, in fact it sounds like management deemed him to be well beyond what is reasonable. Just saying to consider what some QEs have to put up with. 
+
+The instance of near iso finding was a set of calipers brought out of the offices to the production floor by an office engineer to measure parts on the line.  Guess it was bad timing the auditor was there. Now every fucking piece of measurement equipment in the building is calibrated. We already had a policy that said uncalibrated tools were to remain off the line, but this guy thought he knew better (and liked his personal calipers better) and we paid a price. 
+
+Again, not saying the guy was right to be an ass, just that I know where the frustration can come from when dealing with adherence to policy.   You wouldn't believe how many arguments I've had over 1-2 microns because our prints, policies, and design engineers don't understand measurement uncertainty.
+
+### u/[deleted] | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6a3y2s/
+[deleted]
+
+### u/dtwhitecp | 2019-11-03 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6a4lrx/
+Can confirm
+
+### u/THedman07 | 2019-11-03 | score 5 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6a5v8c/
+It doesn't really if you're frustrated in that moment or you've been frustrated for 20 years acting unprofessional or not dealing with an issue in a reasonable manner is never defensible. Making excuses doesn't make it right.
+
+I don't think calibrating every measurement device in the building is the right solution either... As with most policies, enforcing the existing policies is usually the solution, not creating insanely expensive policy to solve what wasn't even an actual ISO finding. Were they going to pull your cert for one instance? Apparently not.
+
+In reality a policy with a qualification that only covers critical measurements would have served the needs better than creating a solution where you are tracking calibrations on every single thing in the building that could ever possibly be used for a measurement. You've really only created a situation where you might have another "near finding" because of some random thing having an expired calibration and spent a ton of money on certifications that don't add any value at all.
+
+Regulation for the sake of regulation is a mistake.
+
+### u/Assaultman67 | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6aen6e/
+As a process engineer in a previous job, I hated a lot of quality engineers. A lot of them seemed extremely hands off managerial types that didnt get involved until you were already in deep shit. Complete seagull management.
+
+I have no doubt in my mind all my control plans just got rubber stamped without review.
+
+I found myself fighting a lot FOR improved quality controls against quality engineers.
+
+### u/Assaultman67 | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6aer3i/
+It's a necessary position that's shitty to do.
+
+### u/Assaultman67 | 2019-11-03 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6af2m3/
+Exactly. Quality engineers just point out problems with no solution to fix them. Particularly annoying when the problem was known for a while and they didnt care.
+
+### u/P0g1 | 2019-11-03 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6afzxg/
+
+The organization needs to aware of the benefits of stepping out of your regular role and seeing the product from different engineering roles throughout the lifecycle.
+
+I designed a few parts and assemblies and wanted to see it through to the product lifecycle. I pitched to management to send me onsite to the supplier but got denied because it costs too much.
+
+One option if you don't want to leave your organization is to actively seek out field experience on your own time and dime. But even then it only goes so far if it's just a side hustle.
+
+### u/P0g1 | 2019-11-03 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6agz3s/
+My workplace is definitely getting better at this. We started to bring in quality, production ops, and manufacturing engineers to the table starting from concept design.
+
+What I've been noticing though is that people hesitate to bring up an issue early on. But when it comes time for them to sign several months later, they end up with all sorts of issues. It's very frustrating to iterate late in the project cycle.
+
+### u/[deleted] | 2019-11-03 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6apnku/
+[deleted]
+
+### u/[deleted] | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6aqcuq/
+[deleted]
+
+### u/nphil | 2019-11-03 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6as9uy/
+Sounds.. exactly like where I worked. Japanese company. Had to clock in at 6:30AM on the dot, or I was docked "points". Get too many points, and you could get a talking to or get fired eventually. My shift was 6:30 to 3:00PM, but I was never allowed to leave at 3PM, since that was looked down upon for salaried employees. What a load of horseshit. 
+
+Had to go in on Sundays occasionally and most Saturdays. The pay was laughable, and everything was automated to the point where there was hardly anything to learn or do. 
+
+At the job I have now, I roll in at 10 in the morning, do what I need to do and leave when I want to. I'm never ever going back to manufacturing.
+
+If any young aspiring engineers are reading this thinking manufacturing sounds like a cool place to get some "hands on" real life experience.. run! It's incredibly rare to find a manufacturing job that's great. If you're among the lucky few, I'm very jealous of you.
+
+### u/Revolio_ClockbergJr | 2019-11-03 | score 3 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6b2hoi/
+Also, buy better rulers.
+
+### u/coronafire | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6b4axe/
+We've got a great qa team where I work, but in previous workplaces qa has often been seen as "that documentation you just need to have done", and something "we'll deal with later".
+
+It can often fall into the same category as the security team, when project managers are saying "just get it done quicker", qa/sec are saying "slow down and do it properly".
+
+As a design engineer I too would prefer to slow down and do it properly, so often get along well with qa. But somehow that side of things is often not sold well to clients, who then don't really want to pay for it.
+
+### u/ren_reddit | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6bdh9j/
+Concurrent engineering can be both a blessing and a curse depending on execution, but yes, it can be a great a tool to ensure buy in from all levels in the process. It wont remove the problem of "fragmented" knowledge though.. It seems that people have a hard time in realizing the complexity and scale of different interests that the design engineers have to satisfy during the realization of a new product.. I also partly think that's why you will still get the " Dumb Engineers" comments, even when people have had the chance to review products beforehand, they simply don't not see the potential problems in advance..
+
+### u/MasterFubar | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6c5hls/
+That is correct. The trick to implement ISO9001 is to be very careful about what you regulate. Do it very parsimoniously, because once you regulate you must stick to the rules.
+
+I've worked in a ISO9001 certified organization since 1997, and I've seen how it has evolved as people gained experience on it. At first, there were people who seemed obsessed with it, they tried to put everything in the procedures documentation. When it started to bite on them, they became more reasonable. Now the whole system seems to have become quite efficient. We have exact procedures where it matters and we follow those procedures.
+
+### u/[deleted] | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6cphv2/
+[deleted]
+
+### u/OgdenDaDog | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6cpxw6/
+I do quality engineering at an ammunition factory. It is also awful.
+
+### u/slappysq | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6d1web/
+If your place has a quality department or quality engineers, you are doing it wrong. Quality is the lower intestine of engineering and has zero power to fix designs or architecture. At best, all a quality department can do is “test in quality” by rejecting bad product. 
+
+Your entire engineering stack needs to be trained in quality methods and enforcement instead.
+
+### u/hoymenoy | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6drctp/
+I worked as an SQE for 3 years before jumping over to the DRE role. I agree with you. At times it felt like I was carrying the company on my back at the plant. I was the only SQE for wiring and warranty and my phone would go off non-stop all day. It was high stress too having to answer for quality issues that were quality issues by design (we were not able to control or correctly process due to poor design).
+
+### u/THedman07 | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6e1nn4/
+There should be an iso procedure covering the purchase of measurement devices by employees in their personal life. That'll solve the problem!
+
+### u/Revolio_ClockbergJr | 2019-11-03 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6e2fbg/
+Agree! 
+
+My personal standard is, sort by price (lowest first), skip the cheapest one, then buy the next cheapest with 4-5 star non-fake reviews.
+
+Yeah, that’s right assholes, I buy the $4 rulers instead of the $2 rulers. Come fight me.
+
+Also I buy rulers once every ten years so this policy is VERY IMPORTANT
+
+### u/footballfutbolsoccer | 2019-11-04 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6iiqmk/
+AMEN
+
+### u/HolgerBier | 2019-11-04 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f6ij9iz/
+In my small amount of experience it usually had to do with a lack of clarity. I've had meetings where decisions were made and people later complained they weren't involved and yadda yadda, and I've seen meetings where I've doubted why 50%+ of the people including myself are even there. All came down to the fact that people didn't know who does what, who has stakes to hold and so who has to be there.
+
+Can be solved by adding a short "why we have this meeting" bit in the invitation, especially if it has a list of goals like "decide on this or that". Very annoying to have an invitation and you're basically guessing what it's going to be about. 
+
+As with a lot of things there are extremes on both ends that are not good, and figuring out where in the middle to be is not easy.
+
+### u/SeaPower2 | 2019-11-17 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/f7pr7je/
+If you want to be stuck in quality your entire career, go for it. People in quality tend to stay in quality. It's less engineering and more of a technical role.
+
+### u/KillSwitchSBS | 2020-02-27 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/fivltp0/
+Late to this thread but you summed up my experience (13 years in Supplier quality). "Our job is to hold up the stop sign, if management decides to blow past it at 100 mph, then that's their decision but you have to keep holding up that sign (and get your concerns documented).
+
+### u/Confusedengineer7 | 2020-02-27 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/fix90gv/
+Might be three months late but thanks for this! Exactly the same struggle I have been facing in my 1 year in customer quality at a big home appliance manufacturing company(2 years of line quality prior to this) . I get too caught up in few problems going into detail and then i lose focus on getting the results. 
+
+Especially it sucks when you bang the doors of all functions , nothing moves and even the line quality team starts to feel you are just sitting there making reports instead of working on the line to solve issues ...
+
+Somehow I am managing thanks to showing my dedication (Unpaid OTs) and thought process but really I think it's time to move on into a more technical focused role!
+
+### u/[deleted] | 2020-02-28 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/fj1zh6f/
+[deleted]
+
+### u/Miss_Smokahontas | 2021-11-30 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/hmmqw90/
+The real MVP.
+
+### u/Miss_Smokahontas | 2021-11-30 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/hmmrtfs/
+Fuck. Getting arrested over bandaids. I guess I'm going to be on a list soon dealing with lithium batteries FML lol.
+
+### u/hollowiagg | 2022-04-09 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i419bq2/
+Boom.  They puss out every time
+
+### u/hollowiagg | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i41d891/
+I’d probably throw that back at you and say, “Then do it, I’m looking for good enough, that’s all I need.”
+
+### u/everythingstakenFUCK | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i41dn69/
+I suppose we're probably both glad you're not my boss
+
+### u/CowOrker01 | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i420ru8/
+Honestly, it could be a win win for everyone:
+
+If the business is willing to tolerate X amount of risk for Y happening, then sure, let's do this thing, but with our eyes open and our decisions documented.
+
+### u/hollowiagg | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i4213f3/
+You sound more union than engineer.
+
+### u/everythingstakenFUCK | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i4216rq/
+lol okay dude
+
+### u/hollowiagg | 2022-04-09 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i421zl6/
+I had that with PHA and PSM training.  Corporate grew a pair and gave us a solid table with costs of risks at specific costs for scenarios they were willing to incur liability for that could be determined with our training.  Then you had a solid guide to tell you whether you should be drumming up an expense project.
+
+### u/CowOrker01 | 2022-04-09 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i422kwb/
+Nice.  It's like Quality and Legal and Accounting got together and had a baby.
+
+### u/hollowiagg | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i42gpvp/
+Yup, definitely more union.  Passive aggressive, too, the ball-less way to dealing with confrontation.
+
+### u/everythingstakenFUCK | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i42hbnn/
+I'm passive aggressive? You're being a cunt on two year old reddit posts. Go the fuck outside, you stupid bitch
+
+### u/hollowiagg | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i42o8ik/
+There goes your frame.  Fell apart pretty quickly.  The reasons you should be saying no to your boss are you don’t have time, as in you can’t deliver your deadlines or you are incapable/outside of your expertise and/or too much of a learning curve.  You basically told your boss how to do their job and insulted their intelligence, and possibly your own, by telling him there are more qualified people as a “tactful” way of saying no, those are the kind of games union fucks will play.
+
+You don’t know if those more qualified people are already swamped themselves.  Or, those individuals may be overqualified and would be underutilized completing this work.  It may also be work that you need to do where there’s room for improvement.  So, while you can be honest in recognizing/stating others are better/more qualified than you, if you’re competent, you should do it anyway if time allows.
+
+### u/hollowiagg | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i42tscm/
+You probably don’t know that Quality is a different animal.  Production is go go go, and Quality is no no no.  Two separated factions within the company that’s designed to argue with one another to force conflict and compromise so you’re not shipping garbage out the door and you’re not spending all of the companies resources to make a single widget.  Optimally, it shouldn’t be a choice as in Quality OR Quality, it should be harmonious in Quality AND Quantity.  Maximizing the arithmetic product of these two should maximize profits.
+
+### u/hollowiagg | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i42u4la/
+Yeah, but this will happen anyway.  It happens to me on my own projects.  Just details I didn’t consider weeks later after the budget is approved and I’m like “ah, shit”.
+
+### u/hollowiagg | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i42veay/
+It has to be that way.  The fact that you’re annoyed is why.  You can’t be the inspector of your own work and give it an official stamp of approval when the consumer isn’t you and you aren’t using your own personal resources to manufacture.
+
+### u/Assaultman67 | 2022-04-09 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i43bgm1/
+This post is two years old, but I don't think you understand.
+
+I often found *myself* in the quality control role. I was the one highlight these issues and saying "We need to implement controls for X". And no one gave a shit until the 8D started rolling in and the problem became real. People in Quality Control acted more like an obstacle than an ally often rejecting stricter process control changes. Then after the 8D, the question of "How could this happen?" would surely pop up. Emails would get forwarded from years ago that were convieniently ignored because it didn't support their delusions of past events. Pissed me off beyond belief.
+
+### u/hollowiagg | 2022-04-10 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i449aps/
+Yeah, someone dug it up and I started replying.  Wasn’t checking dates.  Sounds like your quality team was jaded or bogged down.
+
+### u/Kit-ra | 2022-04-15 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i4s972x/
+Well, aren't you just a peach.
+
+### u/hollowiagg | 2022-04-15 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i4t7xot/
+Yeah, someone necro’d this thread and I just piled on not really checking dates.  So, he may not feel that way now.  But he made no indication he felt otherwise.  I’d probably look back at this two years from now and say, “what the fuck, me of 2 years ago knows nothing.”
+
+### u/DSNCB919 | 2022-04-17 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/i51vvxi/
+Quailty and validation are wannabe engineers run if u want to be technical. Stay if u want a easy paper job
+
+### u/mta1741 | 2022-08-05 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/ij2vyhv/
+Anychance I could get that 1 page checklist?
+
+### u/ShawshanxRdmptnz | 2022-08-26 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/iltjvta/
+I've been doing Quality for about a decade (5 in systems/ 5 in engineering).  I originally entered because I enjoyed improving processes.  I can agree that the documentation doesn't always improve the process and it only becomes a CYA thing for audits.  However, when done right it should allow the process to function as intended relatively smoothly.  You just have to keep it as clear and concise as possible.
+
+&#x200B;
+
+As far as engineering, it's been the opposite.  I list out CTQ characteristics and where the process fails and show the results to the process engineer.  Process engineer wants to blame everything on the operators rather than work on solutions. (I worked with QE's that blamed people and not the process a lot as well).  So it's been difficult to make meaningful improvements to the process.  Unfortunately true "process" improvements only occur when you fail enough product or they need to increase production.
+
+### u/ShawshanxRdmptnz | 2022-08-26 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/iltkalg/
+Also the ones that try to improve processes but get argued with by process engineers unless you fail enough product or production needs to be increased.
+
+### u/ShawshanxRdmptnz | 2022-08-26 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/iltkw1h/
+From someone else doing quality for over a decade, this about sums it up.   At its worst it can be a paper pushing job like the rest, and at its best you might actually improve a process.
+
+### u/mustbeaguy | 2022-08-26 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/iltphd6/
+What industry are you in?
+
+### u/ShawshanxRdmptnz | 2022-08-26 | score 2 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/iltuzp4/
+Started out in Automotive/Aerospace, now in polymers for standard 9001.
+
+### u/Smart-Departure5468 | 2023-01-24 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/j5oi65w/
+Still in aerospace ( 7 years) and it sucks.  My employer has this thing called a MSV and IQ where instead of an inspector buying off the work the operator is responsible.  And when you have problem people who keep making everyone's life hell they never get written up or fired.  The attitude of production is that's final or flights problem as they are the last ones to shake the aircraft.  Everything is treated as an emergency that needs fixed today and when you try to sort priorities every manager and VSL wants their stuff to be top priority.  In 2 years I went through 4 bosses as my QMs shuffled around to different departments.  It seems like QMs in aerospace have a shelf life of 2 to 5 years.
+
+### u/GirthBrooks883 | 2023-01-31 | score 1 | https://www.reddit.com/r/AskEngineers/comments/dqicr0/comment/j6n51n7/
+I have a bachelors in Mechanical Eng. and have worked in Quality roles since college. 3 years in Automotive as an SQE, 1 year as a Plastics QE, and 1 year in Semiconductor QE. 
+
+Favorite was Automotive. Most comfortable was Semiconductor. Dreaded plastics
+
+Automotive is like boot camp, but you are recognized for your contribution. The work you put in often had an equal or greater output. I was fortunate enough to be with a team (100+ people) that recognized and gave me "super-hero" moments for fixing an issue and keeping the line running optimally. I was at one of the big 3 and I can see how supplier QE's aren't as happy because they'd get barked at by my me and the whole plant staff.
+
+Plastics was not it for me. Aerospace and Medical grade requirements meant I was validating all day with CMM and then telling customers we need deviations because we couldn't produce what we said we could just to generate the sale.
+
+Semiconductor. Interesting stuff, not much to touch on here. More build quality issues than anything else, complex systems that require experienced mechanics. Tough to add quality into non-assembly line, high isolation types of manufacturing. 
+
+All in all, yeah my degree is fading fast and I'm reconsidering this Quality niche I'm stuck in. Its had Highs and Lows, and I do believe you stay put forever or move into management. Not much else to look forward to unless you are fortunate enough to love your work, your co-workers, or the almighty BOTH. Quality is a great opportunity to work with many departments, not have to be too technical and give yourself a great shot to move up in a company, and earn respect if you work for it.

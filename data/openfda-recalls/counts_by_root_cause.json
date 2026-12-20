@@ -1,0 +1,193 @@
+{
+  "query_url": "https://api.fda.gov/device/recall.json?count=root_cause_description.exact&limit=1000",
+  "retrieved_at_utc": "2026-12-20T23:22:04Z",
+  "api_meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18"
+  },
+  "results": [
+    {
+      "term": "Other",
+      "count": 8931
+    },
+    {
+      "term": "Device Design",
+      "count": 7710
+    },
+    {
+      "term": "Under Investigation by firm",
+      "count": 7103
+    },
+    {
+      "term": "Process control",
+      "count": 6684
+    },
+    {
+      "term": "Nonconforming Material/Component",
+      "count": 6012
+    },
+    {
+      "term": "Software design",
+      "count": 3552
+    },
+    {
+      "term": "Packaging",
+      "count": 1667
+    },
+    {
+      "term": "Component design/selection",
+      "count": 1637
+    },
+    {
+      "term": "Packaging process control",
+      "count": 1464
+    },
+    {
+      "term": "Process design",
+      "count": 1225
+    },
+    {
+      "term": "Employee error",
+      "count": 1164
+    },
+    {
+      "term": "Process change control",
+      "count": 1002
+    },
+    {
+      "term": "No Marketing Application",
+      "count": 973
+    },
+    {
+      "term": "Error in labeling",
+      "count": 898
+    },
+    {
+      "term": "Labeling design",
+      "count": 868
+    },
+    {
+      "term": "Package design/selection",
+      "count": 850
+    },
+    {
+      "term": "Material/Component Contamination",
+      "count": 718
+    },
+    {
+      "term": "Unknown/Undetermined by firm",
+      "count": 655
+    },
+    {
+      "term": "Equipment maintenance",
+      "count": 653
+    },
+    {
+      "term": "Labeling Change Control",
+      "count": 609
+    },
+    {
+      "term": "Labeling mix-ups",
+      "count": 576
+    },
+    {
+      "term": "Component change control",
+      "count": 539
+    },
+    {
+      "term": "Mixed-up of materials/components",
+      "count": 437
+    },
+    {
+      "term": "Radiation Control for Health and Safety Act",
+      "count": 437
+    },
+    {
+      "term": "Labeling False and Misleading",
+      "count": 392
+    },
+    {
+      "term": "Pending",
+      "count": 344
+    },
+    {
+      "term": "Use error",
+      "count": 330
+    },
+    {
+      "term": "Storage",
+      "count": 306
+    },
+    {
+      "term": "Packaging change control",
+      "count": 305
+    },
+    {
+      "term": "Vendor change control",
+      "count": 288
+    },
+    {
+      "term": "Environmental control",
+      "count": 249
+    },
+    {
+      "term": "Software Design Change",
+      "count": 236
+    },
+    {
+      "term": "Software change control",
+      "count": 226
+    },
+    {
+      "term": "Incorrect or no expiration date",
+      "count": 187
+    },
+    {
+      "term": "Software Manufacturing/Software Deployment",
+      "count": 141
+    },
+    {
+      "term": "Software design (manufacturing process)",
+      "count": 128
+    },
+    {
+      "term": "Reprocessing Controls",
+      "count": 115
+    },
+    {
+      "term": "PMA",
+      "count": 109
+    },
+    {
+      "term": "Manufacturing material removal",
+      "count": 98
+    },
+    {
+      "term": "Software in the Use Environment",
+      "count": 82
+    },
+    {
+      "term": "Release of Material/Component prior to receiving test results",
+      "count": 76
+    },
+    {
+      "term": "Finished device change control",
+      "count": 50
+    },
+    {
+      "term": "Counterfeit",
+      "count": 4
+    }
+  ],
+  "derived_checks": {
+    "number_of_distinct_terms": 43,
+    "sum_of_counts": 60030,
+    "endpoint_total_records": 60043,
+    "endpoint_total_source": "meta.results.total of https://api.fda.gov/device/recall.json?limit=1 retrieved 2026-12-20T23:20:06Z",
+    "records_without_root_cause_description": 13,
+    "records_without_root_cause_check_url": "https://api.fda.gov/device/recall.json?search=_missing_:root_cause_description&limit=20",
+    "note": "sum_of_counts + records_without_root_cause_description = endpoint_total_records (60030 + 13 = 60043)"
+  }
+}

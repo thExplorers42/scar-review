@@ -1,0 +1,42 @@
+{
+  "query_url": "https://api.fda.gov/device/recall.json?limit=1",
+  "retrieved_at_utc": "2026-12-20T23:20:06Z",
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-18",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 60043
+    }
+  },
+  "sample_record_top_level_fields": [
+    "action",
+    "additional_info_contact",
+    "address_1",
+    "cfres_id",
+    "city",
+    "code_info",
+    "distribution_pattern",
+    "event_date_initiated",
+    "event_date_posted",
+    "event_date_terminated",
+    "firm_fei_number",
+    "k_numbers",
+    "openfda",
+    "postal_code",
+    "product_code",
+    "product_description",
+    "product_quantity",
+    "product_res_number",
+    "reason_for_recall",
+    "recall_status",
+    "recalling_firm",
+    "res_event_number",
+    "root_cause_description",
+    "state"
+  ],
+  "sample_record_product_res_number": "Z-0001-04"
+}

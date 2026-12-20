@@ -1,0 +1,168 @@
+SOURCE: Elsmar Cove forum thread
+TITLE: Customer Directed Supplier Requirements | Elsmar Cove Quality and Business Standards Discussions
+URL: https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/
+RETRIEVED: 2026-12-21 via Playwright (Cloudflare)
+PAGES: 3
+NOTE: quoted text from earlier posts is abbreviated as [QUOTED: ...]
+
+===== PAGE 1 (https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/) =====
+### danielle.quality | Registered | 2026-04-15T09:08:06-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734006
+I am a SQE and having consistent quality issues with a customer directed supplier. 
+
+According to IATF, 8.4.1.3, customer-directed sources, we have to monitor as with regular suppliers, but what clause or where can I find information further on customer directed suppliers? I reviewed sections 9 Performance Evaluation & 10 Improvements and couldn't find much more on customer directed suppliers.
+
+Any additional information would be appreciated.
+
+Thank you
+
+### Golfman25 |  | 2026-04-15T10:21:17-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734007
+Unfortunately, under IATF you are responsible for the performance of customer directed suppliers.  The only thing you can really do is push them towards improvement, document your issues, and be ready to address your customer with the issues you are having.  They can either put pressure on the supplier to improve or look for a new one.
+
+### Scanton | Quite Involved in Discussions | 2026-04-15T11:35:34-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734008
+Unfortunately, when you are the “small guy” the only thing you can do is document and clearly communicate the problems you are having on a regular basis, if the customer insists you must use a specific supplier then you have to use them as that is a Customer Specific Requirement. 
+
+Just monitor and record their performance like every other supplier and keep communicating these issues to the supplier and your customer as there is not much more you can do.
+
+### Johnnymo62 | USA Semiquincentennial | 2026-04-15T14:32:38-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734019
+I had luck getting my customer to help with directed suppliers.  My customer F*** was helpful when I pointed out how their directed supplier was causing delivery issues.
+
+### ChrisM | A little more than Quite Involved in Discussions | 2026-04-16T03:07:11-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734025
+Make sure you communicate the issues with this customer-nominated supplier to your customer. One of the most sure-fire ways of getting support and help from your supplier is if you point out how much money it is costing you to deal with this troublesome supplier and the effects that is having on the costs you are passing on to your supplier in your pricing as a consequence.  They won't like having to pay you more that they have to.....
+
+### Scanton | Quite Involved in Discussions | 2026-04-16T08:04:50-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734030
+[QUOTED:  ChrisM said: Make sure you communicate the issues with this customer-nominated supplier to your customer. One of the most sure-fire ways of getting s ...]
+
+Unfortunately my customer was well aware of our situation and not only didn't care but also wasn't allowing any additional costs to be passed on or tolerate any late deliveries (American multinational who management stated "your problems are your problems"), this went on for 10 years until my customer upgraded their machines and then realised they now couldn't use the material themselves, so not only did they work with the supplier to improve the material but also found better alternate suppliers that we could also use.
+
+As I said before, you can monitor, document and communicate your a$$ off, if your customer and supplier doesn't give a fig there is little more you can do, so do your best to make them care (I tried for 5 of those 10 years) and then stop pointlessly hitting your head against that brick wall and just monitor, document and communicate.
+
+### Emmyd | Involved In Discussions | 2026-05-11T16:05:05-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734538
+My company just completed a surveillance ISO 9001 audit and got hit hard with a major NC for Supplier Control.  The vast majority of our suppliers are customer mandated and we have very little authority to get corrective actions completed for poor delivery performance and quality issues.  We have tried to involve customers with limited success.  I'm now trying to figure out a way to answer a NC for not exerting more control over customer mandated suppliers - even when I've explained all that we have done to get responses.  
+
+Has anyone else ran into an auditor that resisted explanations like this?
+
+### Sidney Vianna | Post Responsibly | 2026-05-11T16:48:22-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734539
+If you want real help pushing back on a CB NC, transpose exactly how the auditor phrased the statement of the nonconformity and the requirement allegedly being violated, including the sanitized evidence being reported.
+
+### Golfman25 |  | 2026-05-11T17:04:53-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734540
+[QUOTED:  Emmyd said: My company just completed a surveillance ISO 9001 audit and got hit hard with a major NC for Supplier Control. The vast majority of our s ...]
+Yeah, post the finding.  I think the devil will be in the details on this one. 
+
+Fact is none of us really have "control" over any supplier -- i.e.; getting good delivery, corrective actions, etc.  All we can do is monitor and hope.  And really all you are required to do is treat them like any other supplier.  If they consistently get low supplier ratings, so be it -- it's problem to address with you customer.
+
+### Emmyd | Involved In Discussions | 2026-05-11T17:25:25-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/#post-734543
+Here is the finding as it was worded:
+Clauses cited: 8.5.6; 8.4
+Finding: Changes to processes shall be reviewed, approved and validated prior to implementation, and externally provided processes, products, and services must be controlled to ensure conformity to requirements. Objective evidence indicates that these requirements are not consistently met, as evidenced by lack of approval and validation of changes and failure to enforce supplier corrective actions.
+
+Risks: Uncontrolled changes and ineffective supplier management increase the risk of introducing nonconformities into the process, which may not be detected until after product realization or customer delivery.
+
+Evidence: 
+Change control: Missing approvals
+No validation before release
+Communication gages ("no notification")
+Supplier Control: Repeated CAR requests without closure
+Delivery variability not controlled
+Weak 8D responses
+No enforcement of supplier performance
+
+===== PAGE 2 (https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2) =====
+### Kronos147 |  | 2026-05-11T18:18:56-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734544
+Change control: Missing approvals - Are these approvals in your QMS? Are we talking supplier approval? Do the customer specified sources go though the same process as all others?
+No validation before release - What is not being validated? The PO flowdown?
+Communication gages ("no notification") - Not sure what this means. Is your organization flowing down inspection gages/methods on some ordrs, but not all? If so, is there some kind of a risk score with defined thresholds that say when that is ok?
+
+Supplier Control: Repeated CAR requests without closure - This is the tough one. It can be hard to get traction on a SCAR. Does your QMS have defined thresholds on when you should SCAR? If so, did the ones not returned meet the criteria?
+
+Delivery variability not controlled - Does your OTD requirement have enough flexibility for some of your suppliers? Do you have to make up (earlier) dates on your PO to them to actually get it on time, or are there other variables? When the supplier acknowledges the PO, do they inform if the date is unrealistic/will not be met?  
+Weak 8D responses - Back to the tough one... did you really need to SCAR? If so, did you ask for a virtual meeting to help them look at their responses?
+No enforcement of supplier performance - Do you have one scale, or one for your suppliers, one for customer defined suppliers?
+
+### Sidney Vianna | Post Responsibly | 2026-05-11T19:30:54-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734545
+The statement of the nonconformity is not clearly worded, but it seems that some of the failings fall on your side, such as change control and processes revalidation. 
+
+As for supplier lack of responsiveness to SCARS, 8D’s etc, there are two obvious channels: 
+
+1• a 3-way meeting between your organization, your customer that mandates the suppliers and the delinquent supplier. Since your customer has the authority to designate the source, making them present in these uncomfortable meetings tend to get the suppliers attention. 
+
+2• trigger feedback via OASIS to the supplier CB. When the supplier feels that you are serious and your feedback can jeopardize their AS certification, they tend to treat things much more seriously. 
+
+But, as already previously mentioned, make sure your SCAR’s are valid and are not being ignored for being spurious. That is a common problem in aerospace. 
+
+Good luck.
+
+### Golfman25 |  | 2026-05-11T23:23:34-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734546
+[QUOTED:  Sidney Vianna said: The statement of the nonconformity is not clearly worded, but it seems that some of the failings fall on your side, such as chang ...]
+Not sure where you are getting an aerospace application.  Poster indicated it was a plain old ISO audit.
+
+### Golfman25 |  | 2026-05-11T23:56:12-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734547
+[QUOTED:  Emmyd said: Here is the finding as it was worded: Clauses cited: 8.5.6; 8.4 Finding: Changes to processes shall be reviewed, approved and validated p ...]
+This is horrible write up of a finding.  The auditor is mixing to "remotely" related clauses which makes it impossible to determine what the issue is.  Seriously how are you supposed to do a root cause analysis on that?   
+
+Start with 8.4.  That has 3 subsections, (1) General, (2) control and (3) information.  Which is at issue?  Seems there are three pieces of evidence here:  CAR requests, Delivery issues and supplier performance.  
+
+Start with the easy one.  8.4.1 requires supplier performance monitoring but there is no "enforcement" requirement.  You can use "D" graded suppliers if you so choose.  So unless your system adds some type of "enforcement" mechanism (i.e.; new business hold), I would ask to see the shall which makes that "evidence" applicable.  Delivery issues could fall under this as well -- you can use supplier that constantly delivery late.  The question would be what are you doing to mitigate their late deliveries?  
+
+As for CARs and 8Ds, I see no requirements for these at all.  And as you know, you can't force them to comply.  So the real question is, if you're having an issue, what are you doing on your end to mitigate the issue.  So, for example, if they send you out of spec parts, have you implemented more vigorous inspection since they don't seem to care? 
+
+8.5.6 deals with change control.  If the supplier is making changes without notice or authorization, that can be an issue.  But again, what are you doing to mitigate that?  Increased inspections and monitoring would probably be in order.  
+
+In addition, having all of these issues with a customer directed supplier, hopefully there is some notice to the customer.  Not that there is any resolution.  
+
+So all of this begs the question.  Is this "evidence" limited to a single customer directed supplier?  Or do you really have a problem with your overall supplier control process?  If it is limited to customer directed suppliers because you have determined you can't do anything, then I would push back on the "major."
+
+### Ed Panek | QA RA Small Med Dev Company | 2026-05-12T10:53:00-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734551
+ISO 9001:2015 clause 8.5.6 requires the organization to review and control changes for production or service provision to the extent necessary to ensure continuing conformity with requirements. It does not automatically require every process change to be “validated prior to implementation.”
+
+Validation is required where necessary, based on the nature of the change and risk. The finding should not convert a risk based requirement into a blanket rule.
+
+I would respond "We do not agree with the finding as written. ISO 9001 clause 8.5.6 does not require all process changes to be validated prior to implementation; it requires changes to be reviewed and controlled to the extent necessary to ensure continuing conformity."
+
+### Emmyd | Involved In Discussions | 2026-05-12T12:38:09-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734553
+So, these findings were for 2 separate items.  Our auditor "grouped" findings together - one of our other findings covers 4 separate processes/clauses.
+
+The auditor was concerned that we weren't mitigating the risks to passing through non-conforming supplied product.  We tried showing evidence that we had involved our customers in trying to resolve the open issues, but he wouldn't accept that.  I explained multiple times and ways the fact that most all of our suppliers are customer mandated, and that for ones we chose, we have changed suppliers for scorecard/performance issues.  Again, the auditor wouldn't accept this.  I'm struggling to respond to all of his findings and needed a gut check to make sure I wasn't off in left field with objections to these.
+
+For the delivery issues, my company dings the supplier for not only late deliveries, but early ones as well.  Most issues we encounter are not critical high risk propositions.  We are able to mitigate those risks using safety stock to cover delivery issues, and on the rare occasions where there have been quality issues, the suppliers are able to certify stock in a reasonable time frame without shutting down our customers.
+
+### Golfman25 |  | 2026-05-12T19:09:57-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734557
+[QUOTED:  Emmyd said: So, these findings were for 2 separate items. Our auditor "grouped" findings together - one of our other findings covers 4 separate proce ...]
+I hate when auditors "group" findings.  It just makes things that much more difficult to unwind.   Either write them all, or pick the one with the biggest bang for the buck.  It doesn't have to be that hard.  I would request that they be separated -- make the auditor do his job.    
+
+In terms of passing through non-conforming product, have there been any incidents?  Or is it just speculation?   
+
+And how do you verify incoming product?  If you a doing something like receiving inspection, why would any of this matter?  You would be catching the issues.  And it sounds like you are, given the multiple CAR requests.  Or are the issue ending up with your customer, at which time you do a CAR request on the supplier?       
+
+At the end of the day, what is really going on?  Are these suppliers messing you up so bad that it affects your customer?  Or is it just noise that your auditor has latched on to.
+
+### Emmyd | Involved In Discussions | 2026-05-13T09:13:13-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734561
+I reached out to the auditor late yesterday asking for more clarification.  He replied, but it seems that he is confused as well. In his email, he included as evidence our Quality Alerts log, which has nothing to do with external suppliers at all.  We have internal and external quality alerts - but that only means if the customer finds issues we flag them as external and if we find them before the product ships, we call them internal.  We have had zero pass through quality issues from our suppliers to our customers.  Most of the supplier corrective actions are related to delivery problems and we have addressed this risk on critical parts by adding safety stock.
+
+### Sidney Vianna | Post Responsibly | 2026-05-13T10:04:18-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734563
+[QUOTED:  Emmyd said: I reached out to the auditor late yesterday asking for more clarification Click to expand...  ...]
+One mistake many registrants make is to limit their communication channels to the auditor. Remember, you signed a contract with a certification body, not an auditor. CB’s are required to have processes in place to receive and deliberate on appeals AND complaints. As you describe the situation, it seems to me that it is time for you to engage with the CB technical manager about the validity and/or categorization of the NC.
+
+### Golfman25 |  | 2026-05-13T10:34:12-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-2#post-734564
+[QUOTED:  Emmyd said: I reached out to the auditor late yesterday asking for more clarification. He replied, but it seems that he is confused as well. In his e ...]
+I am going to agree with Sidney.  Try moving up the ladder to at least get the findings separated and detailed enough so you can answer.  Get them broken down by "the shall."  
+
+8.5.6 has two shalls:  1) review and control changes . . . to the extent necessary . . .  AND 2) retain documented information of review and authorization . . .   
+
+So there are two questions here:  first are the changes reviewed? and is there documentation supporting that review?  It seems like there might be a lack of documentation.   
+
+Section 8.4 has nothing about delivery requirements.  So don't tie yourself in with anything.  And if you have mitigated with safety stock, I am not sure what the auditor wants.  That is exactly what is supposed to happen.
+
+===== PAGE 3 (https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-3) =====
+### Emmyd | Involved In Discussions | 2026-05-13T10:49:55-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-3#post-734565
+8.5.6 has two shalls: 1) review and control changes . . . to the extent necessary . . . AND 2) retain documented information of review and authorization . . .
+
+Yes, we review, control changes and approve them before they are made.  These are documented in a log that is kept in the cloud.  He was saying that we didn't "validate the changes before release".  Basically, we didn't have an approval step for a draft between the initial approval and update before the change was released to the floor.
+
+### Golfman25 |  | 2026-05-13T11:35:43-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-3#post-734568
+[QUOTED:  Emmyd said: 8.5.6 has two shalls: 1) review and control changes . . . to the extent necessary . . . AND 2) retain documented information of review an ...]
+As someone posted above, "show me the shall" -- were does 8.5.6 state that validation is required.  It specifically says you need review and authorization, and any necessary actions arising from the review -- which is your call what is necessary.  I'd appeal it.  
+
+As an aside, the IATF standard does specifically require validation.  Maybe the auditor is confused.
+
+### Emmyd | Involved In Discussions | 2026-06-08T09:16:54-0400 | https://elsmar.com/elsmarqualityforum/threads/customer-directed-supplier-requirements.92279/page-3#post-734992
+An update - I ended up asking him so many questions that he took this finding down to an OFI.  He also wrote 3 other majors, and when all the evidence he didn't ask for that he should have while following the audit trail was provided, he closed those and made those minors.  Still not sure how that is a thing, but hopefully we will have a new auditor next year.
