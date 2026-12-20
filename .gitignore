@@ -4,3 +4,5 @@ node_modules/
 .DS_Store
 data/**/raw/
 data/**/*.zip
+data/**/_staging/
+research/raw/
