@@ -115,8 +115,14 @@ def build(raw_dir, spec_path, listing_path, out_prefix):
             head = paras[0][1]
             obs = span(paras, s["observation"], body)
             det = span(paras, s["observation_detail"], body) if s.get("observation_detail") else ""
-            resp = span(paras, s["response"], body)
-            crit = span(paras, s["critique"], body)
+            # either a sentence span ("response") or exact text ("response_text", verified below)
+            resp = s["response_text"] if s.get("response_text") else span(paras, s["response"], body)
+            crit = s["critique_text"] if s.get("critique_text") else span(paras, s["critique"], body)
+            if s.get("observation_text"): obs = s["observation_text"]
+            blk = body[paras[0][0]: paras[-1][0] + len(paras[-1][1])]
+            for name, q in (("response_text", s.get("response_text")), ("critique_text", s.get("critique_text"))):
+                if q and q not in blk:
+                    raise ValueError(f"{name} not found inside this observation block")
             for name, q in (("observation", obs), ("observation_detail", det), ("response", resp), ("critique", crit)):
                 if q and q not in txt:
                     raise ValueError(f"{name} not an exact substring")

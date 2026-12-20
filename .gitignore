@@ -6,3 +6,9 @@ data/**/raw/
 data/**/*.zip
 data/**/_staging/
 research/raw/
+# Large or rebuildable data (see DATA.md "Reproduce")
+data/openfda-recalls/_pages/
+data/openfda-recalls/_work/
+data/openfda-recalls/supplier_related_recalls.jsonl
+data/fda-citations/citations.csv
+data/fda-warning-letters/listing/
