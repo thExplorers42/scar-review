@@ -1,0 +1,74 @@
+# SCAR review: install and test (judges)
+
+About 10 minutes, plus about 1 minute of waiting for AI reviews.
+
+## What you need
+
+- A Jira Cloud site with **Jira Service Management**, where you are a Jira admin.
+- **Rovo turned on**, for the agent. A Forge demo site (`forge site provision`) has it; Cloud developer sites don't.
+- For the MCP part only: an **organisation admin** on that site, to turn on the app's MCP tools.
+
+## 1. Install
+
+1. Open the install link from the submission and choose your site. *(human: distribution link)*
+2. Approve the permissions. The app reads and writes Jira work items and JSM requests, creates one request type and the demo customers, and stores its review records in Forge storage. It sends no data outside Atlassian; its only AI is Forge LLM.
+
+## 2. Set up (1 minute)
+
+1. Open **Jira settings** (gear) → **Apps** → **SCAR review** in the left menu.
+2. Under **1. Service project**, choose a service project and click **Set up**. The app adds the request type **Supplier corrective action (SCAR)** and shows "Requests of type Supplier corrective action (SCAR) in *your project* are reviewed."
+3. Under **4. Demo data**, click **Add demo data**. If your profile hides your email from apps, type your email address first. The demo contacts are plus-addresses of it, so any JSM notification goes only to you.
+
+   In about a minute it adds:
+   - three fictional suppliers, one contact each;
+   - three closed SCARs, imported as supplier history;
+   - three open SCARs: Kestrel (**Ready to decide**), Brightwater (**Rest promised**) and Calder, the golden one, waiting for the supplier's reply.
+
+   Supplier names end in "(demo)" and every demo request has the label `demo-data`.
+
+## 3. The golden journey (5 minutes)
+
+1. **Open the golden SCAR.** In your service project, search for `labels = demo-golden`. It is "Seal gap on sterile barrier pouch, part 317036, lot L26-1042". In the right sidebar, open **SCAR review**. The collapsed status says **Waiting for supplier**.
+2. **The supplier's first reply.** In the panel, click **Add a reply received elsewhere**. Paste the whole text of [`tools/fixtures/calder-r1.txt`](../tools/fixtures/calder-r1.txt), a supplier email forwarded by the engineer, and click **Add and review**.
+
+   In real use the supplier just replies to JSM's email, or answers in the portal. The app reviews those replies the same way.
+3. **Wait about 15–40 seconds.** The status goes from **Reviewing reply** to **9 questions to send**. Open the panel:
+   - **"Operator error for the third time"**: this reply and the supplier's two earlier SCARs are quoted side by side, each earlier one marked "closed as effective, then the part failed again".
+   - Each finding quotes the supplier's own sentence, names the 8D step, and links the published guideline behind the rule.
+4. **Send the questions.** Untick any you don't want and edit the draft if you like. Then click **Send to supplier** → **Send**. The questions appear as a public comment in your name, JSM emails them to the demo contact (your plus-address), and the request moves to **Waiting for customer**.
+5. **The supplier's second reply.** First attach the three files in [`tools/fixtures/calder-r2-attachments/`](../tools/fixtures/calder-r2-attachments/) to the request, because the reply says they are attached. Then add [`tools/fixtures/calder-r2.txt`](../tools/fixtures/calder-r2.txt) the same way as step 2. After the review the panel shows **Ready to decide**, with every 8D step covered.
+6. **Accept.** Click **Accept response**, keep or edit the note to the supplier, then click **Accept and start watch**. The status shows **Watching, 90 days left**.
+7. **A repeat (optional).** Raise a new request of type **Supplier corrective action (SCAR)** on behalf of **Dana Whitfield**, with the part number in the summary. For example: "Seal gap again on pouch part 317036, lot L26-1101". Open the accepted SCAR again: it shows **Repeat found**, with **Reopen and send** and **Not the same problem**.
+
+The other demo SCARs show the other states. **Kestrel** is ready to accept. **Brightwater** has containment now and the full 8D promised by a date.
+
+## 4. Rovo agent (2 minutes)
+
+1. Open **Rovo chat** from the top bar and choose the agent **SCAR reviewer**.
+2. Ask any of:
+   - "Which SCARs need my attention?"
+   - "Has Calder Packaging given the same root cause before?"
+   - On a SCAR, "What is missing from the supplier's reply on this request?"
+   - "Check an 8D reply that I paste here", followed by any 8D text.
+
+   The agent quotes the supplier and links each request. It only reads: sending, accepting and closing stay in the panel.
+
+## 5. MCP tools (optional, 3 minutes)
+
+1. An organisation admin turns on the app's MCP tools: **admin.atlassian.com** → **Apps** → **Sites** → your site → **Connected apps** → **SCAR review** → **View app details** → **Expose tools to MCP-compatible apps** → **Enable**.
+2. Connect an MCP client to `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02` and sign in with your Atlassian account. In Claude Code, for example:
+
+   ```bash
+   claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02
+   ```
+
+   Then run `/mcp` to sign in.
+3. Ask: "Summarise Calder Packaging's SCAR history for our quarterly supplier review" or "Which supplier corrective action requests need me today?"
+
+   The four tools are `list-scars-needing-attention`, `get-scar-review`, `get-supplier-history` and `check-8d-text`. They read Jira as you, so they return only requests you can see. To give a third-party agent the method as well, load the open skill file [`app/skills/supplier-8d-review/SKILL.md`](../app/skills/supplier-8d-review/SKILL.md).
+
+## If something looks off
+
+- **"The review didn't finish" with the AI usage limit:** Forge LLM allows unpaid apps about $1 of AI per clock hour, roughly 24 reviews. Wait for the next hour, then click **Review again**.
+- **A supplier can't add a description or files on the portal:** request types created by an app have only a Summary field. Add Description and Attachment in Project settings → Request types → Supplier corrective action (SCAR). Engineers raising SCARs on a supplier's behalf don't need this.
+- **The panel doesn't appear on a work item:** by design, it shows only on SCARs in the configured project.

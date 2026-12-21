@@ -4,6 +4,7 @@
 # Run inside apps/tools/with-browser.
 T=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/tools
 D=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/tools/browser
+/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/tools/browser/guard.sh || exit 4
 out="$1"; what="${2:-both}"
 $T/look "/jira/settings/apps/c3956479-c6c4-4cde-bc7a-624dabeb1a02/98089739-9b00-4aa5-9d4e-140549ab0483" "$out-0.png" 14 || { echo "look failed ($?)"; exit 3; }
 if [ "$what" != "demo" ]; then

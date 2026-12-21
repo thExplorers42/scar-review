@@ -27,7 +27,7 @@ SCAR review is a Forge app that adds a thin layer to Jira Service Management (JS
 
 - **It reviews each supplier reply when it arrives** (by email, in the portal, or forwarded or pasted by the engineer) and checks it against the 8D steps.
 - **It quotes the supplier.** Every finding shows the supplier's own sentence, and code checks each quote word for word against the reply.
-- **It remembers.** It compares the reply with the same supplier's earlier SCARs: "Operator error for the third time", "Retraining again, as in SQE-13, which didn't hold".
+- **It remembers.** It compares the reply with the same supplier's earlier SCARs and says when a root cause or a fix comes back: "Operator error for the third time", with every earlier answer quoted next to this one.
 - **It drafts questions, not verdicts.** The engineer edits, drops or sends them. Nothing reaches the supplier without the engineer's click.
 - **It watches the fix.** Accepting a reply starts a repeat watch (90 days by default). A new SCAR for the same supplier and part during the watch flags a repeat; when the watch ends quietly, the engineer closes the SCAR as effective.
 - **It works from Rovo and MCP.** The "SCAR reviewer" Rovo agent and any MCP client can list the SCARs that need attention, explain a review, show a supplier's history or check pasted 8D text.
@@ -41,7 +41,7 @@ Category: **Apps for Specialized Industries** (manufacturing; medical devices). 
    1. Choose a service project and click **Set up**. This adds the request type "Supplier corrective action (SCAR)".
    2. Optional, recommended: in **4. Demo data**, click **Add demo data**. In about a minute it adds three fictional suppliers (one contact each, using plus-addresses of your own email), three closed SCARs as supplier history, and three open SCARs.
 3. **Open the golden SCAR:** in the service project, open "Seal gap on sterile barrier pouch, part 317036, lot L26-1042" (label `demo-golden`). In the right sidebar, open **SCAR review**.
-4. **Add the supplier's reply:** click **Add a reply received elsewhere** and paste the text of [`tools/fixtures/calder-r1.txt`](tools/fixtures/calder-r1.txt): the supplier's first reply, forwarded by the engineer. After about 15 seconds the panel shows 9 questions, led by "Operator error for the third time", with the supplier's sentence next to their answers in SQE-13 and SQE-12.
+4. **Add the supplier's reply:** click **Add a reply received elsewhere** and paste the text of [`tools/fixtures/calder-r1.txt`](tools/fixtures/calder-r1.txt): the supplier's first reply, forwarded by the engineer. After about 15 seconds the panel shows 9 questions, led by "Operator error for the third time", with the supplier's sentence next to their answers in the two earlier SCARs that the demo data imported as history.
    - In real use the supplier just replies to JSM's email, or the engineer forwards the supplier's email to the request; the app reviews it the same way.
 5. **Send** the questions (you can untick any). JSM emails them to the supplier contact, which is your own plus-address.
 6. **Round 2:** paste [`tools/fixtures/calder-r2.txt`](tools/fixtures/calder-r2.txt) the same way. It names the process weakness, error-proofs the sealer and answers every question. Attach the three files in [`tools/fixtures/calder-r2-attachments/`](tools/fixtures/calder-r2-attachments/) to the request first, because the reply says they are attached. The panel then shows **Ready to decide**.

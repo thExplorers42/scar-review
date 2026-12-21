@@ -3,6 +3,7 @@
 # then (expand it and) screenshot it scrolled to the top of the sidebar (-1.png) plus [pages] more pages; save its text.
 T=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/tools
 D=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/tools/browser
+/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/tools/browser/guard.sh || exit 4
 key="$1"; out="$2"; expand="$3"; pages="${4:-0}"
 $T/look "/browse/$key" "${out}-0.png" 14 >/dev/null
 if [ "$expand" = "expand" ]; then
