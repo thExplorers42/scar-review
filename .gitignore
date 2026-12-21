@@ -15,3 +15,7 @@ data/fda-warning-letters/listing/
 tools/.devtools-url
 tools/.demo-suppliers.json
 __pycache__/
+.dev/
+tools/ui-preview/node_modules/
+tools/ui-preview/shots/
+tools/ui-preview/bundle.*

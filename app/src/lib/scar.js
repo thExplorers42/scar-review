@@ -153,8 +153,10 @@ export async function supplierHistory(scar, issueKey, projectKey, max = 8) {
   const jql = `${projectKey ? `project = "${projectKey}" AND ` : ''}scarSupplier = "${scar.supplierOrgId}" AND key != ${issueKey} ORDER BY scarRaised DESC, created DESC`;
   const issues = await search(jql, { fields: ['summary', 'created', 'status'], properties: ['scar'], max: max + 4 });
   // Only SCARs raised before this one count as its history (imported SCARs can be newer than a live one).
-  const raisedOn = scar.raisedOn || '9999-12-31';
-  const earlier = issues.filter((i) => (i.properties?.scar?.raisedOn || (i.fields.created || '').slice(0, 10)) <= raisedOn).slice(0, max);
+  // Compare full timestamps when both are known, so a SCAR raised later the same day is not "earlier".
+  const when = (s, created) => s?.raisedAt || (s?.raisedOn ? `${s.raisedOn}T23:59:59.999Z` : created) || '';
+  const mine = scar.raisedAt || (scar.raisedOn ? `${scar.raisedOn}T23:59:59.999Z` : '9999-12-31');
+  const earlier = issues.filter((i) => Date.parse(when(i.properties?.scar, i.fields.created)) < Date.parse(mine)).slice(0, max);
   return earlier.map((i) => {
     const s = i.properties?.scar || {};
     return {
@@ -165,9 +167,9 @@ export async function supplierHistory(scar, issueKey, projectKey, max = 8) {
       status: i.fields.status?.name || '',
       state: s.state || '',
       part: s.part || '',
-      outcome: outcomeOf(s),
       // The earlier fix didn't hold if a repeat was flagged, or if an accepted SCAR's part is failing again now.
       cameBack: Boolean(s.repeat?.key) || Boolean(s.acceptedAt && samePart(s.part, scar.part)),
+      outcome: !s.repeat?.key && s.acceptedAt && samePart(s.part, scar.part) ? `${outcomeOf(s)}, then the part failed again` : outcomeOf(s),
       rootCauses: s.digest?.rootCauses || [],
       actions: s.digest?.actions || [],
     };

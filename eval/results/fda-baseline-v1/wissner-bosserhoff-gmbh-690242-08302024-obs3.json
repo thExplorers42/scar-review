@@ -1,0 +1,154 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "Q1",
+  "C5",
+  "C7",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "Q1",
+   "title": "Root cause is operator error",
+   "quote": "the main root cause for lack of adequate supplier qualification procedures was lack of knowledge",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "you proposed to revise your VA17, Supplier Management procedure, to include a new assignment matrix",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier states CAPAs 2024_28 and 2024_29 were implemented; root cause was lack of knowledge, and it will revise procedure VA17 with a supplier category assignment matrix and train employees on the revised procedure and international supplier management requirements.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Lack of knowledge was the main root cause of inadequate supplier qualification procedures.",
+    "quote": "the main root cause for lack of adequate supplier qualification procedures was lack of knowledge",
+    "category": "human_error",
+    "verification": "claimed_verified",
+    "verification_quote": "CAPA 2024_29 revealed the main root cause",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revise VA17 Supplier Management procedure to include a new assignment matrix linking supplier category to specific requirements such as audit and contracts.",
+    "quote": "you proposed to revise your VA17, Supplier Management procedure, to include a new assignment matrix",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "training",
+    "statement": "Train employees on the revised procedure and on international requirements for supplier management.",
+    "quote": "your employees will be trained on the revised procedure, in addition to being trained on the international requirements for supplier management",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "CAPAs 2024_28 and 2024_29 stated as implemented.",
+    "quote": "You implemented CAPAs 2024_28 and 2024_29.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "you proposed to revise your VA17, Supplier Management procedure, to include a new assignment matrix"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4985,
+  "output_tokens": 1235,
+  "total_tokens": 6220
+ },
+ "ms": 6148,
+ "attempts": 1,
+ "caseId": "wissner-bosserhoff-gmbh-690242-08302024#obs3",
+ "wallSeconds": 6.8
+}

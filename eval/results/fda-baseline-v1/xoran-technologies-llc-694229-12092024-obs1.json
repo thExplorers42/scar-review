@@ -1,0 +1,178 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C11",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "plan to obtain the required completed forms",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "CAPA 294 (not provided)",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier states it opened CAPA 294 on incomplete supplier files, stopped using Supplier B from 2024-08-28, and plans to obtain completed forms, require component qualification on all PCBs, and set up a written agreement with Supplier A.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "supplier_change",
+    "statement": "Stopped using Supplier B effective 2024-08-28",
+    "quote": "are no longer using Supplier B effective August 28, 2024",
+    "owner_quote": "",
+    "due_date": "2024-08-28",
+    "due_quote": "effective August 28, 2024",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Plan to obtain the required completed forms",
+    "quote": "plan to obtain the required completed forms",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Will require component qualification on all PCBs received",
+    "quote": "will require component qualification on all PCBs received",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Plan to establish a written agreement from Supplier A",
+    "quote": "plan to establish a written agreement from Supplier A",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Opened CAPA 294 to determine why supplier files are incomplete",
+    "quote": "you opened CAPA 294 (not provided) to determine why your supplier files are incomplete",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [
+   {
+    "what": "CAPA 294 (noted as not provided)",
+    "quote": "CAPA 294 (not provided)"
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4891,
+  "output_tokens": 1213,
+  "total_tokens": 6104
+ },
+ "ms": 5983,
+ "attempts": 1,
+ "caseId": "xoran-technologies-llc-694229-12092024#obs1",
+ "wallSeconds": 6.6
+}

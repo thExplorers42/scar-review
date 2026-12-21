@@ -1,0 +1,119 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The reply says initial supplier evaluations were completed for the quartz tube, mercury and krypton suppliers. It gives no cause, criteria, verification or other detail.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Initial supplier evaluations completed for the quartz tube, mercury and krypton suppliers.",
+    "quote": "completed initial supplier evaluations for its quartz tube, mercury, and krypton suppliers",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4833,
+  "output_tokens": 1056,
+  "total_tokens": 5889
+ },
+ "ms": 5939,
+ "attempts": 1,
+ "caseId": "unilam-co-ltd-738562-09222026#obs3",
+ "wallSeconds": 6.6
+}

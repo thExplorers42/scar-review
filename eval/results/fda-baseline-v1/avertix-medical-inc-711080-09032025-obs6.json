@@ -1,0 +1,150 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C11",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "your firm promises and provided revisions to your Supplier Management Procedure (Document 1703-003)",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "provided revisions to your Supplier Management Procedure (Document 1703-003)",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The reply says the firm provided revisions to Supplier Management Procedure 1703-003, removing a requirement for the contract manufacturer. It also refers to evidence of a new supplier evaluation of the software supplier by July 1, 2025. It gives no root cause, containment or effectiveness check.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revised Supplier Management Procedure 1703-003 to remove a requirement for the contract manufacturer.",
+    "quote": "your firm promises and provided revisions to your Supplier Management Procedure (Document 1703-003)",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   },
+   {
+    "kind": "corrective",
+    "type": "supplier_change",
+    "statement": "New supplier evaluation of the software supplier used for medical device tracking, with evidence due by July 1, 2025.",
+    "quote": "evidence of a new supplier evaluation for the software supplier utilized for medical device tracking by July 1, 2025",
+    "owner_quote": "",
+    "due_date": "2025-07-01",
+    "due_quote": "by July 1, 2025",
+    "status": "unclear"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "provided revisions to your Supplier Management Procedure (Document 1703-003)"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [
+   {
+    "what": "Revisions to Supplier Management Procedure 1703-003",
+    "quote": "provided revisions to your Supplier Management Procedure (Document 1703-003)"
+   },
+   {
+    "what": "Evidence of a new supplier evaluation for the software supplier",
+    "quote": "evidence of a new supplier evaluation for the software supplier utilized for medical device tracking"
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4934,
+  "output_tokens": 1912,
+  "total_tokens": 6846
+ },
+ "ms": 10224,
+ "attempts": 1,
+ "caseId": "avertix-medical-inc-711080-09032025#obs6",
+ "wallSeconds": 11.0
+}

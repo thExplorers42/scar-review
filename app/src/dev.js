@@ -41,6 +41,61 @@ export async function devtools(request) {
         if (!fns[input.name]) return ok({ error: `unknown action ${input.name}` });
         return ok(await fns[input.name](input.payload || {}, {}, false));
       }
+      case 'evalReply': {
+        // Offline evaluation: the panel's pipeline (extract, verify quotes, rules) on one reply text; saves nothing.
+        const { extract, verifyQuotes } = await import('./lib/extract');
+        const { applyRules } = await import('./lib/rules');
+        const text = String(input.text || '');
+        const history = input.history || [];
+        const replies = [{ id: 'eval', created: new Date().toISOString(), text }];
+        const llm = await extract({ scar: { key: input.caseId || 'EVAL', summary: input.summary || 'Evaluation case', problem: input.problem || '' }, replies, previousQuestions: input.previousQuestions || [], history });
+        const histText = history.map((h) => [...(h.rootCauses || []).map((c) => c.quote), ...(h.actions || []).map((a) => a.quote)].join('\n')).join('\n');
+        const { data, dropped } = verifyQuotes(llm.data, text, histText, history.map((h) => h.key));
+        // Attachments in a case have no upload time: treat them as uploaded with the reply.
+        const attachments = (input.attachments || []).map((a) => ({ created: replies[0].created, ...a }));
+        const r = applyRules(data, { attachments, attachmentsUnknown: Boolean(input.attachmentsUnknown), firstReplyAt: replies[0].created, previousQuestions: input.previousQuestions || [], history });
+        return ok({
+          verdict: r.verdict,
+          asked: r.findings.filter((f) => f.include).map((f) => f.rule),
+          pending: r.findings.filter((f) => f.pending).map((f) => f.rule),
+          findings: r.findings.map((f) => ({ rule: f.rule, title: f.title, quote: f.quote, include: f.include })),
+          dropped,
+          extraction: data,
+          usage: llm.usage, ms: llm.ms, attempts: llm.attempts,
+        });
+      }
+      case 'panelData': {
+        // What the panel's getPanel resolver returns for an issue, computed as the app (for the local UI preview).
+        const { panelView } = await import('./lib/view');
+        const { supplierHistory, isScarIssue } = await import('./lib/scar');
+        const { getStatusName } = await import('./lib/jira');
+        const issue = await getIssue(key, 'summary,project');
+        const settings = await getSettings();
+        // scarPatch previews another state of the same SCAR without saving it.
+        const saved = await getScar(key);
+        const scar = saved && input.scarPatch ? { ...saved, ...input.scarPatch } : saved;
+        if (!scar) return ok({ issueKey: key, isScar: false, couldBeScar: await isScarIssue(key, settings).catch(() => false), configured: Boolean(settings.projectKey) });
+        const [review, history, status] = await Promise.all([
+          getReview(issue.id, scar.lastReviewSeq),
+          supplierHistory(scar, key, issue.fields.project.key, 6).catch(() => []),
+          getStatusName(key).catch(() => ''),
+        ]);
+        return ok(panelView({ issueKey: key, scar, review, history, me: input.me || 'Sam Reyes', status, settings }));
+      }
+      case 'setupData': {
+        // What the setup page's getSetup resolver returns, computed as the app (for the local UI preview).
+        const s = await getSettings();
+        const desks = await api.asApp().requestJira(route`/rest/servicedeskapi/servicedesk?limit=100`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
+        const rt = s.serviceDeskId && s.requestTypeId
+          ? await api.asApp().requestJira(route`/rest/servicedeskapi/servicedesk/${s.serviceDeskId}/requesttype/${s.requestTypeId}`, { headers: { Accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null))
+          : null;
+        return ok({
+          settings: { ...s, demo: s.demo ? { status: s.demo.status, step: s.demo.step, created: s.demo.created || [], error: s.demo.error || null } : null },
+          desks: (desks.values || []).map((d) => ({ id: String(d.id), projectKey: d.projectKey, projectName: d.projectName })),
+          requestType: rt ? { id: String(rt.id), name: rt.name } : null,
+          myEmailVisible: true,
+        });
+      }
       case 'push': await queue.push({ body: input.body }); return ok({ pushed: input.body });
       case 'dailyWatch': return ok(await dailyWatch({ dev: true }));
       case 'purgeDemo': {

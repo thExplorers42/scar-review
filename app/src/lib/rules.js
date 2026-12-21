@@ -2,19 +2,19 @@
 // Rule catalogue and evidence: research/voices-and-rules.md §4.
 
 const SRC = {
-  EATON: { label: 'Eaton Global Supplier Excellence Manual: initial containment within 24 hours', url: 'https://www.eaton.com/content/dam/eaton/support/selling-to-eaton/files/supplier-excellence-manual/eaton-global-supplier-excellence-manual.pdf' },
-  EOS_D3: { label: 'EOS Supplier 8D Requirements §3.3: containment scope, quantities and clean point', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
-  EOS_D4: { label: 'EOS Supplier 8D Requirements §3.4: occurrence and escape causes, confirmed with evidence', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
-  EOS_D5: { label: 'EOS Supplier 8D Requirements §3.5: inspection or training is not a permanent action', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
-  EOS_D7: { label: 'EOS Supplier 8D Requirements §3.7: read-across to similar products and processes', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
-  EOS_D8: { label: 'EOS Supplier 8D Requirements §3.8: effectiveness needs data, not "no further complaints"', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
-  BSH: { label: 'BSH 8D problem solving for suppliers: root cause for occurrence and non-detection', url: 'https://media3.bsh-group.com/Documents/25319795_Overview_ProblemSolving_with_8D_EN-v1.pdf' },
-  MAHLE: { label: 'MAHLE 8D process manual: owner and date for every action; training is not a process fix', url: 'https://www.mahle.com/media/global/purchasing/supplier-portal/8d-e-learning/manual_8d-process_en-ex.pdf' },
-  OSHKOSH: { label: 'Oshkosh 8D training: operator error is not an acceptable root cause; do not restate the problem', url: 'https://osn.oshkoshcorp.com/-/media/OSN/supplier-resources/Training/SQ-Core-Tools/8D-Corrective-Action/8DCorrectiveActionTrainingpdf-1.pdf' },
-  VESTAS: { label: 'Vestas 8D supplier guideline: update PFMEA, control plan and work instructions', url: 'https://www.vestas.com/content/dam/vestas-com/global/en/about/partnering/documents/8D%20supplier%20guideline.pdf.coredownload.inline.pdf' },
-  FDA_ADEPT: { label: 'FDA warning letter (Adept Medical, 2024): no adverse events is not assurance', url: 'https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/adept-medical-ltd-692226-10112024' },
-  HISTORY: { label: "This supplier's earlier SCARs in this project", url: '' },
-  ROUND: { label: 'Questions sent in the previous round', url: '' },
+  EATON: { short: 'Eaton supplier manual', label: 'Eaton Global Supplier Excellence Manual: initial containment within 24 hours', url: 'https://www.eaton.com/content/dam/eaton/support/selling-to-eaton/files/supplier-excellence-manual/eaton-global-supplier-excellence-manual.pdf' },
+  EOS_D3: { short: 'EOS 8D requirements §3.3', label: 'EOS Supplier 8D Requirements §3.3: containment scope, quantities and clean point', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
+  EOS_D4: { short: 'EOS 8D requirements §3.4', label: 'EOS Supplier 8D Requirements §3.4: occurrence and escape causes, confirmed with evidence', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
+  EOS_D5: { short: 'EOS 8D requirements §3.5', label: 'EOS Supplier 8D Requirements §3.5: inspection or training is not a permanent action', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
+  EOS_D7: { short: 'EOS 8D requirements §3.7', label: 'EOS Supplier 8D Requirements §3.7: read-across to similar products and processes', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
+  EOS_D8: { short: 'EOS 8D requirements §3.8', label: 'EOS Supplier 8D Requirements §3.8: effectiveness needs data, not "no further complaints"', url: 'https://www.eos.info/06_corporate-and-hr/corporate/corporate_related_pdf/gtc/sqe_supplier_8d_guideline_en.pdf' },
+  BSH: { short: 'BSH 8D guide for suppliers', label: 'BSH 8D problem solving for suppliers: root cause for occurrence and non-detection', url: 'https://media3.bsh-group.com/Documents/25319795_Overview_ProblemSolving_with_8D_EN-v1.pdf' },
+  MAHLE: { short: 'MAHLE 8D manual', label: 'MAHLE 8D process manual: owner and date for every action; training is not a process fix', url: 'https://www.mahle.com/media/global/purchasing/supplier-portal/8d-e-learning/manual_8d-process_en-ex.pdf' },
+  OSHKOSH: { short: 'Oshkosh 8D training', label: 'Oshkosh 8D training: operator error is not an acceptable root cause; do not restate the problem', url: 'https://osn.oshkoshcorp.com/-/media/OSN/supplier-resources/Training/SQ-Core-Tools/8D-Corrective-Action/8DCorrectiveActionTrainingpdf-1.pdf' },
+  VESTAS: { short: 'Vestas 8D supplier guideline', label: 'Vestas 8D supplier guideline: update PFMEA, control plan and work instructions', url: 'https://www.vestas.com/content/dam/vestas-com/global/en/about/partnering/documents/8D%20supplier%20guideline.pdf.coredownload.inline.pdf' },
+  FDA_ADEPT: { short: 'FDA warning letter, 2024', label: 'FDA warning letter (Adept Medical, 2024): no adverse events is not assurance', url: 'https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/adept-medical-ltd-692226-10112024' },
+  HISTORY: { short: 'Earlier SCARs from this supplier', label: "This supplier's earlier SCARs in this project", url: '' },
+  ROUND: { short: 'Your previous questions', label: 'Questions sent in the previous round', url: '' },
 };
 
 export const RULES = {
@@ -307,11 +307,11 @@ export function applyRules(data, ctx = {}) {
 
 /** The checklist sent on day one, and shown on the portal. Same rules, plain words. */
 export const CHECKLIST = [
-  { id: 'containment', text: 'Containment: what you did to protect us, covering stock at your site, parts in transit and parts at our site, with counts and the first good lot (clean point).' },
-  { id: 'cause', text: 'Root cause: why the defect was made and why it was not caught before shipping, and how you confirmed each cause.' },
-  { id: 'action', text: 'Permanent corrective actions that change the process (not only training or extra inspection), each with an owner and a date.' },
-  { id: 'proof', text: 'How you will show the actions work, and the evidence you mention (photos, data, reports) attached.' },
-  { id: 'prevent', text: 'Documents updated (PFMEA, control plan, work instructions) and other parts or lines checked for the same risk.' },
+  { id: 'containment', label: 'Containment', text: 'Containment: what you did to protect us, covering stock at your site, parts in transit and parts at our site, with counts and the first good lot (clean point).' },
+  { id: 'cause', label: 'Root cause and escape cause', text: 'Root cause: why the defect was made and why it was not caught before shipping, and how you confirmed each cause.' },
+  { id: 'action', label: 'Permanent corrective actions', text: 'Permanent corrective actions that change the process (not only training or extra inspection), each with an owner and a date.' },
+  { id: 'proof', label: 'Proof that the actions work', text: 'How you will show the actions work, and the evidence you mention (photos, data, reports) attached.' },
+  { id: 'prevent', label: 'Documents and similar parts', text: 'Documents updated (PFMEA, control plan, work instructions) and other parts or lines checked for the same risk.' },
 ];
 
 /** Which checklist sections the latest review considers complete (no open finding in that group). */

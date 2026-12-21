@@ -1,0 +1,167 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "revisions to purchasing control procedures",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier states it has undertaken corrective actions including purchasing control procedure revisions, employee training, retrospective review of syringes and kit components, review of other devices, and a new 510(k) submission, with further CAPA actions being created.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revisions to purchasing control procedures",
+    "quote": "revisions to purchasing control procedures",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   },
+   {
+    "kind": "corrective",
+    "type": "training",
+    "statement": "Employee training",
+    "quote": "employee training",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   },
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Retrospective review of all Medline-branded syringes and syringe kit components",
+    "quote": "retrospective review of all Medline-branded syringes and syringe kit components",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   },
+   {
+    "kind": "preventive",
+    "type": "other",
+    "statement": "Review of active Medline-branded medical devices (non-syringes)",
+    "quote": "performing a review of active Medline-branded medical devices (non-syringes)",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   },
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Submitting a new 510(k) Premarket Notification for all sizes/models of Medline Piston Syringes",
+    "quote": "submitting a new 510(k) Premarket Notification for all sizes/models of Medline Piston Syringes",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   },
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Corrective actions being created in CAPA system to decide if further remediation is needed",
+    "quote": "corrective actions are being created within the CAPA system for the observation to decide if further remediation actions are necessary",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "revisions to purchasing control procedures"
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "performing a review of active Medline-branded medical devices (non-syringes)"
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4961,
+  "output_tokens": 1331,
+  "total_tokens": 6292
+ },
+ "ms": 6393,
+ "attempts": 1,
+ "caseId": "medline-industries-lp-677545-03182024#obs4",
+ "wallSeconds": 7.1
+}

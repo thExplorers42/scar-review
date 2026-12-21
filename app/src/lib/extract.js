@@ -78,14 +78,14 @@ export const TOOL_SCHEMA = {
     read_across_quote: Q('The read-across statement.'),
     evidence_mentioned: {
       type: 'array',
-      description: 'Evidence the supplier refers to: photos, reports, data, records, updated documents, "see attached".',
+      description: 'Documents or data the supplier says are attached, enclosed or sent with this reply ("see attached", "please find enclosed", "attached is the report"). Not results described in the text itself, and not documents only said to be updated.',
       items: { type: 'object', properties: { what: { type: 'string' }, quote: Q('Where it is mentioned.') }, required: ['what', 'quote'] },
     },
     isolated_claim_present: B('Claims the problem is isolated, a one-off, or poses no risk, without data.'),
     isolated_claim_quote: Q('The claim.'),
     promised: {
       type: 'array',
-      description: 'Parts of the response the supplier says will follow later.',
+      description: 'Information or documents the supplier says they will send us later (the full 8D, the root cause, results, evidence). Not internal steps the supplier plans to do, such as team meetings or closing the 8D.',
       items: {
         type: 'object',
         properties: { element: { type: 'string', enum: ['containment', 'root_cause', 'corrective_action', 'effectiveness', 'full_8d', 'other'] }, date: { type: 'string', description: 'YYYY-MM-DD or empty.' }, quote: Q('The promise.') },

@@ -25,7 +25,8 @@ const App = () => {
   const load = useCallback(async () => {
     const d = await invoke('getSetup');
     setData(d);
-    setDeskId((cur) => cur || d.settings.serviceDeskId || d.desks[0]?.id || null);
+    // Never guess the project on a site with several: the admin picks it.
+    setDeskId((cur) => cur || d.settings.serviceDeskId || (d.desks.length === 1 ? d.desks[0].id : null));
     setWatchDays(String(d.settings.watchDays || 90));
     setChecklist(d.settings.checklistOnCreate !== false);
     return d;
@@ -78,9 +79,9 @@ const App = () => {
             : (
               <Stack space="space.100">
                 <Label labelFor="desk">Service project</Label>
-                <Select inputId="desk" options={options} value={options.find((o) => o.value === deskId) || null} onChange={(o) => setDeskId(o?.value || null)} />
+                <Select inputId="desk" placeholder="Choose a service project" options={options} value={options.find((o) => o.value === deskId) || null} onChange={(o) => setDeskId(o?.value || null)} />
                 <Inline>
-                  <Button appearance={configured ? 'default' : 'primary'} isDisabled={!deskId || Boolean(busy)} onClick={() => run('setup', () => invoke('runSetup', { serviceDeskId: deskId }))}>
+                  <Button appearance={configured ? 'default' : 'primary'} isDisabled={!deskId || Boolean(busy) || (configured && deskId === s.serviceDeskId)} onClick={() => run('setup', () => invoke('runSetup', { serviceDeskId: deskId }))}>
                     {busy === 'setup' ? 'Setting up…' : configured ? 'Use this project' : 'Set up'}
                   </Button>
                 </Inline>
@@ -95,7 +96,7 @@ const App = () => {
           <Heading size="small">2. Options</Heading>
           <Stack space="space.050">
             <Label labelFor="watch">Days to watch for a repeat after you accept a response</Label>
-            <Textfield id="watch" type="number" value={watchDays} onChange={(e) => setWatchDays(e.target.value)} />
+            <Textfield id="watch" type="number" width={120} value={watchDays} onChange={(e) => setWatchDays(e.target.value)} />
           </Stack>
           <Checkbox isChecked={checklist} onChange={(e) => setChecklist(e.target.checked)} label="When a SCAR is raised, post the 8D checklist to the supplier" />
           <Inline>
@@ -114,7 +115,7 @@ const App = () => {
               <Code>{`project = ${s.projectKey || 'YOURKEY'} AND ${jql} ORDER BY updated DESC`}</Code>
             </Stack>
           ))}
-          <Text size="small">Other searchable fields: scarSupplier (organization ID), scarPart, scarQuestions, scarWatchUntil, scarLastReply, scarRaised.</Text>
+          <Text size="small">Other searchable fields: scarSupplier (organization ID), scarPart, scarQuestions, scarWatchUntil, scarPromisedBy, scarLastReply, scarRaised.</Text>
         </Stack>
       </Box>
 

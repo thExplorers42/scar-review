@@ -1,0 +1,145 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "Q3",
+  "C5",
+  "C7",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "Q3",
+   "title": "Root cause not confirmed",
+   "quote": "the supplier procedure permitted data remeasurement without documented justification and did not define requirements for documenting the rationale or controls associated with remeasurement activities",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "you have planned the process to requalify Supplier C against new global procedure requirements by March 27, 2026, including a new Quality Agreement",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says CAPA-203872 is ongoing, identifies that its procedure and GSOP-00086 Rev AA allowed remeasurement without documented justification, and plans to requalify Supplier C against new global procedure requirements with a new Quality Agreement by March 27, 2026.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Supplier procedure permitted data remeasurement without documented justification and did not define requirements for documenting rationale or controls for remeasurement.",
+    "quote": "the supplier procedure permitted data remeasurement without documented justification and did not define requirements for documenting the rationale or controls associated with remeasurement activities",
+    "category": "method_process",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   },
+   {
+    "type": "systemic",
+    "statement": "GSOP-00086 Rev AA Global External Product Qualification lacked requirements for justification of remeasurement.",
+    "quote": "GSOP-00086 Rev AA Global External Product Qualification lacked requirements for justification of remeasurement",
+    "category": "method_process",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "supplier_change",
+    "statement": "Requalify Supplier C against new global procedure requirements, including a new Quality Agreement.",
+    "quote": "you have planned the process to requalify Supplier C against new global procedure requirements by March 27, 2026, including a new Quality Agreement",
+    "owner_quote": "",
+    "due_date": "2026-03-27",
+    "due_quote": "by March 27, 2026",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4974,
+  "output_tokens": 1142,
+  "total_tokens": 6116
+ },
+ "ms": 5603,
+ "attempts": 1,
+ "caseId": "olympus-medical-systems-corporation-729208-10072026#obs10ii",
+ "wallSeconds": 6.1
+}

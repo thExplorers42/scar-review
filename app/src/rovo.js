@@ -147,6 +147,7 @@ export const getScarReview = action('get-scar-review', async (payload, context, 
     lot: scar.lot || '',
     round: scar.round || 1,
     state: headline(scar, review),
+    ...(scar.state === 'error' && scar.error?.message ? { problem: scar.error.message } : {}),
   };
   if (!review) return { ...out, message: 'No supplier reply has been reviewed yet.' };
   const asked = review.findings.filter((f) => f.include);

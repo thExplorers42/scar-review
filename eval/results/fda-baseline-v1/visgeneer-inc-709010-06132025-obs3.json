@@ -1,0 +1,143 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C8",
+  "C11",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "Your firm provided a signed Quality Agreement with (b)(4)",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The supplier says a Quality Agreement covering complaint handling was signed with the distributor on March 10, 2025, and that procedure P-SD72201 was revised on March 12, 2025 to require such agreements with distributors.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Signed a Quality Agreement with the US distributor that requires the distributor to forward customer complaints to Visgeneer.",
+    "quote": "Your firm provided a signed Quality Agreement with (b)(4), that was finalized on March 10, 2025",
+    "owner_quote": "",
+    "due_date": "2025-03-10",
+    "due_quote": "finalized on March 10, 2025",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "document_update",
+    "statement": "Revised Order Management Procedures P-SD72201 to require a Quality Agreement, including complaint handling, with distributors.",
+    "quote": "Your firm also provided P-SD72201, Order Management Procedures, dated March 12, 2025, which was revised to incorporate the requirement of signing a Quality Agreement",
+    "owner_quote": "",
+    "due_date": "2025-03-12",
+    "due_quote": "dated March 12, 2025",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "P-SD72201, Order Management Procedures, dated March 12, 2025, which was revised"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [
+   {
+    "what": "Signed Quality Agreement with the distributor",
+    "quote": "Your firm provided a signed Quality Agreement with (b)(4)"
+   },
+   {
+    "what": "Revised procedure P-SD72201, Order Management Procedures",
+    "quote": "Your firm also provided P-SD72201, Order Management Procedures, dated March 12, 2025"
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5098,
+  "output_tokens": 1660,
+  "total_tokens": 6758
+ },
+ "ms": 8663,
+ "attempts": 1,
+ "caseId": "visgeneer-inc-709010-06132025#obs3",
+ "wallSeconds": 9.3
+}

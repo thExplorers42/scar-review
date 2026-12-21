@@ -1,0 +1,174 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C11",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "provide supplier evaluation records, and supplier list",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "provide supplier evaluation records, and supplier list",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The reply says the firm opened a CAPA, approved 10 suppliers and added them to the supplier list (note to file 10/21/2023), and revised the Purchasing and Receiving Process procedure on 2023-11-30. It gives no root cause, containment or effectiveness check.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Firm opened a CAPA",
+    "quote": "your firm opened a CAPA",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "supplier_change",
+    "statement": "Supplier evaluation records and supplier list to be provided, initially due 9/30/2023, revised to 10/31/2023",
+    "quote": "provide supplier evaluation records, and supplier list",
+    "owner_quote": "",
+    "due_date": "2023-10-31",
+    "due_quote": "initially by 9/30/2023, revised to 10/31/2023",
+    "status": "unclear"
+   },
+   {
+    "kind": "corrective",
+    "type": "supplier_change",
+    "statement": "10 suppliers identified, approved and added to the supplier list, per note to file",
+    "quote": "10 suppliers were identified, approved, and added to your supplier list",
+    "owner_quote": "",
+    "due_date": "2023-10-21",
+    "due_quote": "a note to file dated 10/21/2023",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revised Purchasing and Receiving Process procedure provided",
+    "quote": "a revised Purchasing and Receiving Process procedure on November 30, 2023",
+    "owner_quote": "",
+    "due_date": "2023-11-30",
+    "due_quote": "on November 30, 2023",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "a revised Purchasing and Receiving Process procedure on November 30, 2023"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [
+   {
+    "what": "Supplier evaluation records and supplier list",
+    "quote": "provide supplier evaluation records, and supplier list"
+   },
+   {
+    "what": "Revised Purchasing and Receiving Process procedure",
+    "quote": "a revised Purchasing and Receiving Process procedure on November 30, 2023"
+   },
+   {
+    "what": "Note to file dated 10/21/2023",
+    "quote": "You provided a note to file dated 10/21/2023"
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4928,
+  "output_tokens": 1921,
+  "total_tokens": 6849
+ },
+ "ms": 10479,
+ "attempts": 1,
+ "caseId": "dr-joel-kaplan-inc-667193-01082024#obs4",
+ "wallSeconds": 11.2
+}

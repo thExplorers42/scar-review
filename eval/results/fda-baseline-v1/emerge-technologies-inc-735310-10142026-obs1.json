@@ -1,0 +1,136 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "began evaluation of supplier qualification requirements",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier acknowledges supplier qualification and purchasing were run operationally without formal documentation in a quality system, and says it has begun evaluating supplier qualification requirements.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [
+   {
+    "type": "systemic",
+    "statement": "Supplier qualification and purchasing activities were managed operationally but not formally documented within a quality system structure (restates the finding).",
+    "quote": "supplier qualification and purchasing activities were managed operationally but had not been formally documented within a quality system structure",
+    "category": "method_process",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": true
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Began evaluating supplier qualification requirements.",
+    "quote": "began evaluation of supplier qualification requirements",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4870,
+  "output_tokens": 1278,
+  "total_tokens": 6148
+ },
+ "ms": 7239,
+ "attempts": 1,
+ "caseId": "emerge-technologies-inc-735310-10142026#obs1",
+ "wallSeconds": 8.1
+}

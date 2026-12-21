@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ForgeReconciler, {
   Box, Button, ButtonGroup, Checkbox, Heading, Inline, Label, Link, Lozenge, Modal, ModalBody, ModalFooter,
-  ModalHeader, ModalTitle, ModalTransition, SectionMessage, Spinner, Stack, Strong, Text, TextArea, Textfield, xcss,
+  ModalHeader, ModalTitle, ModalTransition, SectionMessage, Spinner, Stack, Strong, Text, TextArea, Textfield, Tooltip, xcss,
 } from '@forge/react';
 import { events, invoke } from '@forge/bridge';
 import { acceptDraft, questionsDraft, repeatDraft } from '../lib/draft';
@@ -13,6 +13,9 @@ const OUTCOME_APPEARANCE = (o) => (o.startsWith('accepted, then came back') ? 'r
 
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 const fmtWhen = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
+
+// Reviews saved before sources had short names show the part of the label before the colon.
+const sourceName = (src) => src?.short || String(src?.label || '').split(':')[0];
 
 const Quote = ({ children }) => (children ? <Box xcss={quoteBox}><Text size="small">“{children}”</Text></Box> : null);
 
@@ -29,53 +32,63 @@ const Confirm = ({ title, children, confirmLabel, onConfirm, onClose, busy }) =>
   </ModalTransition>
 );
 
+/** One finding: what is missing or weak, the question that goes to the supplier, and why we ask it. */
 function Finding({ f, onToggle, checked }) {
   const kind = KIND[f.kind] || KIND.missing;
   return (
     <Box xcss={card}>
       <Stack space="space.075">
-        <Inline spread="space-between" alignBlock="center">
+        <Inline spread="space-between" alignBlock="start" space="space.100">
           <Checkbox isChecked={checked} onChange={() => onToggle(f.id)} label={f.title} />
           <Lozenge appearance={kind.appearance}>{kind.label}</Lozenge>
         </Inline>
         {f.earlier ? (
+          // A repeat: the two answers side by side are the point, so both quotes are shown in full.
           <Stack space="space.050">
-            <Text size="small" color="color.text.subtle">Now:</Text>
+            <Text size="small" color="color.text.subtle">This reply:</Text>
             <Quote>{f.quote}</Quote>
-            <Text size="small" color="color.text.subtle">{f.earlier.key} ({fmtDate(f.earlier.date)}, {f.earlier.outcome}):</Text>
+            <Text size="small" color="color.text.subtle">{f.earlier.key}, {fmtDate(f.earlier.date)} ({f.earlier.outcome}):</Text>
             <Quote>{f.earlier.quote}</Quote>
           </Stack>
-        ) : (
-          f.quote ? <Quote>{f.quote}</Quote> : <Text size="small" color="color.text.subtle">Not in the supplier's reply.</Text>
-        )}
-        <Text size="small"><Strong>Ask: </Strong>{f.question}{f.askedBefore ? ' (asked before)' : ''}</Text>
-        {f.source?.url ? <Text size="small"><Link href={f.source.url} openNewTab>Why we ask: {f.source.label}</Link></Text> : <Text size="small" color="color.text.subtle">Why we ask: {f.source?.label}</Text>}
+        ) : null}
+        <Text size="small">{f.question}{f.askedBefore ? ' (We asked this before.)' : ''}</Text>
+        <Text size="small" color="color.text.subtlest">
+          Why we ask:{' '}
+          {f.source?.url
+            ? <Tooltip content={f.source.label}><Link href={f.source.url} openNewTab>{sourceName(f.source)}</Link></Tooltip>
+            : sourceName(f.source)}
+        </Text>
       </Stack>
     </Box>
   );
 }
 
+/** Earlier SCARs from the same supplier, newest first, with how each one ended. */
 function History({ items, supplier }) {
   if (!items?.length) return null;
   return (
     <Stack space="space.100">
       <Heading size="xxsmall">Earlier SCARs from {supplier || 'this supplier'}</Heading>
       {items.map((h) => (
-        <Inline key={h.key} space="space.100" alignBlock="center" shouldWrap>
-          <Link href={`/browse/${h.key}`}>{h.key}</Link>
-          <Lozenge appearance={OUTCOME_APPEARANCE(h.outcome)}>{h.outcome}</Lozenge>
+        <Stack key={h.key} space="space.025">
+          <Inline space="space.100" alignBlock="center" shouldWrap>
+            <Link href={`/browse/${h.key}`}>{h.key}</Link>
+            <Lozenge appearance={h.cameBack ? 'removed' : OUTCOME_APPEARANCE(h.outcome)}>{h.cameBack ? 'Failed again' : h.outcome}</Lozenge>
+            <Text size="small" color="color.text.subtlest">{fmtDate(h.created)}</Text>
+          </Inline>
           <Text size="small" color="color.text.subtle" maxLines={1}>{h.summary}</Text>
-        </Inline>
+        </Stack>
       ))}
     </Stack>
   );
 }
 
+/** The five 8D sections and whether the latest review found each one complete. */
 function Checklist({ items }) {
   return (
     <Stack space="space.050">
       {items.map((c) => (
-        <Text key={c.id} size="small">{c.done ? '✓ ' : '○ '}{c.text.split(':')[0]}</Text>
+        <Text key={c.id} size="small" color={c.done ? 'color.text' : 'color.text.subtle'}>{c.done ? '✓' : '○'} {c.label || c.text.split(':')[0]}</Text>
       ))}
     </Stack>
   );
@@ -194,19 +207,24 @@ const App = () => {
   const findings = review?.findings || [];
   const asked = findings.filter((f) => included[f.id]);
   const pending = findings.filter((f) => f.pending);
-  const historyFindings = asked.filter((f) => f.kind === 'history');
+  const historyFindings = findings.filter((f) => f.kind === 'history');
   const otherFindings = findings.filter((f) => !f.pending && f.kind !== 'history');
 
-  const meta = [scar.supplierName, scar.part ? `Part ${scar.part}` : null, scar.lot ? `Lot ${scar.lot}` : null, scar.round > 1 ? `Round ${scar.round}` : null].filter(Boolean).join(' · ');
+  const who = scar.contactName ? `${scar.contactName}, ${scar.supplierName}` : scar.supplierName;
+  const meta = [who, scar.part ? `Part ${scar.part}` : null, scar.lot ? `Lot ${scar.lot}` : null, scar.round > 1 ? `Round ${scar.round}` : null].filter(Boolean).join(' · ');
+  const summary = String(review?.summary || '').replace(/^(the )?supplier says:?\s*/i, '');
+  const repeatKeys = historyFindings.length ? [...new Set(historyFindings.flatMap((f) => [f.earlier?.key, ...(f.earlier?.others || [])]).filter(Boolean))] : [];
+  const pasteButton = <Button appearance="subtle" onClick={() => setModal('paste')} isDisabled={busy}>Add a reply received elsewhere</Button>;
 
   return (
     <Stack space="space.200">
       <Stack space="space.075">
-        <Inline space="space.100" alignBlock="center">
+        <Inline>
           <Lozenge appearance={{ success: 'success', moved: 'moved', removed: 'removed', inprogress: 'inprogress', new: 'new' }[view.lozenge?.type] || 'default'} isBold>{view.lozenge?.label}</Lozenge>
         </Inline>
         <Text weight="medium">{view.headline}</Text>
         {meta ? <Text size="small" color="color.text.subtle">{meta}</Text> : null}
+        {scar.repeatOf ? <Text size="small" color="color.text.danger">Repeat of <Link href={`/browse/${scar.repeatOf}`}>{scar.repeatOf}</Link>: same supplier and part, inside its watch period.</Text> : null}
       </Stack>
 
       {notice ? <SectionMessage appearance={notice.appearance}><Text>{notice.text}</Text></SectionMessage> : null}
@@ -214,35 +232,35 @@ const App = () => {
       {scar.newReplyAfterDecision ? (
         <SectionMessage appearance="warning" title="New reply after your decision">
           <Text>The supplier wrote again on {fmtDate(scar.newReplyAfterDecision.at)}.</Text>
-          <Button onClick={() => run('reviewAgain')} isDisabled={busy}>Review it</Button>
+          <Inline><Button onClick={() => run('reviewAgain')} isDisabled={busy}>Review it</Button></Inline>
         </SectionMessage>
       ) : null}
 
       {scar.state === 'reviewing' ? (
-        <Inline space="space.100" alignBlock="center"><Spinner size="small" /><Text>Checking each sentence against the 8D checklist and this supplier's history…</Text></Inline>
+        <Inline space="space.100" alignBlock="center"><Spinner size="small" /><Text size="small">Checking the reply against each 8D step and this supplier's earlier SCARs. This takes about 15 seconds.</Text></Inline>
       ) : null}
 
       {scar.state === 'error' ? (
-        <SectionMessage appearance="error" title="The review didn't finish">
-          <Text>{scar.error?.message}</Text>
-          <Button onClick={() => run('reviewAgain')} isDisabled={busy}>Review again</Button>
+        <SectionMessage appearance="error">
+          <Text>{scar.error?.message || 'Something went wrong while reviewing the reply.'}</Text>
+          <Inline><Button onClick={() => run('reviewAgain')} isDisabled={busy}>Review again</Button></Inline>
         </SectionMessage>
       ) : null}
 
       {scar.state === 'needs_more' && review ? (
         <Stack space="space.150">
-          {review.summary ? <Text size="small" color="color.text.subtle">Supplier says: {review.summary}</Text> : null}
           {historyFindings.length ? (
             <SectionMessage appearance="warning" title={historyFindings[0].title}>
-              <Text size="small">The same answer was given before. Both are quoted below.</Text>
+              <Text size="small">{scar.supplierName || 'The supplier'} gave the same answer in {repeatKeys.join(' and ')}. Both answers are quoted below.</Text>
             </SectionMessage>
           ) : null}
-          <Heading size="xxsmall">Questions to send ({asked.length})</Heading>
+          {summary ? <Text size="small" color="color.text.subtle">Reply summary: {summary}</Text> : null}
+          <Heading size="xxsmall">Questions to send ({asked.length} of {findings.filter((f) => !f.pending).length})</Heading>
           {findings.filter((f) => f.kind === 'history').map((f) => <Finding key={f.id} f={f} checked={Boolean(included[f.id])} onToggle={toggle} />)}
           {otherFindings.map((f) => <Finding key={f.id} f={f} checked={Boolean(included[f.id])} onToggle={toggle} />)}
-          {pending.length ? <Text size="small" color="color.text.subtle">Promised later: {pending.map((p) => `${p.title}${p.pending.date ? ` by ${p.pending.date}` : ''}`).join('; ')}.</Text> : null}
+          {pending.length ? <Text size="small" color="color.text.subtle">Promised for later, not asked now: {pending.map((p) => `${p.title.toLowerCase()}${p.pending.date ? ` (by ${fmtDate(p.pending.date)})` : ''}`).join('; ')}.</Text> : null}
           <Stack space="space.050">
-            <Label labelFor="draft">Reply to {scar.contactName || 'the supplier'} (you can edit it)</Label>
+            <Label labelFor="draft">Message to {scar.contactName || 'the supplier'} (you can edit it)</Label>
             <TextArea id="draft" value={draft} minimumRows={8} resize="vertical" onChange={(e) => { setDraft(e.target.value); setEdited(true); }} />
           </Stack>
           <ButtonGroup>
@@ -255,47 +273,51 @@ const App = () => {
 
       {scar.state === 'ready' && review ? (
         <Stack space="space.150">
-          <SectionMessage appearance="success" title="No gaps found">
-            <Text size="small">{review.summary}</Text>
-          </SectionMessage>
+          {summary ? <Text size="small" color="color.text.subtle">Reply summary: {summary}</Text> : null}
           <Checklist items={view.checklist} />
-          <Button appearance="primary" onClick={() => setModal('accept')} isDisabled={busy}>Accept response</Button>
+          <Inline><Button appearance="primary" onClick={() => setModal('accept')} isDisabled={busy}>Accept response</Button></Inline>
         </Stack>
       ) : null}
 
       {scar.state === 'waiting_for_rest' && review ? (
         <Stack space="space.150">
-          <Text size="small">{review.summary}</Text>
-          <Stack space="space.050">
-            {pending.map((p) => <Text key={p.id} size="small">○ {p.title}{p.pending.date ? `, promised by ${fmtDate(p.pending.date)}` : ''}</Text>)}
-          </Stack>
+          {summary ? <Text size="small" color="color.text.subtle">Reply summary: {summary}</Text> : null}
           <Checklist items={view.checklist} />
+          <Text size="small">When the rest arrives by email or portal it is reviewed with this reply. If it comes to you directly, add it here.</Text>
+          <Inline>{pasteButton}</Inline>
         </Stack>
       ) : null}
 
       {scar.state === 'awaiting_reply' ? (
         <Stack space="space.100">
           {scar.lastSentAt ? <Text size="small" color="color.text.subtle">Questions sent {fmtWhen(scar.lastSentAt)}.</Text> : null}
-          {!scar.lastSentAt && scar.checklistSentAt ? <Text size="small" color="color.text.subtle">The supplier got the reply checklist on {fmtDate(scar.checklistSentAt)}.</Text> : null}
-          <Text size="small">Replies by email or portal are reviewed automatically. If the supplier emailed you directly, forward it to this request or paste it here.</Text>
-          <Button onClick={() => setModal('paste')} isDisabled={busy}>Add a reply received elsewhere</Button>
+          {!scar.lastSentAt && scar.checklistSentAt ? <Text size="small" color="color.text.subtle">The 8D checklist was sent with the request on {fmtDate(scar.checklistSentAt)}.</Text> : null}
+          <Text size="small">Replies by email or portal are reviewed automatically. If the supplier emailed you directly, forward the email to this request or add it here.</Text>
+          <Inline>{pasteButton}</Inline>
         </Stack>
       ) : null}
 
       {scar.state === 'watching' ? (
-        <Stack space="space.100">
-          <Text size="small">Accepted on {fmtDate(scar.acceptedAt)}. A new SCAR for {scar.supplierName || 'this supplier'}{scar.part ? ` and part ${scar.part}` : ''} before {fmtDate(scar.watchUntil)} will be flagged here as a repeat.</Text>
+        <Stack space="space.150">
+          <Text size="small">If a new SCAR is raised for {scar.supplierName || 'this supplier'}{scar.part ? ` and part ${scar.part}` : ''} before then, it shows here as a repeat. When the watch ends with no repeat, you can close this as effective.</Text>
           {!scar.part ? <SectionMessage appearance="warning"><Text size="small">No part number is recorded, so repeats can't be matched. Add it below.</Text></SectionMessage> : null}
+          <Inline space="space.100" alignBlock="end">
+            <Stack space="space.050" grow="fill">
+              <Label labelFor="part">Part number to watch</Label>
+              <Textfield id="part" value={part} isCompact onChange={(e) => setPart(e.target.value)} />
+            </Stack>
+            <Button appearance="subtle" onClick={() => run('updateDetails', { part }, () => ({ appearance: 'success', text: 'Part number saved.' }))} isDisabled={busy || part === (scar.part || '')}>Save</Button>
+          </Inline>
         </Stack>
       ) : null}
 
       {scar.state === 'repeat_found' && scar.repeat ? (
         <Stack space="space.150">
-          <SectionMessage appearance="error" title={`The fix didn't hold: ${scar.repeat.key}`}>
-            <Text size="small">{scar.repeat.key} was raised on {fmtDate(scar.repeat.date)} for the same supplier and part, day {scar.repeat.day} of the {scar.repeat.of}-day watch.</Text>
-          </SectionMessage>
-          <Label labelFor="repeat">Message to {scar.contactName || 'the supplier'}</Label>
-          <TextArea id="repeat" value={draft} minimumRows={6} onChange={(e) => { setDraft(e.target.value); setEdited(true); }} />
+          <Text size="small"><Link href={`/browse/${scar.repeat.key}`}>{scar.repeat.key}</Link> was raised on {fmtDate(scar.repeat.date)} for the same supplier and part. Reopen this SCAR and ask {scar.supplierName || 'the supplier'} why the fix didn't hold, or mark {scar.repeat.key} as a different problem.</Text>
+          <Stack space="space.050">
+            <Label labelFor="repeat">Message to {scar.contactName || 'the supplier'} (you can edit it)</Label>
+            <TextArea id="repeat" value={draft} minimumRows={6} onChange={(e) => { setDraft(e.target.value); setEdited(true); }} />
+          </Stack>
           <ButtonGroup>
             <Button appearance="primary" onClick={() => setModal('repeat')} isDisabled={busy || !draft.trim()}>Reopen and send</Button>
             <Button appearance="subtle" onClick={() => run('dismissRepeat')} isDisabled={busy}>Not the same problem</Button>
@@ -306,21 +328,11 @@ const App = () => {
       {scar.state === 'watch_ended' ? (
         <Stack space="space.100">
           <Text size="small">The watch ran from {fmtDate(scar.acceptedAt)} to {fmtDate(scar.watchUntil)} with no new SCAR for this supplier and part.</Text>
-          <Button appearance="primary" onClick={() => setModal('close')} isDisabled={busy}>Close as effective</Button>
+          <Inline><Button appearance="primary" onClick={() => setModal('close')} isDisabled={busy}>Close as effective</Button></Inline>
         </Stack>
       ) : null}
 
-      {scar.state === 'closed' ? <Text size="small">Closed as effective on {fmtDate(scar.closedAt)}.</Text> : null}
-
-      {['watching', 'awaiting_reply', 'ready', 'needs_more'].includes(scar.state) ? (
-        <Inline space="space.100" alignBlock="end">
-          <Stack space="space.050" grow="fill">
-            <Label labelFor="part">Part number (used to spot repeats)</Label>
-            <Textfield id="part" value={part} isCompact onChange={(e) => setPart(e.target.value)} />
-          </Stack>
-          <Button appearance="subtle" onClick={() => run('updateDetails', { part }, () => ({ appearance: 'success', text: 'Part number saved.' }))} isDisabled={busy || part === (scar.part || '')}>Save</Button>
-        </Inline>
-      ) : null}
+      {scar.state === 'closed' && scar.closedAt ? <Text size="small" color="color.text.subtle">Closed on {fmtDate(scar.closedAt)}.</Text> : null}
 
       <History items={view.history} supplier={scar.supplierName} />
       {['needs_more', 'ready', 'waiting_for_rest'].includes(scar.state) ? <Footer review={review} /> : null}
@@ -336,7 +348,7 @@ const App = () => {
           <Stack space="space.100">
             {asked.length && scar.state === 'needs_more' ? <SectionMessage appearance="warning"><Text size="small">{asked.length} question{asked.length === 1 ? ' is' : 's are'} still open. Accepting anyway is your call.</Text></SectionMessage> : null}
             <Label labelFor="days">Watch for repeats (days)</Label>
-            <Textfield id="days" type="number" value={watchDays} onChange={(e) => setWatchDays(e.target.value)} />
+            <Textfield id="days" type="number" width={120} value={watchDays} onChange={(e) => setWatchDays(e.target.value)} />
             <Label labelFor="part2">Part number</Label>
             <Textfield id="part2" value={part} onChange={(e) => setPart(e.target.value)} />
             <Label labelFor="note">Note to the supplier (leave empty to send nothing)</Label>
@@ -346,7 +358,7 @@ const App = () => {
       ) : null}
 
       {modal === 'close' ? (
-        <Confirm title="Close as effective?" confirmLabel="Close" busy={busy} onClose={() => setModal(null)} onConfirm={() => run('closeEffective', {}, () => ({ appearance: 'success', text: 'Closed as effective.' }))}>
+        <Confirm title="Close as effective?" confirmLabel="Close as effective" busy={busy} onClose={() => setModal(null)} onConfirm={() => run('closeEffective', {}, () => ({ appearance: 'success', text: 'Closed as effective.' }))}>
           <Text>This adds an internal note and resolves the request.</Text>
         </Confirm>
       ) : null}

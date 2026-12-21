@@ -1,0 +1,138 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "Q6",
+  "C4",
+  "C5",
+  "C6",
+  "C8",
+  "C11",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "Q6",
+   "title": "Called isolated without data",
+   "quote": "Your firm concluded that there is no risk to the end users for products currently in supply and with distributors",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C6",
+   "title": "No permanent action",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "The post-market periodic safety update report (PSUR) on Ventilation Tubes supplied by (b)(4) indicated no adverse events.",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier states there is no risk to end users for products in supply and with distributors, citing a PSUR with no adverse events and post-market data showing no complaints; no causes, actions or verification are given.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [
+   {
+    "what": "Post-market periodic safety update report (PSUR) on Ventilation Tubes indicating no adverse events",
+    "quote": "The post-market periodic safety update report (PSUR) on Ventilation Tubes supplied by (b)(4) indicated no adverse events."
+   },
+   {
+    "what": "Post market surveillance data showing no complaints since launch",
+    "quote": "Post market surveillance data indicated we have had no product safety or performance complaints since product launch."
+   }
+  ],
+  "isolated_claim": {
+   "present": true,
+   "quote": "Your firm concluded that there is no risk to the end users for products currently in supply and with distributors"
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4935,
+  "output_tokens": 870,
+  "total_tokens": 5805
+ },
+ "ms": 4657,
+ "attempts": 1,
+ "caseId": "adept-medical-ltd-692226-10112024#obs5",
+ "wallSeconds": 6.7
+}

@@ -1,0 +1,187 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C2",
+  "C3",
+  "Q3",
+  "C5",
+  "C6",
+  "C8",
+  "C11",
+  "C9",
+  "C10",
+  "P2"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C2",
+   "title": "Containment doesn't cover all stock",
+   "quote": "All impacted product remains on Global Ship Hold (ID 476), and you have halted the manufacture of affected product.",
+   "include": true
+  },
+  {
+   "rule": "C3",
+   "title": "No containment results",
+   "quote": "All impacted product remains on Global Ship Hold (ID 476), and you have halted the manufacture of affected product.",
+   "include": true
+  },
+  {
+   "rule": "Q3",
+   "title": "Root cause not confirmed",
+   "quote": "the QAA template used to finalize the Supplier Agreement back in 2014 did not incorporate process validation requirements for suppliers and their Sub-Tier suppliers",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C6",
+   "title": "No permanent action",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "CAPA-203871 was opened to address the failure to ensure welding performed by the supplier was validated.",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "P2",
+   "title": "No date for what is still to come",
+   "quote": "you would submit a Correction and Removal report in compliance with 21 CFR Part 806 requirements",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says CAPA-203871 found the 2014 QAA template and global QAA templates lacked process validation and sub-tier control requirements; impacted product is on ship hold, manufacture halted, and a removal was decided.",
+  "containment": {
+   "present": true,
+   "quote": "All impacted product remains on Global Ship Hold (ID 476), and you have halted the manufacture of affected product.",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "All impacted product remains on Global Ship Hold (ID 476), and you have halted the manufacture of affected product."
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "The FCA board reviewed and decided to conduct a removal of the impacted products."
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "The QAA template used to finalize the 2014 Supplier Agreement did not include process validation requirements for suppliers and their sub-tier suppliers.",
+    "quote": "the QAA template used to finalize the Supplier Agreement back in 2014 did not incorporate process validation requirements for suppliers and their Sub-Tier suppliers",
+    "category": "method_process",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   },
+   {
+    "type": "systemic",
+    "statement": "Global QAA templates lack specificity on sub-tier control for process validation.",
+    "quote": "lack specificity on sub-tier control for process validation",
+    "category": "method_process",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "containment",
+    "type": "inspection_sorting",
+    "statement": "Impacted product held on Global Ship Hold and manufacture of affected product halted.",
+    "quote": "All impacted product remains on Global Ship Hold (ID 476), and you have halted the manufacture of affected product.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "containment",
+    "type": "other",
+    "statement": "FCA board decided to remove impacted products; Correction and Removal report to be submitted under 21 CFR Part 806.",
+    "quote": "The FCA board reviewed and decided to conduct a removal of the impacted products.",
+    "owner_quote": "The FCA board",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [
+   {
+    "what": "CAPA record and ship hold ID",
+    "quote": "CAPA-203871 was opened to address the failure to ensure welding performed by the supplier was validated."
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "other",
+    "date": "",
+    "quote": "you would submit a Correction and Removal report in compliance with 21 CFR Part 806 requirements"
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5092,
+  "output_tokens": 1546,
+  "total_tokens": 6638
+ },
+ "ms": 7448,
+ "attempts": 1,
+ "caseId": "olympus-medical-systems-corporation-729208-10072026#obs10i",
+ "wallSeconds": 8.3
+}

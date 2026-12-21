@@ -25,23 +25,26 @@ export function lozenge(scar) {
   }
 }
 
-/** One-line headline for a state, used by the panel and by agents. */
+const fmtDay = (iso) => (iso ? new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
+
+/** One line that says where the SCAR stands and what to do next. Used by the panel and by the Rovo actions. */
 export function headline(scar, review) {
   const who = scar.supplierName || 'the supplier';
+  const n = scar.questions || 0;
   switch (scar.state) {
     case 'reviewing': return `Reviewing the reply from ${who}…`;
-    case 'needs_more': return `Needs more from ${who}: ${scar.questions} question${scar.questions === 1 ? '' : 's'} drafted.`;
+    case 'needs_more': return `Not complete yet. Check the ${n === 1 ? 'question' : `${n} questions`} and send ${n === 1 ? 'it' : 'them'} to ${scar.contactName || who}.`;
     case 'waiting_for_rest': {
-      const p = (review?.pending || []).find((x) => x.date);
-      return p ? `Containment received; the rest is promised by ${p.date}.` : 'Initial reply received; the rest is still to come.';
+      const date = scar.promisedBy || (review?.pending || []).map((x) => x.pending?.date || x.date).filter(Boolean).sort()[0];
+      return date ? `Containment received. The rest is promised by ${fmtDay(date)}.` : 'First reply received. The rest is still to come.';
     }
-    case 'ready': return 'Ready for your decision: no gaps found.';
-    case 'awaiting_reply': return scar.acknowledged ? `${who} acknowledged the request; no corrective action content yet.` : `Waiting for ${who} to reply.`;
-    case 'watching': return `Accepted. Watching for repeats until ${scar.watchUntil}.`;
-    case 'repeat_found': return `Repeat found: ${scar.repeat?.key} was raised for the same part on day ${scar.repeat?.day} of ${scar.repeat?.of}.`;
-    case 'watch_ended': return `No repeat in ${scar.watchDays || 90} days. Close as effective?`;
+    case 'ready': return 'Complete: every 8D step is covered. Check it and accept.';
+    case 'awaiting_reply': return scar.acknowledged ? `${who} acknowledged the request but sent no 8D content yet.` : `Waiting for a reply from ${who}.`;
+    case 'watching': return `Accepted. Watching for a repeat until ${fmtDay(scar.watchUntil)}.`;
+    case 'repeat_found': return `The problem came back: ${scar.repeat?.key} was raised on day ${scar.repeat?.day} of the ${scar.repeat?.of}-day watch.`;
+    case 'watch_ended': return `No repeat in ${scar.watchDays || 90} days. Close it as effective.`;
     case 'closed': return 'Closed as effective.';
-    case 'error': return scar.error?.message || 'The review failed.';
+    case 'error': return "The review didn't finish.";
     default: return '';
   }
 }
@@ -76,6 +79,7 @@ export function panelView({ issueKey, scar, review, history, me, status, setting
       error: scar.error || null,
       newReplyAfterDecision: scar.newReplyAfterDecision || null,
       reviewingSince: scar.reviewingSince || null,
+      promisedBy: scar.promisedBy || null,
     },
     headline: headline(scar, review),
     lozenge: lozenge(scar),

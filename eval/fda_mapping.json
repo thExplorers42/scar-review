@@ -1,0 +1,15 @@
+{
+  "_note": "Written before the first run and not changed after it. Maps each gap category that FDA's reviewers wrote down to the app's rules that raise the same point. A case counts as caught when at least one mapped rule is asked (strict) or asked or pending (lenient).",
+  "in_scope": {
+    "containment_incomplete": ["C1", "C2", "C3", "Q6"],
+    "no_effectiveness_check": ["C8"],
+    "no_systemic_review": ["C10"],
+    "no_timeline": ["C7", "P2"],
+    "human_error_or_retraining_only": ["Q1", "Q4", "H1", "H2"],
+    "no_evidence_provided": ["C11", "C8", "Q3", "C4"]
+  },
+  "out_of_scope": {
+    "supplier_not_controlled": "About the firm's own purchasing controls over its suppliers (21 CFR 820.50), not about whether a corrective-action reply is complete. The app reviews replies.",
+    "other": "Free-text gaps curated as 'other'."
+  }
+}

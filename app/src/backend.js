@@ -33,7 +33,7 @@ export async function enqueueReview(issueKey, reason, extra = {}) {
   try {
     await pushJob({ kind: 'review', issueKey, reason, ...extra });
   } catch (e) {
-    await patchScar(issueKey, { state: 'error', error: "The review couldn't start because Jira's job queue didn't respond. Use Review again in a minute." });
+    await patchScar(issueKey, { state: 'error', error: { at: new Date().toISOString(), message: "The review couldn't start because Jira's job queue didn't respond. Use Review again in a minute." } });
     throw e;
   }
 }
