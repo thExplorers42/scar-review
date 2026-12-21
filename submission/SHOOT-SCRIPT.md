@@ -32,7 +32,8 @@ Running long? Cut shot 11 first, then the second sentence of shot 4. Never cut 6
 
 ## Part 1. The pain today (props, 38 s)
 
-Small caption, lower left, on all three shots: **Re-enactment**.
+Small caption, lower left, on all three shots: **Re-enactment**. Every caption and on-screen quote in the film: text `#292A2E` on a white box
+with 6 px corners, in the font from [THEME.md](THEME.md). Cards cut in and out; no fades to colour, no gradients.
 
 Why this is fair (more in [USER.md](../USER.md) and [voices-and-rules.md](../research/voices-and-rules.md)): quality engineers
 describe chasing by email and phone, 8Ds that arrive as PDFs, and Excel SCAR logs. The exact emails and rows are our staging.
@@ -58,7 +59,9 @@ root cause that says: see 8D." (beat) "It's Friday. I could just close it."
 
 **Prop C:** [shoot-props/SCAR_LOG_2026_NEW_v7.csv](shoot-props/SCAR_LOG_2026_NEW_v7.csv), opened in Excel or Numbers.
 **Film:** screen capture. Press ⌘F and type `Calder Packaging`: it finds only this week's row. Scroll up and down once, past *see 8D*,
-*see email* and *wk 39*. Don't stop on the rows S-123 and S-128: they are the clue. Cut to black for half a second.
+*see email* and *wk 39*. Don't stop on the rows S-123 and S-128: they are the clue.
+
+**Title card, 1.5 s, no voice:** [cards/open.png](cards/open.png): *Same Fault. The supplier says it's fixed. Is it?*
 
 ---
 
@@ -139,7 +142,7 @@ every time; retake if it misses the repeat.
 **Do:**
 1. Queues → **Same Fault**, scrolled to **Root causes by supplier**. 4 s.
 2. [diagrams/architecture.png](diagrams/architecture.png), fitted to the width, with a slow pan from top to bottom. 5 s.
-3. Name card, 3 s: **Same Fault** · for Jira Service Management · built on Forge · github.com/thexplorers42/scar-review
+3. End card, 3 s: [cards/end.png](cards/end.png): **Same Fault** · For Jira Service Management. Built on Forge. · github.com/thexplorers42/scar-review
 
 ---
 

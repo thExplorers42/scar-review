@@ -1,17 +1,17 @@
-%%{init: {"themeVariables": {"fontSize": "21px"}, "flowchart": {"wrappingWidth": 220, "rankSpacing": 44, "nodeSpacing": 24}}}%%
+%%{init: {"theme":"base","look":"classic","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Arial","fontSize":"21px","background":"#FFFFFF","primaryColor":"#FFFFFF","primaryTextColor":"#292A2E","primaryBorderColor":"#7D818A","secondaryColor":"#E9F2FE","secondaryTextColor":"#292A2E","secondaryBorderColor":"#357DE8","tertiaryColor":"#F8F8F8","tertiaryTextColor":"#292A2E","tertiaryBorderColor":"#DDDEDD","lineColor":"#7D818A","textColor":"#6B6E76","edgeLabelBackground":"#FFFFFF","titleColor":"#292A2E","clusterBkg":"#F8F8F8","clusterBorder":"#7D818A","actorBkg":"#FFFFFF","actorBorder":"#357DE8","actorTextColor":"#292A2E","actorLineColor":"#7D818A","signalColor":"#7D818A","signalTextColor":"#6B6E76","transitionColor":"#7D818A","transitionLabelColor":"#505258","stateLabelColor":"#292A2E","specialStateColor":"#7D818A"},"flowchart":{"wrappingWidth":220,"rankSpacing":44,"nodeSpacing":24}}}%%
 flowchart TB
-  SUP["Supplier quality contact"]
-  REQ["SCAR request in Jira Service Management, with comments and attachments"]
+  SUP("Supplier quality contact")
+  REQ("SCAR request in Jira Service Management, with comments and attachments")
   subgraph FORGE["Forge app"]
-    TRIG["Triggers: new request, new comment"]
-    REVIEW["Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide"]
-    DAILY["Daily trigger ends repeat watches"]
+    TRIG("Triggers: new request, new comment")
+    REVIEW("Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide")
+    DAILY("Daily trigger ends repeat watches")
     REC[("Review records: issue property for JQL, Forge storage")]
-    PANEL["Same Fault panel on the request"]
-    ACT["Rovo agent and MCP tools, read only"]
+    PANEL("Same Fault panel on the request")
+    ACT("Rovo agent and MCP tools, read only")
   end
-  SQE["Supplier quality engineer"]
-  ASK["Rovo chat or an MCP client"]
+  SQE("Supplier quality engineer")
+  ASK("Rovo chat or an MCP client")
   SUP -- "replies by email or portal" --> REQ
   REQ --> TRIG --> REVIEW --> REC
   DAILY --> REC
@@ -20,3 +20,7 @@ flowchart TB
   PANEL <-- "reviews, edits, approves" --> SQE
   ACT --> ASK
   PANEL -- "approved questions as a public comment, JSM emails them" --> REQ
+  classDef plain fill:#FFFFFF,stroke:#7D818A,color:#292A2E
+  class SUP,REQ,SQE,ASK plain
+  classDef app fill:#E9F2FE,stroke:#357DE8,color:#292A2E
+  class TRIG,REVIEW,DAILY,REC,PANEL,ACT app

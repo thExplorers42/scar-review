@@ -48,22 +48,32 @@ Jira Service Management already has what the back-and-forth needs: an email chan
 ## What it does
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 210}}}%%
+%%{init: {"theme":"base","look":"classic","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Arial","fontSize":"16px","background":"#FFFFFF","primaryColor":"#FFFFFF","primaryTextColor":"#292A2E","primaryBorderColor":"#7D818A","secondaryColor":"#E9F2FE","secondaryTextColor":"#292A2E","secondaryBorderColor":"#357DE8","tertiaryColor":"#F8F8F8","tertiaryTextColor":"#292A2E","tertiaryBorderColor":"#DDDEDD","lineColor":"#7D818A","textColor":"#6B6E76","edgeLabelBackground":"#FFFFFF","titleColor":"#292A2E","clusterBkg":"#F8F8F8","clusterBorder":"#7D818A","actorBkg":"#FFFFFF","actorBorder":"#357DE8","actorTextColor":"#292A2E","actorLineColor":"#7D818A","signalColor":"#7D818A","signalTextColor":"#6B6E76","transitionColor":"#7D818A","transitionLabelColor":"#505258","stateLabelColor":"#292A2E","specialStateColor":"#7D818A"},"flowchart":{"wrappingWidth":210}}}%%
 flowchart TB
-  A["Engineer raises a SCAR in Jira Service Management"]
-  B["Supplier replies by email or on the portal"]
-  C["App checks the reply against the 8D steps and earlier SCARs"]
+  A("Engineer raises a SCAR in Jira Service Management")
+  B("Supplier replies by email or on the portal")
+  C("App checks the reply against the 8D steps and earlier SCARs")
   D{"Anything missing?"}
-  E["Engineer edits the drafted questions and sends them"]
-  F["Engineer accepts and a repeat watch starts"]
-  G["Same part fails again: engineer reopens the SCAR"]
-  H["Watch ends quietly: engineer closes it as effective"]
+  E("Engineer edits the drafted questions and sends them")
+  F("Engineer accepts and a repeat watch starts")
+  G("Same part fails again: engineer reopens the SCAR")
+  H("Watch ends quietly: engineer closes it as effective")
   A --> B --> C --> D
   D -- "yes" --> E
   E --> B
   D -- "no" --> F
   F --> G
   F --> H
+  classDef plain fill:#FFFFFF,stroke:#7D818A,color:#292A2E
+  class A,B,E plain
+  classDef app fill:#E9F2FE,stroke:#357DE8,color:#292A2E
+  class C,F app
+  classDef warn fill:#FFF5DB,stroke:#E06C00,color:#9E4C00
+  class D warn
+  classDef ok fill:#EFFFD6,stroke:#6A9A23,color:#4C6B1F
+  class H ok
+  classDef danger fill:#FFECEB,stroke:#E2483D,color:#AE2E24
+  class G danger
 ```
 
 Same Fault is a Forge app for JSM. Suppliers keep replying by email or in the portal, and engineers keep working in the request.
@@ -90,20 +100,20 @@ Same Fault is a Forge app for JSM. Suppliers keep replying by email or in the po
 Same Fault is built entirely on **Atlassian Forge** and runs inside **Jira Service Management**, **Jira** and **Rovo**. It calls no external services: the only AI is Forge LLM, and all data stays in Jira properties and Forge storage. On deploy, the Forge CLI reports the production build eligible for the **Runs on Atlassian** program.
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
+%%{init: {"theme":"base","look":"classic","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Arial","fontSize":"16px","background":"#FFFFFF","primaryColor":"#FFFFFF","primaryTextColor":"#292A2E","primaryBorderColor":"#7D818A","secondaryColor":"#E9F2FE","secondaryTextColor":"#292A2E","secondaryBorderColor":"#357DE8","tertiaryColor":"#F8F8F8","tertiaryTextColor":"#292A2E","tertiaryBorderColor":"#DDDEDD","lineColor":"#7D818A","textColor":"#6B6E76","edgeLabelBackground":"#FFFFFF","titleColor":"#292A2E","clusterBkg":"#F8F8F8","clusterBorder":"#7D818A","actorBkg":"#FFFFFF","actorBorder":"#357DE8","actorTextColor":"#292A2E","actorLineColor":"#7D818A","signalColor":"#7D818A","signalTextColor":"#6B6E76","transitionColor":"#7D818A","transitionLabelColor":"#505258","stateLabelColor":"#292A2E","specialStateColor":"#7D818A"},"flowchart":{"wrappingWidth":200}}}%%
 flowchart TB
-  SUP["Supplier quality contact"]
-  REQ["SCAR request in Jira Service Management, with comments and attachments"]
+  SUP("Supplier quality contact")
+  REQ("SCAR request in Jira Service Management, with comments and attachments")
   subgraph FORGE["Forge app"]
-    TRIG["Triggers: new request, new comment"]
-    REVIEW["Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide"]
-    DAILY["Daily trigger ends repeat watches"]
+    TRIG("Triggers: new request, new comment")
+    REVIEW("Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide")
+    DAILY("Daily trigger ends repeat watches")
     REC[("Review records: issue property for JQL, Forge storage")]
-    PANEL["Same Fault panel on the request"]
-    ACT["Rovo agent and MCP tools, read only"]
+    PANEL("Same Fault panel on the request")
+    ACT("Rovo agent and MCP tools, read only")
   end
-  SQE["Supplier quality engineer"]
-  ASK["Rovo chat or an MCP client"]
+  SQE("Supplier quality engineer")
+  ASK("Rovo chat or an MCP client")
   SUP -- "replies by email or portal" --> REQ
   REQ --> TRIG --> REVIEW --> REC
   DAILY --> REC
@@ -112,6 +122,10 @@ flowchart TB
   PANEL <-- "reviews, edits, approves" --> SQE
   ACT --> ASK
   PANEL -- "approved questions as a public comment, JSM emails them" --> REQ
+  classDef plain fill:#FFFFFF,stroke:#7D818A,color:#292A2E
+  class SUP,REQ,SQE,ASK plain
+  classDef app fill:#E9F2FE,stroke:#357DE8,color:#292A2E
+  class TRIG,REVIEW,DAILY,REC,PANEL,ACT app
 ```
 
 **The review pipeline: the model reads, code decides.**
@@ -159,6 +173,7 @@ flowchart TB
 The lifecycle lives in the issue property and the JSM workflow:
 
 ```mermaid
+%%{init: {"theme":"base","look":"classic","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Arial","fontSize":"16px","background":"#FFFFFF","primaryColor":"#FFFFFF","primaryTextColor":"#292A2E","primaryBorderColor":"#7D818A","secondaryColor":"#E9F2FE","secondaryTextColor":"#292A2E","secondaryBorderColor":"#357DE8","tertiaryColor":"#F8F8F8","tertiaryTextColor":"#292A2E","tertiaryBorderColor":"#DDDEDD","lineColor":"#7D818A","textColor":"#6B6E76","edgeLabelBackground":"#FFFFFF","titleColor":"#292A2E","clusterBkg":"#F8F8F8","clusterBorder":"#7D818A","actorBkg":"#FFFFFF","actorBorder":"#357DE8","actorTextColor":"#292A2E","actorLineColor":"#7D818A","signalColor":"#7D818A","signalTextColor":"#6B6E76","transitionColor":"#7D818A","transitionLabelColor":"#505258","stateLabelColor":"#292A2E","specialStateColor":"#7D818A"}}}%%
 stateDiagram-v2
   state "Waiting for supplier" as awaiting
   state "Reviewing reply" as reviewing
@@ -184,6 +199,16 @@ stateDiagram-v2
   watching --> ended: daily check, watch over
   ended --> closed: engineer closes
   closed --> [*]
+  classDef plain fill:#FFFFFF,stroke:#7D818A,color:#292A2E
+  class awaiting,rest plain
+  classDef info fill:#E9F2FE,stroke:#357DE8,color:#1558BC
+  class reviewing,watching info
+  classDef warn fill:#FFF5DB,stroke:#E06C00,color:#9E4C00
+  class needs_more warn
+  classDef danger fill:#FFECEB,stroke:#E2483D,color:#AE2E24
+  class repeat danger
+  classDef ok fill:#EFFFD6,stroke:#6A9A23,color:#4C6B1F
+  class ready,ended,closed ok
 ```
 
 ## Bonus: Best app with Atlassian MCP

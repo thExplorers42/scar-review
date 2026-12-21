@@ -3,22 +3,32 @@
 **Supplier 8D replies, checked the moment they land.** Gaps are quoted in the supplier's own words, a root cause the supplier gave before is caught, and the follow-up questions are drafted for the quality engineer to send.
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 210}}}%%
+%%{init: {"theme":"base","look":"classic","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Arial","fontSize":"16px","background":"#FFFFFF","primaryColor":"#FFFFFF","primaryTextColor":"#292A2E","primaryBorderColor":"#7D818A","secondaryColor":"#E9F2FE","secondaryTextColor":"#292A2E","secondaryBorderColor":"#357DE8","tertiaryColor":"#F8F8F8","tertiaryTextColor":"#292A2E","tertiaryBorderColor":"#DDDEDD","lineColor":"#7D818A","textColor":"#6B6E76","edgeLabelBackground":"#FFFFFF","titleColor":"#292A2E","clusterBkg":"#F8F8F8","clusterBorder":"#7D818A","actorBkg":"#FFFFFF","actorBorder":"#357DE8","actorTextColor":"#292A2E","actorLineColor":"#7D818A","signalColor":"#7D818A","signalTextColor":"#6B6E76","transitionColor":"#7D818A","transitionLabelColor":"#505258","stateLabelColor":"#292A2E","specialStateColor":"#7D818A"},"flowchart":{"wrappingWidth":210}}}%%
 flowchart TB
-  A["Engineer raises a SCAR in Jira Service Management"]
-  B["Supplier replies by email or on the portal"]
-  C["App checks the reply against the 8D steps and earlier SCARs"]
+  A("Engineer raises a SCAR in Jira Service Management")
+  B("Supplier replies by email or on the portal")
+  C("App checks the reply against the 8D steps and earlier SCARs")
   D{"Anything missing?"}
-  E["Engineer edits the drafted questions and sends them"]
-  F["Engineer accepts and a repeat watch starts"]
-  G["Same part fails again: engineer reopens the SCAR"]
-  H["Watch ends quietly: engineer closes it as effective"]
+  E("Engineer edits the drafted questions and sends them")
+  F("Engineer accepts and a repeat watch starts")
+  G("Same part fails again: engineer reopens the SCAR")
+  H("Watch ends quietly: engineer closes it as effective")
   A --> B --> C --> D
   D -- "yes" --> E
   E --> B
   D -- "no" --> F
   F --> G
   F --> H
+  classDef plain fill:#FFFFFF,stroke:#7D818A,color:#292A2E
+  class A,B,E plain
+  classDef app fill:#E9F2FE,stroke:#357DE8,color:#292A2E
+  class C,F app
+  classDef warn fill:#FFF5DB,stroke:#E06C00,color:#9E4C00
+  class D warn
+  classDef ok fill:#EFFFD6,stroke:#6A9A23,color:#4C6B1F
+  class H ok
+  classDef danger fill:#FFECEB,stroke:#E2483D,color:#AE2E24
+  class G danger
 ```
 
 A **SCAR** (supplier corrective action request) asks a supplier to contain a quality problem, find its root cause and fix it. Suppliers usually answer with an **8D** report. Supplier quality engineers (SQEs) at medical-device makers review these replies by hand, push back by email, and try to remember what each supplier said last time. Too often the reply is "operator error, operator retrained", for the third time.
@@ -57,20 +67,20 @@ One manual step JSM needs: request types created by an app only have a Summary f
 ## How it works
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
+%%{init: {"theme":"base","look":"classic","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Arial","fontSize":"16px","background":"#FFFFFF","primaryColor":"#FFFFFF","primaryTextColor":"#292A2E","primaryBorderColor":"#7D818A","secondaryColor":"#E9F2FE","secondaryTextColor":"#292A2E","secondaryBorderColor":"#357DE8","tertiaryColor":"#F8F8F8","tertiaryTextColor":"#292A2E","tertiaryBorderColor":"#DDDEDD","lineColor":"#7D818A","textColor":"#6B6E76","edgeLabelBackground":"#FFFFFF","titleColor":"#292A2E","clusterBkg":"#F8F8F8","clusterBorder":"#7D818A","actorBkg":"#FFFFFF","actorBorder":"#357DE8","actorTextColor":"#292A2E","actorLineColor":"#7D818A","signalColor":"#7D818A","signalTextColor":"#6B6E76","transitionColor":"#7D818A","transitionLabelColor":"#505258","stateLabelColor":"#292A2E","specialStateColor":"#7D818A"},"flowchart":{"wrappingWidth":200}}}%%
 flowchart TB
-  SUP["Supplier quality contact"]
-  REQ["SCAR request in Jira Service Management, with comments and attachments"]
+  SUP("Supplier quality contact")
+  REQ("SCAR request in Jira Service Management, with comments and attachments")
   subgraph FORGE["Forge app"]
-    TRIG["Triggers: new request, new comment"]
-    REVIEW["Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide"]
-    DAILY["Daily trigger ends repeat watches"]
+    TRIG("Triggers: new request, new comment")
+    REVIEW("Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide")
+    DAILY("Daily trigger ends repeat watches")
     REC[("Review records: issue property for JQL, Forge storage")]
-    PANEL["Same Fault panel on the request"]
-    ACT["Rovo agent and MCP tools, read only"]
+    PANEL("Same Fault panel on the request")
+    ACT("Rovo agent and MCP tools, read only")
   end
-  SQE["Supplier quality engineer"]
-  ASK["Rovo chat or an MCP client"]
+  SQE("Supplier quality engineer")
+  ASK("Rovo chat or an MCP client")
   SUP -- "replies by email or portal" --> REQ
   REQ --> TRIG --> REVIEW --> REC
   DAILY --> REC
@@ -79,6 +89,10 @@ flowchart TB
   PANEL <-- "reviews, edits, approves" --> SQE
   ACT --> ASK
   PANEL -- "approved questions as a public comment, JSM emails them" --> REQ
+  classDef plain fill:#FFFFFF,stroke:#7D818A,color:#292A2E
+  class SUP,REQ,SQE,ASK plain
+  classDef app fill:#E9F2FE,stroke:#357DE8,color:#292A2E
+  class TRIG,REVIEW,DAILY,REC,PANEL,ACT app
 ```
 
 **When a SCAR is raised** (the `avi:jira:created:issue` trigger), the app records the supplier (the reporter's JSM organisation), part number and lot from the problem statement, and by default posts the reply checklist as a public comment, so the supplier knows from day one what a complete reply contains.
@@ -96,6 +110,7 @@ flowchart TB
 **The SCAR's lifecycle** lives in the issue property and the JSM workflow:
 
 ```mermaid
+%%{init: {"theme":"base","look":"classic","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Arial","fontSize":"16px","background":"#FFFFFF","primaryColor":"#FFFFFF","primaryTextColor":"#292A2E","primaryBorderColor":"#7D818A","secondaryColor":"#E9F2FE","secondaryTextColor":"#292A2E","secondaryBorderColor":"#357DE8","tertiaryColor":"#F8F8F8","tertiaryTextColor":"#292A2E","tertiaryBorderColor":"#DDDEDD","lineColor":"#7D818A","textColor":"#6B6E76","edgeLabelBackground":"#FFFFFF","titleColor":"#292A2E","clusterBkg":"#F8F8F8","clusterBorder":"#7D818A","actorBkg":"#FFFFFF","actorBorder":"#357DE8","actorTextColor":"#292A2E","actorLineColor":"#7D818A","signalColor":"#7D818A","signalTextColor":"#6B6E76","transitionColor":"#7D818A","transitionLabelColor":"#505258","stateLabelColor":"#292A2E","specialStateColor":"#7D818A"}}}%%
 stateDiagram-v2
   state "Waiting for supplier" as awaiting
   state "Reviewing reply" as reviewing
@@ -121,6 +136,16 @@ stateDiagram-v2
   watching --> ended: daily check, watch over
   ended --> closed: engineer closes
   closed --> [*]
+  classDef plain fill:#FFFFFF,stroke:#7D818A,color:#292A2E
+  class awaiting,rest plain
+  classDef info fill:#E9F2FE,stroke:#357DE8,color:#1558BC
+  class reviewing,watching info
+  classDef warn fill:#FFF5DB,stroke:#E06C00,color:#9E4C00
+  class needs_more warn
+  classDef danger fill:#FFECEB,stroke:#E2483D,color:#AE2E24
+  class repeat danger
+  classDef ok fill:#EFFFD6,stroke:#6A9A23,color:#4C6B1F
+  class ready,ended,closed ok
 ```
 
 ### Atlassian pieces used
