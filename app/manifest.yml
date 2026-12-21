@@ -88,6 +88,18 @@ modules:
         - get-scar-review
         - get-supplier-history
         - check-8d-text
+      skills:
+        - supplier-8d-review
+  rovo:skill:
+    - key: supplier-8d-review
+      source:
+        dir: skills/supplier-8d-review
+      dependencies:
+        tools:
+          - list-scars-needing-attention
+          - get-scar-review
+          - get-supplier-history
+          - check-8d-text
   rovo:mcp:
     - key: scar-mcp
       name: Supplier response review
