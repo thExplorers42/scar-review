@@ -239,6 +239,19 @@ const App = () => {
   const meta = [scar.part ? `Part ${scar.part}` : null, scar.lot ? `Lot ${scar.lot}` : null, scar.round > 1 ? `Round ${scar.round}` : null].filter(Boolean).join(' · ');
   const summary = String(review?.summary || '').replace(/^(the )?supplier says:?\s*/i, '');
   const repeatKeys = historyFindings.length ? [...new Set(historyFindings.flatMap((f) => [f.earlier?.key, ...(f.earlier?.others || [])]).filter(Boolean))] : [];
+  // Demo data only: fills the dialog with the golden SCAR's supplier reply for this round (see resolvers demoReply).
+  const fillDemoReply = async () => {
+    setBusy(true);
+    try {
+      const r = await invoke('demoReply');
+      if (r?.ok) setPasted(r.text);
+      else setNotice({ appearance: 'error', text: r?.error || 'Could not load the demo reply.' });
+    } catch (e) {
+      setNotice({ appearance: 'error', text: e.message });
+    } finally {
+      setBusy(false);
+    }
+  };
   const pasteButton = <Button appearance="subtle" onClick={() => setModal('paste')} isDisabled={busy}>Add a reply received elsewhere</Button>;
 
   return (
@@ -403,6 +416,12 @@ const App = () => {
         <Confirm title="Add a reply received elsewhere" confirmLabel="Add and review" busy={busy} onClose={() => setModal(null)} onConfirm={() => run('addExternalReply', { text: pasted }, () => { setPasted(''); return { appearance: 'info', text: 'Added as an internal comment. Reviewing now.' }; })}>
           <Stack space="space.100">
             <Text size="small">Paste the supplier's text. It is saved as an internal comment, so the supplier doesn't see it again, and reviewed like any reply.</Text>
+            {view.demoReply ? (
+              <Inline space="space.100" alignBlock="center">
+                <Button appearance="subtle" isDisabled={busy} onClick={fillDemoReply}>Fill in the demo supplier's reply</Button>
+                <Text size="small" color="color.text.subtlest">{view.demoReply > 1 ? 'Demo data, dated today. Also attaches the 3 documents it mentions.' : 'Demo data, dated today.'}</Text>
+              </Inline>
+            ) : null}
             <TextArea value={pasted} minimumRows={10} onChange={(e) => setPasted(e.target.value)} placeholder="Paste the supplier's reply" />
           </Stack>
         </Confirm>

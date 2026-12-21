@@ -1,6 +1,7 @@
 import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
-import { addComment, addLabels, transitionTo, getStatusName } from '../lib/jira';
+import { addComment, addLabels, attachFile, getIssue, transitionTo, getStatusName } from '../lib/jira';
+import { goldenDocuments, goldenReply } from '../lib/demo';
 import { getReview, getScar, getSettings, patchScar, saveReview, firstTimeSeen } from '../lib/store';
 import { intake, isScarIssue, supplierHistory } from '../lib/scar';
 import { enqueueReview } from '../backend';
@@ -78,6 +79,24 @@ action('addExternalReply', async ({ payload, context }) => {
   const comment = await addComment(issueKey, `${PASTE_HEADER} (added by ${name || 'an agent'}):\n${text}`, { internal: true, asUser: true });
   if (await firstTimeSeen(comment.id)) await enqueueReview(issueKey, 'supplier reply (pasted by engineer)', { commentId: comment.id });
   return { ok: true };
+});
+
+// Demo data only: the golden SCAR's supplier reply for the current round, dated today, for the paste dialog. Round 2
+// also attaches the three documents that reply says are attached (once).
+action('demoReply', async ({ context }) => {
+  const issueKey = issueKeyOf(context);
+  const scar = await getScar(issueKey);
+  if (!scar?.demoGolden) return { ok: false, error: 'Only the demo SCAR has a demo reply.' };
+  const round = scar.round || 1;
+  const now = Date.now();
+  let earlierKeys = [];
+  if (round > 1) {
+    const history = await supplierHistory(scar, issueKey, context.extension.project?.key, 6).catch(() => []);
+    earlierKeys = history.map((h) => h.key).reverse();
+    const have = new Set(((await getIssue(issueKey, 'attachment')).fields.attachment || []).map((a) => a.filename));
+    for (const f of goldenDocuments(now)) if (!have.has(f.filename)) await attachFile(issueKey, f.filename, f.content, f.type);
+  }
+  return { ok: true, round, text: goldenReply(round, { now, earlierKeys }) };
 });
 
 action('sendQuestions', async ({ payload, context }) => {

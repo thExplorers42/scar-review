@@ -6,7 +6,7 @@ T=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/tools
 D=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/tools/browser
 /Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/tools/browser/guard.sh || exit 4
 out="$1"; what="${2:-both}"
-$T/look "/jira/settings/apps/c3956479-c6c4-4cde-bc7a-624dabeb1a02/98089739-9b00-4aa5-9d4e-140549ab0483" "$out-0.png" 14 || { echo "look failed ($?)"; exit 3; }
+$T/look "/jira/settings/apps/c3956479-c6c4-4cde-bc7a-624dabeb1a02/71396ad3-7469-4f51-999b-ca5ba848e2b1" "$out-0.png" 14 || { echo "look failed ($?)"; exit 3; }
 if [ "$what" != "demo" ]; then
 # Open the project picker (react-select) from the keyboard, then click the SQE option.
 $D/step.sh 'const lab=[...document.querySelectorAll("label")].find(l=>l.innerText.trim()==="Service project"); if(!lab) return "no picker label"; const inp=document.getElementById(lab.getAttribute("for")); if(!inp) return "no picker input"; inp.focus(); inp.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown",code:"ArrowDown",keyCode:40,bubbles:true})); return "opened";'

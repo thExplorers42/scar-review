@@ -88,4 +88,19 @@ resolver.define('loadDemo', async ({ payload }) => {
   return { ok: true };
 });
 
+// Deletes the demo requests (this project's issues labelled demo-data), so the demo can be added again from the start.
+// The demo customers and organisations stay; adding the demo again reuses them.
+resolver.define('removeDemo', async () => {
+  await requireAdmin();
+  const settings = await getSettings();
+  if (!settings.projectKey) return { ok: false, error: 'Run setup first.' };
+  const jql = `project = "${settings.projectKey}" AND labels = "demo-data"`;
+  const found = await j(false, route`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=100`);
+  const keys = (found?.issues || []).map((i) => i.key);
+  for (const key of keys) await j(false, route`/rest/api/3/issue/${key}`, 'DELETE');
+  await saveSettings({ demo: null });
+  console.log('demo removed', JSON.stringify({ count: keys.length }));
+  return { ok: true, deleted: keys };
+});
+
 export const adminHandler = resolver.getDefinitions();

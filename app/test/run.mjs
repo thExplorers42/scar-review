@@ -163,6 +163,19 @@ ok(rp2.findings.some((f) => f.rule === 'H1' && f.include && !f.resolved), 'same 
 const draft = questionsDraft({ issueKey: 'SQE-3', contactName: 'Dana Whitfield', findings: r.findings, senderName: 'Sam' });
 ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sam'), 'draft has greeting, numbered questions and sign-off');
 
+// Demo replies are dated from the day they are used, never from when the demo was written.
+{
+  const { dayText, goldenReply, goldenDocuments, LIVE, describe } = await imp('demo');
+  const jan = Date.UTC(2027, 0, 15, 10);
+  ok(dayText(0, jan) === '15 January 2027' && dayText(-15, jan) === '31 December 2026', 'dayText writes dates as a supplier would');
+  const r1 = goldenReply(1, { now: jan });
+  const r2 = goldenReply(2, { now: jan, earlierKeys: ['ABC-3', 'ABC-4'] });
+  ok(r1.includes('14 January 2027') && r1.includes('Forwarded message'), 'golden round 1 is a forwarded email dated from today');
+  ok(r2.includes('behind ABC-3, ABC-4 and this case') && r2.includes('validated on 15 January 2027'), 'golden round 2 names the real earlier keys and today');
+  const all = [r1, r2, ...goldenDocuments(jan).map((f) => f.content), ...LIVE.map((s) => describe(s, jan) + (s.reply ? s.reply((o) => dayText(o, jan)) : '') + (s.attachments ? s.attachments((o) => dayText(o, jan)).map((a) => a.content).join('') : ''))].join('\n');
+  ok(!/December 2026|2026 at|\$\{/.test(all.replace('31 December 2026', '')) && /by 9 February 2027/.test(all), 'no demo text keeps a fixed 2026 date; the promise stays ahead');
+}
+
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(failed ? `\n${failed} FAILED` : '\nall passed');
 process.exit(failed ? 1 : 0);

@@ -21,6 +21,7 @@ const App = () => {
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState(null);
+  const [confirmRemove, setConfirmRemove] = useState(false);
 
   const load = useCallback(async () => {
     const d = await invoke('getSetup');
@@ -128,6 +129,22 @@ const App = () => {
           <Text>Adds three fictional suppliers with one contact each, three closed SCARs imported as supplier history, and three open SCARs: one ready to accept, one with a full 8D still to come, and one waiting for the supplier’s reply. Contacts use plus-addresses of your own email address, so any notification goes only to you.</Text>
           {demo?.status === 'done' && (
             <SectionMessage appearance="success"><Text>Demo data added: {(demo.created || []).join(', ')}.</Text></SectionMessage>
+          )}
+          {demo?.status === 'done' && !confirmRemove && (
+            <Inline><Button appearance="subtle" isDisabled={Boolean(busy)} onClick={() => setConfirmRemove(true)}>Remove demo data</Button></Inline>
+          )}
+          {demo?.status === 'done' && confirmRemove && (
+            <SectionMessage appearance="warning">
+              <Stack space="space.100">
+                <Text>This deletes every request labelled demo-data in this project. The demo contacts stay, so you can add the demo again.</Text>
+                <Inline space="space.100">
+                  <Button appearance="danger" isDisabled={Boolean(busy)} onClick={() => run('remove', async () => { const r = await invoke('removeDemo'); setConfirmRemove(false); return r; })}>
+                    {busy === 'remove' ? 'Removing…' : 'Remove demo data'}
+                  </Button>
+                  <Button appearance="subtle" isDisabled={Boolean(busy)} onClick={() => setConfirmRemove(false)}>Cancel</Button>
+                </Inline>
+              </Stack>
+            </SectionMessage>
           )}
           {loading && <Inline space="space.100" alignBlock="center"><Spinner size="small" /><Text>{demo.step || 'Starting'}… ({(demo.created || []).length} of 6 requests)</Text></Inline>}
           {demo?.status === 'error' && <SectionMessage appearance="error"><Text>Demo data stopped: {demo.error}</Text></SectionMessage>}

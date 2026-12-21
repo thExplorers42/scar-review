@@ -58,6 +58,8 @@ export function panelView({ issueKey, scar, review, history, me, status, setting
     status,
     me,
     watchDaysDefault: settings.watchDays,
+    // Demo data: the golden SCAR can fill in its supplier's reply for rounds 1 and 2.
+    demoReply: Boolean(scar.demoGolden) && ['awaiting_reply', 'waiting_for_rest'].includes(scar.state) && (scar.round || 1) <= 2 ? scar.round || 1 : 0,
     scar: {
       state: scar.state,
       supplierName: scar.supplierName || '',

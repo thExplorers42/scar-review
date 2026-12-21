@@ -3,7 +3,7 @@
 import api, { route } from '@forge/api';
 import { textToAdf, IMPORT_HEADER, DEMO_REPLY_HEADER } from './text';
 import { addComment, addLabels, attachFile, transitionTo } from './jira';
-import { SUPPLIERS, IMPORTED, LIVE, describe } from './demo';
+import { SUPPLIERS, IMPORTED, LIVE, describe, dayText } from './demo';
 import { getSettings, patchScar, saveSettings } from './store';
 import { intake, runReview } from './scar';
 
@@ -82,18 +82,23 @@ export async function seedRecords(suppliers) {
     created.push(key);
   }
 
+  // Live replies are dated from today, so the demo reads right whenever it is seeded.
+  const now = Date.now();
+  const day = (o) => dayText(o, now);
   for (const item of LIVE) {
     const s = suppliers[item.supplier];
     await progress(`Raising ${item.summary.split(',')[0]}`);
     const c = await req(false, route`/rest/servicedeskapi/request`, 'POST', { serviceDeskId: settings.serviceDeskId, requestTypeId: settings.requestTypeId, raiseOnBehalfOf: s.accountId, requestFieldValues: { summary: item.summary } });
     if (!c.ok) throw new Error(`Could not raise demo request (${c.status}): ${c.txt.slice(0, 160)}`);
     const key = c.json.issueKey;
-    await req(false, route`/rest/api/3/issue/${key}`, 'PUT', { fields: { description: textToAdf(describe(item)) } });
+    await req(false, route`/rest/api/3/issue/${key}`, 'PUT', { fields: { description: textToAdf(describe(item, now)) } });
     await addLabels(key, ['demo-data', ...(item.golden ? ['demo-golden'] : [])]);
     await intake(key);
+    // The golden SCAR offers its two replies in the panel ("Fill in the demo supplier's reply").
+    if (item.golden) await patchScar(key, { demoGolden: true });
     if (item.reply) {
-      await addComment(key, `${DEMO_REPLY_HEADER} (as if emailed by ${s.contact}):\n${item.reply}`, { internal: true });
-      for (const a of item.attachments ? item.attachments() : []) {
+      await addComment(key, `${DEMO_REPLY_HEADER} (as if emailed by ${s.contact}):\n${item.reply(day)}`, { internal: true });
+      for (const a of item.attachments ? item.attachments(day) : []) {
         await attachFile(key, a.filename, a.content, a.type).catch((e) => console.warn('demo attachment failed', key, e.message));
       }
       await runReview(key, { reason: 'demo setup', force: true });
