@@ -42,33 +42,33 @@ Stranger test before release: problem felt by 0:15? The line "one 8D can look fi
 
 ## Shot list and runbook
 
-Record on the demo site, signed in as the presenter, in a 1440 × 900 browser window. The panel sits in the request's right sidebar. The development install shows a small "DEV" tag next to the panel title; production doesn't (see "Which build" below).
+Record on the demo site, signed in as the presenter, in a 1440 × 900 browser window. The panel sits in the request's right sidebar. The site runs the production install, so there is no "DEV" tag.
 
 **Before the first take**
 1. Setup page (Jira settings → Apps → SCAR review): the project is set up and **Add demo data** has run. It creates three closed SCARs as Calder and Brightwater history, Kestrel (ready to accept), Brightwater (rest promised) and the golden Calder SCAR (waiting for a reply).
 2. Find the golden SCAR: JQL `labels = demo-golden`.
-3. Have both supplier replies ready: [`tools/fixtures/calder-r1.txt`](../tools/fixtures/calder-r1.txt) (the "operator error" reply) and [`tools/fixtures/calder-r2.txt`](../tools/fixtures/calder-r2.txt) (the updated 8D), plus the three files in [`tools/fixtures/calder-r2-attachments/`](../tools/fixtures/calder-r2-attachments/).
+3. Both supplier replies are built into the demo SCAR: **Add a reply received elsewhere** → **Fill in the demo supplier's reply** writes the current round's reply dated today (round 1: "operator error"; round 2: the updated 8D, which also attaches its three documents).
 
 | Shot | For beat | How |
 |---|---|---|
 | S1 | 1 | Open the golden SCAR, panel collapsed. Status "Waiting for support" or "Waiting for customer". |
-| S2 | 2 | **Best (real email, needs the mailbox):** reply to JSM's notification from Dana's plus-address with the text of calder-r1.txt; it arrives as Dana's comment. **Fallback:** in the panel, **Add a reply received elsewhere**, paste calder-r1.txt (it starts with the forwarded-email header), **Add reply**. Film the comment appearing. |
+| S2 | 2 | **Best (real email, needs the mailbox):** reply to JSM's notification from Dana's plus-address with the round-1 text (copy it from the fill, below the forwarded-email header); it arrives as Dana's comment. **Fallback:** in the panel, **Add a reply received elsewhere** → **Fill in the demo supplier's reply** → **Add and review**. Film the comment appearing. |
 | S3 | 3 | Keep recording the collapsed panel until the lozenge flips (about 15–40 s; speed up in the edit). |
 | S4 | 4 | Expand the panel; slow scroll through the warning and the "Operator error for the third time" card. |
 | S5 | 5 | Scroll the findings; untick "No document updates"; change one word in the draft; **Send to supplier** → confirm. Then the comment in the activity feed and the status. Optional: the email in the inbox. |
-| S6 | 6 | Attach the three files to the request first. Then add calder-r2.txt the same way as S2. When the panel shows "Ready to decide", film it with the checklist, then **Accept** → keep the note → **Accept**. |
+| S6 | 6 | Add round 2 the same way as S2 (the fill attaches the three documents). When the panel shows "Ready to decide", film it with the checklist, then **Accept** → keep the note → **Accept**. |
 | S7a | 7 | Rovo chat (top bar) → agent **SCAR reviewer** → "Which SCARs need my attention?" |
 | S7b | 7 | An MCP client connected to `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02` (after an admin enables the app's MCP tools): "Summarise Calder Packaging's SCAR history for our quarterly supplier review." In Claude Code: `claude mcp add --transport http scar-review <that URL>`, then `/mcp` to sign in. |
-| S8 | 8 | Fast-forward the watch (development build only): `tools/dev '{"op":"patchScar","key":"<golden key>","patch":{"watchUntil":"<yesterday>"}}'` then `tools/dev '{"op":"dailyWatch"}'`. Reload; the panel shows "Close as effective?". Click **Close as effective** → confirm. |
+| S8 | 8 | In S6, set **Days to watch** to 1 before **Accept**. The next day, after the daily check, the panel shows "Close as effective?". Click **Close as effective** → confirm. Same-day alternative: raise a new SCAR for part 317036 on Dana's behalf; the accepted SCAR shows **Repeat found**. |
 
-**Which build:** the 90-day fast-forward needs the development build's tools, so record S8 on development (the DEV tag is small and sits only on the panel title). To show no DEV tag, record S1–S7 on a production install and S8 on development, or accept a one-day watch (set "Days to watch" to 1 before S6) and film S8 the next day after the daily check.
+**Which build:** production. It has no time fast-forward, so S8 uses a one-day watch (or the repeat alternative).
 
-**Reset between takes:** `tools/dev '{"op":"purgeDemo"}'` deletes only the issues labelled `demo-data`. Then click **Add demo data** on the setup page again. Each reset uses about five AI reviews (Forge allows unpaid apps about $1 of AI per hour, roughly 24 reviews).
+**Reset between takes:** setup page → **4. Demo data** → **Remove demo data** → confirm (deletes only requests labelled `demo-data`; delete any request you raised yourself, such as an S8 repeat, by hand). Then click **Add demo data** again. Each reset uses about five AI reviews (Forge allows unpaid apps about $1 of AI per hour, roughly 24 reviews).
 
 ## Disclosures (YouTube description and Devpost, never in the film)
 
-- The companies, people and supplier replies are fictional demo data; the defect is adapted from FDA recall Z-0317-2018 (openFDA, CC0). SQE-12 and SQE-13 are demo history imported by the app's setup.
+- The companies, people and supplier replies are fictional demo data; the defect is adapted from FDA recall Z-0317-2018 (openFDA, CC0). The two earlier Calder SCARs are demo history imported by the app's setup.
 - Supplier replies were pasted or forwarded by the engineer, or sent from the presenter's own mailbox (say which).
-- Waiting times were shortened in the edit; the 90-day watch was fast-forwarded with a development tool.
+- Waiting times were shortened in the edit; the watch was set to one day for filming (say so if S8 is used).
 - AI voice and music, if used (name them).
 - The FDA statistic: FDA Data Dashboard, inspection citations, 2 Feb to 7 Dec 2026 (`data/fda-citations/summary.md`). The quote "the same 8D with nicer wording" is from a quality engineer on the Elsmar Cove forum (link in USER.md).

@@ -41,12 +41,13 @@ Category: **Apps for Specialized Industries** (manufacturing; medical devices). 
    1. Choose a service project and click **Set up**. This adds the request type "Supplier corrective action (SCAR)".
    2. Optional, recommended: in **4. Demo data**, click **Add demo data**. In about a minute it adds three fictional suppliers (one contact each, using plus-addresses of your own email), three closed SCARs as supplier history, and three open SCARs.
 3. **Open the golden SCAR:** in the service project, open "Seal gap on sterile barrier pouch, part 317036, lot L26-1042" (label `demo-golden`). In the right sidebar, open **SCAR review**.
-4. **Add the supplier's reply:** click **Add a reply received elsewhere** and paste the text of [`tools/fixtures/calder-r1.txt`](tools/fixtures/calder-r1.txt): the supplier's first reply, forwarded by the engineer. After about 15 seconds the panel shows 9 questions, led by "Operator error for the third time", with the supplier's sentence next to their answers in the two earlier SCARs that the demo data imported as history.
+4. **Add the supplier's reply:** click **Add a reply received elsewhere**, then **Fill in the demo supplier's reply** (shown only on the demo SCAR), then **Add and review**. It writes Calder's first reply, a supplier email forwarded by the engineer, dated today. After about 15 seconds the panel shows 9 questions, led by "Operator error for the third time", with the supplier's sentence next to their answers in the two earlier SCARs that the demo data imported as history.
    - In real use the supplier just replies to JSM's email, or the engineer forwards the supplier's email to the request; the app reviews it the same way.
 5. **Send** the questions (you can untick any). JSM emails them to the supplier contact, which is your own plus-address.
-6. **Round 2:** paste [`tools/fixtures/calder-r2.txt`](tools/fixtures/calder-r2.txt) the same way. It names the process weakness, error-proofs the sealer and answers every question. Attach the three files in [`tools/fixtures/calder-r2-attachments/`](tools/fixtures/calder-r2-attachments/) to the request first, because the reply says they are attached. The panel then shows **Ready to decide**.
+6. **Round 2:** add the supplier's next reply the same way. It names the process weakness, error-proofs the sealer and answers every question; the fill also attaches the three documents the reply mentions. The panel then shows **Ready to decide**.
 7. **Accept** to start the repeat watch. Then raise a new SCAR on behalf of Dana Whitfield with the part number in the summary (for example "Seal gap again on pouch part 317036, lot L26-1101"): the accepted SCAR shows **Repeat found**.
 8. **Ask Rovo:** open Rovo chat, choose **SCAR reviewer**, and ask "Which SCARs need my attention?" or "Has Calder Packaging given the same root cause before?"
+   - To start over: **4. Demo data** → **Remove demo data** deletes only the project's requests labelled `demo-data`; then click **Add demo data** again.
 9. **MCP (optional):** an organisation admin turns on MCP tools for the app: admin.atlassian.com → Apps → Sites → your site → Connected apps → SCAR review → View app details → **Expose tools to MCP-compatible apps** → Enable. Then connect an MCP client to the Atlassian MCP server and ask "Which supplier corrective action requests need me today?"
 
 One manual step JSM needs: request types created by an app only have a Summary field. To let suppliers raise SCARs from the portal with a description and files, add Description and Attachment to the request type in Project settings → Request types. Engineers raising SCARs on a supplier's behalf don't need this.
@@ -186,6 +187,8 @@ forge deploy -e development
 forge install -e development --site <your-site>.atlassian.net --product jira
 node test/run.mjs     # rule, quote-check and draft tests, no network
 ```
+
+- Production: `tools/prod-deploy.sh --deploy` deploys the same code without the development web trigger, then `forge install -e production ...`. The submission's install link is the production build.
 
 - `eval/run.py` runs the evaluation sets through the deployed pipeline (development only; it uses a development web trigger that the production build doesn't include). `eval/score.py` writes `eval/REPORT.md`.
 - `tools/ui-preview/` renders the panel's UI Kit tree locally with Atlaskit for screenshots; `tools/browser/` drives a signed-in browser for checks on a real site.

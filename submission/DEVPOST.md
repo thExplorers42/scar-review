@@ -71,7 +71,7 @@ SCAR review is a Forge app for JSM. Suppliers keep replying by email or in the p
 
 ## How we built it (technology requirement)
 
-SCAR review is built entirely on **Atlassian Forge** and runs inside **Jira Service Management**, **Jira** and **Rovo**. It calls no external services: the only AI is Forge LLM, and all data stays in Jira properties and Forge storage.
+SCAR review is built entirely on **Atlassian Forge** and runs inside **Jira Service Management**, **Jira** and **Rovo**. It calls no external services: the only AI is Forge LLM, and all data stays in Jira properties and Forge storage. On deploy, the Forge CLI reports the production build eligible for the **Runs on Atlassian** program.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 200}}}%%
@@ -241,7 +241,7 @@ The MCP server signs a person in with OAuth, and the tools read Jira as that per
 - **A supplier scorecard** from the indexed properties: SCAR cycle time, review rounds, repeats and training-only fixes per supplier, which is what SQEs rebuild by hand each quarter.
 - **Reading attached 8D forms** (PDF and Excel), with the same quote check against the extracted text.
 - **The reply checklist as a supplier self-check** on the portal, before the supplier sends.
-- **Marketplace listing.** The production build has no external egress and stores data only in Atlassian.
+- **Marketplace listing.** The production build has no external egress, stores data only in Atlassian, and is eligible for Runs on Atlassian.
 
 ## Built with
 
@@ -252,7 +252,7 @@ atlassian-forge, jira-service-management, jira, rovo, forge-llm, mcp, ui-kit, ja
 Full steps: `submission/JUDGE-INSTALL.md`.
 1. Install with the install link on a site with Jira Service Management. **Rovo needs a site where Rovo is on** (for example a Forge demo site from `forge site provision`); Cloud developer sites have no Rovo.
 2. In Jira settings → Apps → **SCAR review**, choose a service project and click **Set up**. Then click **Add demo data**, which takes about a minute.
-3. Open the SCAR labelled `demo-golden`, open **SCAR review** in the right sidebar, click **Add a reply received elsewhere**, and paste `tools/fixtures/calder-r1.txt`.
+3. Open the SCAR labelled `demo-golden`, open **SCAR review** in the right sidebar, click **Add a reply received elsewhere** → **Fill in the demo supplier's reply** → **Add and review**. Round 2 works the same way after you send the questions.
 4. Ask Rovo: open Rovo chat, choose **SCAR reviewer**, and ask "Which SCARs need my attention?".
 5. MCP: switch the app's MCP tools on in admin.atlassian.com (see the bonus section above), then connect an MCP client to the endpoint.
 

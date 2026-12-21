@@ -29,16 +29,18 @@ About 10 minutes, plus about 1 minute of waiting for AI reviews.
 ## 3. The golden journey (5 minutes)
 
 1. **Open the golden SCAR.** In your service project, search for `labels = demo-golden`. It is "Seal gap on sterile barrier pouch, part 317036, lot L26-1042". In the right sidebar, open **SCAR review**. The collapsed status says **Waiting for supplier**.
-2. **The supplier's first reply.** In the panel, click **Add a reply received elsewhere**. Paste the whole text of [`tools/fixtures/calder-r1.txt`](../tools/fixtures/calder-r1.txt), a supplier email forwarded by the engineer, and click **Add and review**.
+2. **The supplier's first reply.** In the panel, click **Add a reply received elsewhere**, then **Fill in the demo supplier's reply** (it appears only on the demo SCAR). It writes Calder's first reply, a supplier email forwarded by the engineer, dated today. Click **Add and review**.
 
    In real use the supplier just replies to JSM's email, or answers in the portal. The app reviews those replies the same way.
 3. **Wait about 15–40 seconds.** The status goes from **Reviewing reply** to **9 questions to send**. Open the panel:
    - **"Operator error for the third time"**: this reply and the supplier's two earlier SCARs are quoted side by side, each earlier one marked "closed as effective, then the part failed again".
    - Each finding quotes the supplier's own sentence, names the 8D step, and links the published guideline behind the rule.
 4. **Send the questions.** Untick any you don't want and edit the draft if you like. Then click **Send to supplier** → **Send**. The questions appear as a public comment in your name, JSM emails them to the demo contact (your plus-address), and the request moves to **Waiting for customer**.
-5. **The supplier's second reply.** First attach the three files in [`tools/fixtures/calder-r2-attachments/`](../tools/fixtures/calder-r2-attachments/) to the request, because the reply says they are attached. Then add [`tools/fixtures/calder-r2.txt`](../tools/fixtures/calder-r2.txt) the same way as step 2. After the review the panel shows **Ready to decide**, with every 8D step covered.
+5. **The supplier's second reply.** Add it the same way as step 2: **Add a reply received elsewhere** → **Fill in the demo supplier's reply** → **Add and review**. For this round the fill also attaches the three documents the reply mentions (PFMEA, control plan and work instruction). After the review the panel shows **Ready to decide**, with every 8D step covered.
 6. **Accept.** Click **Accept response**, keep or edit the note to the supplier, then click **Accept and start watch**. The status shows **Watching, 90 days left**.
 7. **A repeat (optional).** Raise a new request of type **Supplier corrective action (SCAR)** on behalf of **Dana Whitfield**, with the part number in the summary. For example: "Seal gap again on pouch part 317036, lot L26-1101". Open the accepted SCAR again: it shows **Repeat found**, with **Reopen and send** and **Not the same problem**.
+
+To start over, open the setup page → **4. Demo data** → **Remove demo data**. It deletes only the project's requests labelled `demo-data`. Then click **Add demo data** again.
 
 The other demo SCARs show the other states. **Kestrel** is ready to accept. **Brightwater** has containment now and the full 8D promised by a date.
 
