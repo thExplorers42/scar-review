@@ -1,0 +1,118 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The reply only acknowledges a corrective action about an amended quality agreement (change notifications, change-log access, audit rights). It attributes the action to \"your firm\" and gives no containment, root cause or verification.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Quality agreement with the contract manufacturer amended to include design change notifications, change-log access and audit rights. The reply attributes this to 'your firm', so the owner is unclear.",
+    "quote": "your firm amended the quality agreement with your contract manufacturer to include comprehensive design change notifications, access to change logs, and audit rights",
+    "owner_quote": "your firm amended the quality agreement",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "other",
+    "quote": "amended the quality agreement with your contract manufacturer"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5141,
+  "output_tokens": 1346,
+  "total_tokens": 6487
+ },
+ "ms": 8600,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "koven-technologies-inc-734643-07212026#obs3",
+ "wallSeconds": 9.1
+}

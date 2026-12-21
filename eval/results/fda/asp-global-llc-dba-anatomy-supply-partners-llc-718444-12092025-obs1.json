@@ -1,0 +1,179 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "development of effectively implemented supplier controls based upon supplier history and product risk assessment",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The text lists six proposed supplier-management corrective actions (supplier controls, trained personnel, audit criteria, integration procedures, post-acquisition audits, work instructions). It gives no containment, root cause, owners, dates or effectiveness checks.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Develop effectively implemented supplier controls based on supplier history and product risk assessment",
+    "quote": "development of effectively implemented supplier controls based upon supplier history and product risk assessment",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Ensure suppliers are managed by adequately trained and resourced personnel",
+    "quote": "ensuring suppliers are managed by adequately trained and resourced personnel",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Develop audit criteria and schedules for periodic audits of identified tier suppliers",
+    "quote": "development of meaningful audit criteria and schedules for conducting periodic audits",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Develop integration procedures to assess acquired firms for regulatory compliance, including legacy product changes and clearances",
+    "quote": "development of robust integration procedures to properly assess firms during integration for compliance with all regulatory requirements",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Develop procedures to evaluate and audit suppliers once acquired",
+    "quote": "development of procedures to properly evaluate and audit suppliers once acquired",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Create work instructions to ensure adherence to new and existing procedures",
+    "quote": "ensuring creation of necessary work instructions to ensure proper adherence to new and existing procedures",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "development of procedures to properly evaluate and audit suppliers once acquired"
+   },
+   {
+    "document": "work_instruction",
+    "quote": "ensuring creation of necessary work instructions to ensure proper adherence to new and existing procedures"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5408,
+  "output_tokens": 2029,
+  "total_tokens": 7437
+ },
+ "ms": 10842,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "asp-global-llc-dba-anatomy-supply-partners-llc-718444-12092025#obs1",
+ "wallSeconds": 11.6
+}

@@ -103,6 +103,15 @@ const na = normalizeArgs({ containment_present: true, root_causes: '[{"type":"oc
 ok(Array.isArray(na.args.root_causes) && na.args.root_causes.length === 1 && na.args.actions.length === 1 && na.args.promised.length === 0 && !na.problems.length, 'normalizeArgs repairs stringified and keyed arrays');
 ok(normalizeArgs({ root_causes: [], '<parameter name="x">': 'y' }).problems.length === 1, 'normalizeArgs flags keys outside the schema');
 ok(normalizeArgs({ is_corrective_action_response: true, effectiveness_present: true, root_causes: [], actions: [] }).problems.length === 1, 'normalizeArgs flags later sections with no causes or actions');
+// The exact call the model returned for the imported SCAR SQE-20 on the demo site, twice in a row: lists written as
+// XML-style items, with later items leaked to top-level keys "1", "2", "3".
+const xmlCall = JSON.parse(fs.readFileSync(path.join(here, 'fixtures', 'xml-list-call.json'), 'utf8'));
+const xn = normalizeArgs(xmlCall);
+ok(xn.args.root_causes.length === 1 && xn.args.root_causes[0].category === 'human_error', 'XML-style list: the operator-error root cause is recovered');
+ok(xn.args.history_matches.length === 2 && xn.args.history_matches.every((m) => m.scar_key === 'SQE-19'), 'XML-style list: both history matches recovered, the leaked one filed by its fields');
+ok(xn.args.actions.length === 3 && xn.args.actions.map((a) => a.type).join() === 'inspection_sorting,training,reminder_awareness', 'XML-style list: leaked actions filed under actions: ' + xn.args.actions.map((a) => a.type).join());
+ok(!Object.keys(xn.args).some((k) => /^\d+$/.test(k)) && xn.problems.some((x) => /XML-style/.test(x)) && xn.problems.some((x) => /outside its list/.test(x)), 'XML-style list: reported as a problem so the call is retried, and no numbered keys left');
+ok(normalizeArgs({ root_causes: '\n<parameter name="0">not json' }).args.root_causes.length === 0, 'XML-style list with an unreadable item gives an empty list, not a crash');
 const du = applyRules({ ...pi, promised: [], actions: [{ kind: 'corrective', type: 'document_update', statement: 'docs', quote: 'We update the control plan (rev K)', owner_quote: '', due_date: '', due_quote: '', status: 'unclear' }] }, { history: [] });
 ok(!du.findings.some((f) => f.rule === 'C7'), 'a document update is not asked for an owner and date (C9 covers documents)');
 const { pacedBy } = await imp('rules');
@@ -132,6 +141,24 @@ const keptTraining = { ...good, actions: [...good.actions, { kind: 'corrective',
 ok(!applyRules(keptTraining, { history }).findings.some((f) => f.rule === 'H2'), 'same-fix match dropped when the reply adds a process change');
 const onlyTraining = { ...keptTraining, actions: keptTraining.actions.filter((a) => a.type === 'training') };
 ok(applyRules(onlyTraining, { history }).findings.some((f) => f.rule === 'H2'), 'same-fix match kept when the fix is training again');
+
+// The golden journey's round 2, from the live review: the model links the supplier's new systemic cause to both earlier
+// operator-error SCARs, but the reply no longer blames the operator and adds an interlock (the earlier ones only retrained).
+// The repeat is then answered: kept as context with the new fix quoted, not asked again, and the reply is ready.
+const g2 = JSON.parse(fs.readFileSync(path.join(here, 'fixtures', 'golden-round2.json'), 'utf8'));
+const r2 = applyRules(g2.extraction, { attachments: [{ filename: 'PFMEA-rev-F.pdf', created: '2099-01-01T00:00:00Z' }], firstReplyAt: '2026-12-21T08:00:00Z', previousQuestions: g2.previousQuestions, history: g2.history });
+const h1r = r2.findings.find((f) => f.rule === 'H1');
+ok(r2.verdict === 'ready' && r2.counts.asked === 0, `golden round 2 is ready to decide (got ${r2.verdict}, ${r2.findings.filter((f) => f.include).map((f) => f.rule).join(',') || 'nothing'} asked)`);
+ok(h1r && !h1r.include && h1r.resolved && /interlock/.test(h1r.resolved.quote) && h1r.resolved.priorFix === 'retraining', 'answered repeat kept as context with the new fix quoted');
+ok(h1r && h1r.title === 'Repeat of 2 earlier SCARs, error-proofed this time' && h1r.earlier.all.length === 2, 'answered repeat names both earlier SCARs');
+// Same reply, but still blaming the operator: the repeat stays a question even with the interlock.
+const blame = { ...g2.extraction, root_causes: [{ type: 'occurrence', category: 'human_error', verification: 'not_stated', quote: 'the warm-up and recipe checks depend on the operator remembering them' }] };
+const rb = applyRules(blame, { attachments: [{ filename: 'x.pdf', created: '2099-01-01T00:00:00Z' }], firstReplyAt: '2026-12-21T08:00:00Z', previousQuestions: [], history: g2.history });
+ok(rb.findings.some((f) => f.rule === 'H1' && f.include && /third time/.test(f.title)), 'operator blamed again: the repeat is still asked');
+// Same reply, but the earlier SCARs had already been error-proofed: nothing new this time, so it is asked.
+const proofedBefore = g2.history.map((h) => ({ ...h, actions: [...h.actions, { kind: 'corrective', type: 'error_proofing', quote: 'x' }, { kind: 'corrective', type: 'process_change', quote: 'y' }] }));
+const rp2 = applyRules(g2.extraction, { attachments: [{ filename: 'x.pdf', created: '2099-01-01T00:00:00Z' }], firstReplyAt: '2026-12-21T08:00:00Z', previousQuestions: [], history: proofedBefore });
+ok(rp2.findings.some((f) => f.rule === 'H1' && f.include && !f.resolved), 'same kind of fix as before: the repeat is still asked');
 
 const draft = questionsDraft({ issueKey: 'SQE-3', contactName: 'Dana Whitfield', findings: r.findings, senderName: 'Sam' });
 ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sam'), 'draft has greeting, numbered questions and sign-off');

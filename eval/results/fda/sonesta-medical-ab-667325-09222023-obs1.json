@@ -1,0 +1,158 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says it revised the Supplier Evaluation SOP to define evaluation frequency, type and extent of control, and to cover the contract repair/servicer and QA/RA consultant, and that staff were trained on the revised SOPs and forms.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revised Supplier Evaluation SOP to include the frequency/period for evaluating suppliers, contractors and consultants",
+    "quote": "you have revised the Supplier Evaluation SOP 1) to include the frequency and/or period for evaluation of suppliers, contractors, and consultants",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "SOP revised to include type and extent of control over suppliers, contractors and consultants based on periodic evaluation results",
+    "quote": "to include the type and extent of control to exercise over suppliers, contractors and consultants based on the results of the periodic evaluation",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "SOP revised to include evaluation of the contract repair/servicer for the Model 6210 table and Model S2 and S3 tables",
+    "quote": "to include evaluation of the contract repair/servicer for the Model 6210 radiographic table and Model S2 and S3 cystometric tables",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "SOP revised to include requirements for assessment of contractors and consultants, and evaluation of the current QA/RA consultant",
+    "quote": "to include requirements for assessment of contractors, consultants, and evaluation of the current contract QA/RA consultant",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "training",
+    "statement": "Appropriate staff trained on the revised SOPs and forms",
+    "quote": "appropriate staff has received training on the revised SOPs and forms",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "you have revised the Supplier Evaluation SOP"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5418,
+  "output_tokens": 1375,
+  "total_tokens": 6793
+ },
+ "ms": 6749,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "sonesta-medical-ab-667325-09222023#obs1",
+ "wallSeconds": 7.2
+}

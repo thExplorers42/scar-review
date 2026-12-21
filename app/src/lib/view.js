@@ -2,7 +2,8 @@
 import { checklistStatus } from './rules';
 
 const DAY = 86400000;
-export const daysLeft = (until) => (until ? Math.ceil((Date.parse(`${until}T23:59:59Z`) - Date.now()) / DAY) : null);
+// Whole calendar days from today to the watch's last day (UTC), so a 90-day watch accepted today shows 90.
+export const daysLeft = (until) => (until ? Math.round((Date.parse(`${String(until).slice(0, 10)}T00:00:00Z`) - Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`)) / DAY) : null);
 
 /** Collapsed issue-context status. Types: default | inprogress | moved | new | removed | success. */
 export function lozenge(scar) {
@@ -15,7 +16,7 @@ export function lozenge(scar) {
     case 'awaiting_reply': return { label: 'Waiting for supplier', type: 'default' };
     case 'watching': {
       const d = daysLeft(scar.watchUntil);
-      return { label: `Watching, ${Math.max(0, d)} days left`, type: 'inprogress' };
+      return { label: d > 1 ? `Watching, ${d} days left` : d === 1 ? 'Watching, 1 day left' : 'Watch ends today', type: 'inprogress' };
     }
     case 'repeat_found': return { label: 'Repeat found', type: 'removed' };
     case 'watch_ended': return { label: 'Close as effective?', type: 'success' };

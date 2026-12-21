@@ -1,0 +1,182 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C2",
+   "title": "Containment doesn't cover all stock",
+   "quote": "has taken immediate corrections by reviewing and updating the approved supplier list (ASL) and increasing supplier oversight until evaluations and/or audits are completed",
+   "include": true
+  },
+  {
+   "rule": "C3",
+   "title": "No containment results",
+   "quote": "has taken immediate corrections by reviewing and updating the approved supplier list (ASL) and increasing supplier oversight until evaluations and/or audits are completed",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "strengthening supplier audit controls",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says CAPA-25024 was opened before the FDA inspection, that it has corrected by reviewing and updating the ASL and increasing supplier oversight, and that it plans SOP revision, stronger audit controls, SCAR process improvements and quality agreements by 2026-11-20.",
+  "containment": {
+   "present": true,
+   "quote": "has taken immediate corrections by reviewing and updating the approved supplier list (ASL) and increasing supplier oversight until evaluations and/or audits are completed",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "containment",
+    "type": "process_change",
+    "statement": "Reviewed and updated the approved supplier list (ASL) as an immediate correction",
+    "quote": "has taken immediate corrections by reviewing and updating the approved supplier list (ASL)",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "containment",
+    "type": "process_change",
+    "statement": "Increased supplier oversight until evaluations and/or audits are completed",
+    "quote": "increasing supplier oversight until evaluations and/or audits are completed",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revise the supplier management SOP",
+    "quote": "revision of the supplier management SOP",
+    "owner_quote": "",
+    "due_date": "2026-11-20",
+    "due_quote": "with a target completion date of November 20, 2026",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Strengthen supplier audit controls",
+    "quote": "strengthening supplier audit controls",
+    "owner_quote": "",
+    "due_date": "2026-11-20",
+    "due_quote": "with a target completion date of November 20, 2026",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Improve the SCAR process",
+    "quote": "improvements to the SCAR process",
+    "owner_quote": "",
+    "due_date": "2026-11-20",
+    "due_quote": "with a target completion date of November 20, 2026",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Implement quality agreements for all Level I risk suppliers",
+    "quote": "implementation of quality agreements for all Level I ((b)(4) risk) suppliers",
+    "owner_quote": "",
+    "due_date": "2026-11-20",
+    "due_quote": "with a target completion date of November 20, 2026",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "revision of the supplier management SOP"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5238,
+  "output_tokens": 1412,
+  "total_tokens": 6650
+ },
+ "ms": 6866,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "nipro-renal-solutions-usa-corporation-732874-07242026#obs9",
+ "wallSeconds": 7.5
+}

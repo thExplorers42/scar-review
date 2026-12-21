@@ -1,0 +1,166 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C8",
+  "C11",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "You submitted your revised Quality Manual",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The reply says a revised Quality Manual, a new purchasing SOP (POR-011 – Supplier Approval) and a Supplier Approval Checklist were submitted. It gives no containment, root cause or effectiveness check.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revised Quality Manual submitted",
+    "quote": "You submitted your revised Quality Manual",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "New purchasing SOP POR-011 Supplier Approval submitted",
+    "quote": "a new purchasing SOP, POR-011 – Supplier Approval",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Supplier Approval Checklist submitted",
+    "quote": "you submitted a Supplier Approval Checklist",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "other",
+    "quote": "You submitted your revised Quality Manual"
+   },
+   {
+    "document": "procedure",
+    "quote": "a new purchasing SOP, POR-011 – Supplier Approval"
+   },
+   {
+    "document": "other",
+    "quote": "you submitted a Supplier Approval Checklist"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [
+   {
+    "what": "Revised Quality Manual",
+    "quote": "You submitted your revised Quality Manual"
+   },
+   {
+    "what": "New purchasing SOP POR-011 – Supplier Approval",
+    "quote": "a new purchasing SOP, POR-011 – Supplier Approval"
+   },
+   {
+    "what": "Supplier Approval Checklist",
+    "quote": "you submitted a Supplier Approval Checklist"
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5119,
+  "output_tokens": 1550,
+  "total_tokens": 6669
+ },
+ "ms": 8616,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "techlem-medical-corporation-671395-12262023#obs6",
+ "wallSeconds": 9.5
+}

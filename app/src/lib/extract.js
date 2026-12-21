@@ -190,6 +190,24 @@ export function buildUserPrompt({ scar, replies, previousQuestions, history }) {
 
 const ARRAY_FIELDS = ['root_causes', 'actions', 'document_updates', 'evidence_mentioned', 'promised', 'previous_questions', 'history_matches'];
 
+// A model slip seen on the demo site (21 Dec 2026, twice in a row on one reply): every list written as XML-style
+// items. The list's value is a string holding '<parameter name="0">{...}', and the later items arrive as top-level
+// keys "1", "2", ... Items from different lists can share a number, so one can be lost. normalizeArgs reads what is
+// there, files each leaked item under the list its fields belong to, and reports the slip so the call is retried.
+const XML_ITEM = /<parameter name="\d+">\s*([\s\S]*?)\s*(?=<\/parameter>|<parameter name="\d+">|$)/g;
+const xmlItems = (text) => [...String(text).matchAll(XML_ITEM)].flatMap((m) => {
+  try { const v = JSON.parse(m[1]); return v && typeof v === 'object' ? [v] : []; } catch { return []; }
+});
+const SHAPES = [
+  ['history_matches', (o) => 'scar_key' in o],
+  ['root_causes', (o) => 'category' in o || 'restates_problem' in o],
+  ['actions', (o) => 'owner_quote' in o || ('kind' in o && 'status' in o)],
+  ['promised', (o) => 'element' in o],
+  ['document_updates', (o) => 'document' in o],
+  ['evidence_mentioned', (o) => 'what' in o],
+  ['previous_questions', (o) => 'id' in o && 'status' in o],
+];
+
 /**
  * Repairs the ways a tool call's array fields have come back from the model: a JSON string instead of an array,
  * or an object keyed "0", "1", ... Returns { args, problems }, where problems lists fields that could not be read
@@ -201,12 +219,24 @@ export function normalizeArgs(input) {
   for (const k of ARRAY_FIELDS) {
     let v = args[k];
     if (v === undefined || v === null || v === '') { args[k] = []; continue; }
-    if (typeof v === 'string') {
+    if (typeof v === 'string' && v.includes('<parameter name=')) {
+      problems.push(`${k}: XML-style list`);
+      v = xmlItems(v);
+    } else if (typeof v === 'string') {
       try { v = JSON.parse(v); } catch { problems.push(`${k}: unparseable string`); v = []; }
     }
     if (v && typeof v === 'object' && !Array.isArray(v)) v = Object.keys(v).every((n) => /^\d+$/.test(n)) ? Object.values(v) : [v];
     if (!Array.isArray(v)) { problems.push(`${k}: ${typeof v}`); v = []; }
     args[k] = v;
+  }
+  for (const k of Object.keys(args).filter((n) => /^\d+$/.test(n))) {
+    const leaked = typeof args[k] === 'string' ? xmlItems(args[k]) : [args[k]];
+    delete args[k];
+    problems.push(`list item ${k} outside its list`);
+    for (const item of leaked) {
+      const home = item && typeof item === 'object' ? SHAPES.find(([, fits]) => fits(item)) : null;
+      if (home) args[home[0]].push(item);
+    }
   }
   for (const k of Object.keys(args)) if (!(k in TOOL_SCHEMA.properties)) problems.push(`unexpected key ${k.slice(0, 40)}`);
   // Later 8D sections without any cause or action is very unlikely in a real reply, and has been seen once as a
@@ -215,6 +245,8 @@ export function normalizeArgs(input) {
   if (args.is_corrective_action_response && later && !args.root_causes.length && !args.actions.length) problems.push('later 8D sections but no causes or actions');
   return { args, problems };
 }
+
+const RETRY_NOTE = (problems) => `Your previous ${TOOL_NAME} call could not be read (${problems.slice(0, 4).join('; ')}). Call ${TOOL_NAME} again with the complete record. Give every list field as a JSON array of objects, for example "root_causes": [{"type": "occurrence", "statement": "...", ...}], and never put <parameter> tags inside a value.`;
 
 /** Calls the model once (retrying once on a malformed tool call). Returns { data, usage, ms, model }. */
 export async function extract(input, { model = REVIEW_MODEL } = {}) {
@@ -245,6 +277,8 @@ export async function extract(input, { model = REVIEW_MODEL } = {}) {
       }
       console.warn('malformed extraction, retrying', JSON.stringify(problems));
       lastErr = new Error(`Malformed ${TOOL_NAME} call: ${problems.join('; ')}`);
+      // The same prompt tends to repeat the same slip, so say what was wrong.
+      messages[1] = { role: 'user', content: `${buildUserPrompt(input)}\n\n${RETRY_NOTE(problems)}` };
       continue;
     }
     lastErr = new Error(`Model returned no usable ${TOOL_NAME} call (finish_reason ${res?.choices?.[0]?.finish_reason})`);

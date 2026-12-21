@@ -1,0 +1,342 @@
+{
+ "_source": "Live review of the golden SCAR, round 2 (SQE-24, 21 Dec 2026): the verified extraction and the history it was given.",
+ "extraction": {
+  "actions": [
+   {
+    "due_date": "2026-12-19",
+    "due_quote": "Installed and validated on 19 December 2026",
+    "kind": "corrective",
+    "owner_quote": "by our maintenance lead, Tom Price",
+    "quote": "We have now installed a temperature interlock on sealer S2: the start button stays locked until both jaws have been at 180 °C ±5 °C for two minutes",
+    "statement": "Temperature interlock installed on sealer S2: start locked until both jaws at 180 °C ±5 °C for two minutes.",
+    "status": "done",
+    "type": "error_proofing"
+   },
+   {
+    "due_date": "2026-12-19",
+    "due_quote": "Installed and validated on 19 December 2026",
+    "kind": "corrective",
+    "owner_quote": "by our maintenance lead, Tom Price",
+    "quote": "the recipe is selected by barcode instead of by hand",
+    "statement": "Recipe now selected by barcode instead of by hand.",
+    "status": "done",
+    "type": "error_proofing"
+   },
+   {
+    "due_date": "",
+    "due_quote": "",
+    "kind": "corrective",
+    "owner_quote": "",
+    "quote": "The control plan now requires a first-off seal check and peel test after every restart.",
+    "statement": "Control plan requires first-off seal check and peel test after every restart.",
+    "status": "done",
+    "type": "process_change"
+   },
+   {
+    "due_date": "",
+    "due_quote": "",
+    "kind": "corrective",
+    "owner_quote": "",
+    "quote": "the operator has been retrained on WI-SEAL-04",
+    "statement": "Operator retrained on WI-SEAL-04.",
+    "status": "done",
+    "type": "training"
+   },
+   {
+    "due_date": "2026-12-18",
+    "due_quote": "shift briefing on 18 December",
+    "kind": "corrective",
+    "owner_quote": "",
+    "quote": "all sealing operators were reminded of the warm-up requirement at the shift briefing on 18 December",
+    "statement": "All sealing operators reminded of warm-up requirement at shift briefing.",
+    "status": "done",
+    "type": "reminder_awareness"
+   },
+   {
+    "due_date": "",
+    "due_quote": "",
+    "kind": "containment",
+    "owner_quote": "",
+    "quote": "all remaining pouches from lot L26-1042 in our warehouse (2,400 pcs) were put on hold and 100% visually inspected",
+    "statement": "Warehouse stock of lot L26-1042 held and 100% visually inspected; defects scrapped.",
+    "status": "done",
+    "type": "inspection_sorting"
+   },
+   {
+    "due_date": "",
+    "due_quote": "",
+    "kind": "containment",
+    "owner_quote": "",
+    "quote": "we recalled the 1,200 pcs in transit to you (pallets 88 and 89) and inspected them 100%",
+    "statement": "Recalled in-transit pallets and inspected 100%; defects scrapped.",
+    "status": "done",
+    "type": "inspection_sorting"
+   },
+   {
+    "due_date": "",
+    "due_quote": "",
+    "kind": "containment",
+    "owner_quote": "",
+    "quote": "The 3,195 pcs at your site will be replaced by lot L26-1057.",
+    "statement": "Customer-site stock of 3,195 pcs to be replaced with lot L26-1057.",
+    "status": "planned",
+    "type": "other"
+   },
+   {
+    "due_date": "",
+    "due_quote": "",
+    "kind": "preventive",
+    "owner_quote": "",
+    "quote": "the interlock covers all three parts",
+    "statement": "Interlock covers all three pouch part numbers on the same machine.",
+    "status": "done",
+    "type": "error_proofing"
+   }
+  ],
+  "containment": {
+   "clean_point": {
+    "present": true,
+    "quote": "lot L26-1057, sealed on 19 December 2026 after the interlock was installed, is the first certified-good lot"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "The 3,195 pcs at your site will be replaced by lot L26-1057."
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "we recalled the 1,200 pcs in transit to you (pallets 88 and 89) and inspected them 100%"
+   },
+   "present": true,
+   "quantities": {
+    "present": true,
+    "quote": "11 had seal gaps and were scrapped"
+   },
+   "quote": "all remaining pouches from lot L26-1042 in our warehouse (2,400 pcs) were put on hold and 100% visually inspected; 37 had seal defects and were scrapped",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "all remaining pouches from lot L26-1042 in our warehouse (2,400 pcs) were put on hold and 100% visually inspected"
+   }
+  },
+  "document_updates": [
+   {
+    "document": "pfmea",
+    "quote": "PFMEA rev F, control plan rev H and work instruction WI-SEAL-04 rev 6 are updated and attached"
+   },
+   {
+    "document": "control_plan",
+    "quote": "PFMEA rev F, control plan rev H and work instruction WI-SEAL-04 rev 6 are updated and attached"
+   },
+   {
+    "document": "work_instruction",
+    "quote": "PFMEA rev F, control plan rev H and work instruction WI-SEAL-04 rev 6 are updated and attached"
+   }
+  ],
+  "effectiveness": {
+   "method": "monitoring_plan",
+   "present": true,
+   "quote": "we will run 100% visual inspection and an hourly peel test on the next 10 lots and send the results with each delivery"
+  },
+  "evidence_mentioned": [
+   {
+    "quote": "PFMEA rev F, control plan rev H and work instruction WI-SEAL-04 rev 6 are updated and attached",
+    "what": "Updated PFMEA rev F, control plan rev H and WI-SEAL-04 rev 6"
+   }
+  ],
+  "history_matches": [
+   {
+    "current_quote": "the warm-up and recipe checks depend on the operator remembering them",
+    "earlier_quote": "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch.",
+    "explanation": "Earlier wrong-recipe selection by the setter is the same dependence on operator memory the supplier now names as the process weakness.",
+    "kind": "same_root_cause",
+    "scar_key": "SQE-20"
+   },
+   {
+    "current_quote": "the warm-up and recipe checks depend on the operator remembering them",
+    "earlier_quote": "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size.",
+    "explanation": "Earlier operator not following the sealing work instruction is the same operator-dependence behind this case.",
+    "kind": "same_root_cause",
+    "scar_key": "SQE-19"
+   }
+  ],
+  "is_corrective_action_response": true,
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "previous_questions": [
+   {
+    "id": "Q1",
+    "quote": "our sealer lets a run start before the jaws reach temperature, and the warm-up and recipe checks depend on the operator remembering them",
+    "status": "answered"
+   },
+   {
+    "id": "Q2",
+    "quote": "We have now installed a temperature interlock on sealer S2",
+    "status": "answered"
+   },
+   {
+    "id": "Q3",
+    "quote": "we recalled the 1,200 pcs in transit to you (pallets 88 and 89) and inspected them 100%: 11 had seal gaps and were scrapped",
+    "status": "answered"
+   },
+   {
+    "id": "Q4",
+    "quote": "lot L26-1057, sealed on 19 December 2026 after the interlock was installed, is the first certified-good lot",
+    "status": "answered"
+   },
+   {
+    "id": "Q5",
+    "quote": "we checked the sealer temperature logs for every lot sealed since 1 November 2026 (14 lots). Only L26-1042 was started below temperature",
+    "status": "answered"
+   },
+   {
+    "id": "Q6",
+    "quote": "the visual seal check was done only at the start of each shift.",
+    "status": "answered"
+   },
+   {
+    "id": "Q7",
+    "quote": "we will run 100% visual inspection and an hourly peel test on the next 10 lots",
+    "status": "answered"
+   },
+   {
+    "id": "Q8",
+    "quote": "PFMEA rev F, control plan rev H and work instruction WI-SEAL-04 rev 6 are updated and attached",
+    "status": "answered"
+   },
+   {
+    "id": "Q9",
+    "quote": "we checked the other two pouch sizes sealed on the same machine (parts 317034 and 317038)",
+    "status": "answered"
+   }
+  ],
+  "promised": [
+   {
+    "date": "",
+    "element": "effectiveness",
+    "quote": "send the results with each delivery"
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "we checked the other two pouch sizes sealed on the same machine (parts 317034 and 317038)"
+  },
+  "root_causes": [
+   {
+    "category": "machine_equipment",
+    "quote": "our sealer lets a run start before the jaws reach temperature, and the warm-up and recipe checks depend on the operator remembering them",
+    "restates_problem": false,
+    "statement": "Sealer allowed a run to start before jaws reached temperature; warm-up and recipe checks relied on operator memory.",
+    "type": "occurrence",
+    "verification": "verified_with_evidence",
+    "verification_quote": "starting the sealer at 150 °C gave the same seal gap on 9 of 20 pouches, and at 180 °C none of 20 had a gap"
+   },
+   {
+    "category": "measurement_inspection",
+    "quote": "the visual seal check was done only at the start of each shift. This run was restarted mid-shift after a breakdown, so no check was done before packing",
+    "restates_problem": false,
+    "statement": "Visual seal check was done only at shift start; run restarted mid-shift after a breakdown so no check was done before packing.",
+    "type": "escape",
+    "verification": "not_stated",
+    "verification_quote": ""
+   }
+  ],
+  "summary": "Supplier now attributes the seal gap to a sealer that allowed starting below temperature (plus a missed mid-shift check), installed a temperature interlock and barcode recipe selection, contained stock at its warehouse and in transit, replaced our lot with L26-1057, and will send results for the next 10 lots."
+ },
+ "history": [
+  {
+   "key": "SQE-20",
+   "created": "2026-03-14",
+   "outcome": "closed as effective, then the part failed again",
+   "cameBack": true,
+   "part": "317036",
+   "rootCauses": [
+    {
+     "type": "occurrence",
+     "category": "human_error",
+     "quote": "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch."
+    }
+   ],
+   "actions": [
+    {
+     "kind": "corrective",
+     "type": "training",
+     "quote": "the setter has been retrained"
+    },
+    {
+     "kind": "corrective",
+     "type": "reminder_awareness",
+     "quote": "a reminder was posted at the sealer"
+    }
+   ]
+  },
+  {
+   "key": "SQE-19",
+   "created": "2025-11-04",
+   "outcome": "closed as effective, then the part failed again",
+   "cameBack": true,
+   "part": "317036",
+   "rootCauses": [
+    {
+     "type": "occurrence",
+     "category": "human_error",
+     "quote": "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size."
+    }
+   ],
+   "actions": [
+    {
+     "kind": "corrective",
+     "type": "training",
+     "quote": "the operator was retrained on the work instruction on 10 November 2025."
+    }
+   ]
+  }
+ ],
+ "previousQuestions": [
+  {
+   "id": "Q1",
+   "rule": "H1",
+   "question": "This is the third time operator error has been given as the root cause for your parts: SQE-20 (14 Mar 2026) and SQE-19 (4 Nov 2025). What in the process keeps allowing it, and what will change there?"
+  },
+  {
+   "id": "Q2",
+   "rule": "H2",
+   "question": "SQE-20 (14 Mar 2026) and SQE-19 (4 Nov 2025) were closed with the same kind of fix (“a reminder was posted at the sealer”), and the problem came back. What will change in the process this time?"
+  },
+  {
+   "id": "Q3",
+   "rule": "C2",
+   "question": "Your containment (“all remaining pouches from lot L26-1042 in our warehouse (2,400 pcs) were put on hold and 100% visually inspected; 37…”) doesn't mention parts in transit to us and parts already at our site. Please confirm what was checked at each of these locations and what you found."
+  },
+  {
+   "id": "Q4",
+   "rule": "C3",
+   "question": "Please give the containment results: the first certified-good lot or date (the clean point)."
+  },
+  {
+   "id": "Q5",
+   "rule": "Q6",
+   "question": "You call this isolated (“We consider this an isolated incident and are confident it will not happen again”). What data shows that other lots and shipments are not affected?"
+  },
+  {
+   "id": "Q6",
+   "rule": "C5",
+   "question": "Why did your inspection or testing not catch this before shipping? Where in your control plan should it have been detected?"
+  },
+  {
+   "id": "Q7",
+   "rule": "C8",
+   "question": "“are confident it will not happen again” is a statement rather than evidence. What data will show the fix works, and over which lots or period?"
+  },
+  {
+   "id": "Q8",
+   "rule": "C9",
+   "question": "Which documents change as a result, such as the PFMEA, control plan or work instruction? Please share the new revision."
+  },
+  {
+   "id": "Q9",
+   "rule": "C10",
+   "question": "Have you checked other part numbers or lines that use the same process? What did you find?"
+  }
+ ]
+}

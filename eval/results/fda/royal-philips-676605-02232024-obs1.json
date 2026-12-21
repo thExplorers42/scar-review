@@ -1,0 +1,181 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C11"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C2",
+   "title": "Containment doesn't cover all stock",
+   "quote": "you placed a product hold on the PIM data cable to prevent its distribution",
+   "include": true
+  },
+  {
+   "rule": "C3",
+   "title": "No containment results",
+   "quote": "you placed a product hold on the PIM data cable to prevent its distribution",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "a retrospective review protocol defining the requirements and process for evaluating purchased parts provided by suppliers",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "The responses include documentation of a newly completed validation of the PIM cable injection molding process",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier states it placed a product hold on the PIM data cable, requalified the injection molding supplier and amended the quality agreement, completed a new process validation, is enhancing the APQP process, and has a retrospective review protocol for purchased parts released July 2021 to August 2022.",
+  "containment": {
+   "present": true,
+   "quote": "you placed a product hold on the PIM data cable to prevent its distribution",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "containment",
+    "type": "other",
+    "statement": "Product hold placed on PIM data cable to prevent distribution",
+    "quote": "you placed a product hold on the PIM data cable to prevent its distribution",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "supplier_change",
+    "statement": "Requalified supplier for process validation and amended quality agreement",
+    "quote": "you requalified the supplier to perform process validation in accordance with company requirements, amending the quality agreement",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Completed new validation of the PIM cable injection molding process",
+    "quote": "documentation of a newly completed validation of the PIM cable injection molding process",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "document_update",
+    "statement": "Enhancing APQP process to add instruction on process validation requirements where verification is not sufficient",
+    "quote": "you are enhancing the Advanced Product Quality Plan process (16.2.19.1) to provide additional instruction on process validation requirements",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "preventive",
+    "type": "other",
+    "statement": "Retrospective review protocol for purchased parts released July 1, 2021 to August 31, 2022",
+    "quote": "a retrospective review protocol defining the requirements and process for evaluating purchased parts provided by suppliers",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "enhancing the Advanced Product Quality Plan process (16.2.19.1) to provide additional instruction on process validation requirements"
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "evaluating purchased parts provided by suppliers to support currently marketed products (for only parts released from July 1, 2021, to August 31, 2022)"
+  },
+  "evidence_mentioned": [
+   {
+    "what": "Documentation of newly completed validation of PIM cable injection molding process",
+    "quote": "The responses include documentation of a newly completed validation of the PIM cable injection molding process"
+   },
+   {
+    "what": "Retrospective review protocol",
+    "quote": "also include a retrospective review protocol defining the requirements and process"
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5370,
+  "output_tokens": 1493,
+  "total_tokens": 6863
+ },
+ "ms": 7359,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "royal-philips-676605-02232024#obs1",
+ "wallSeconds": 8.1
+}

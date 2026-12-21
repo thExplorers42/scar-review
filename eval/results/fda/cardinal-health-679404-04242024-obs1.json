@@ -1,0 +1,136 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The reply says the firm has updated internal processes and trained staff, naming procedures QS00015441, QS00015426 and QS00014202. It gives no containment, root cause, owners, dates or effectiveness checks.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Updates to internal processes, including procedures QS00015441, QS00015426 and QS00014202, are stated as done.",
+    "quote": "your firm has conducted a variety of updates to its internal processes",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "training",
+    "statement": "Trainings associated with the process updates are stated as done.",
+    "quote": "associated trainings",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "QS00015441 (Private Brand Technical Procedure)"
+   },
+   {
+    "document": "procedure",
+    "quote": "QS00015426 (Manufacturing Concept Sample Review)"
+   },
+   {
+    "document": "other",
+    "quote": "QS00014202 (Private Brand Supplier Quality Agreement (SQA) Template)"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5174,
+  "output_tokens": 948,
+  "total_tokens": 6122
+ },
+ "ms": 5001,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "cardinal-health-679404-04242024#obs1",
+ "wallSeconds": 5.6
+}

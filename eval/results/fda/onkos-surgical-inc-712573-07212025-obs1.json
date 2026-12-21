@@ -1,0 +1,144 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C2",
+   "title": "Containment doesn't cover all stock",
+   "quote": "The immediate correction is to impose heightened controls at each supplier commensurate with risk until new worst-case cleaning validations can be completed",
+   "include": true
+  },
+  {
+   "rule": "C3",
+   "title": "No containment results",
+   "quote": "The immediate correction is to impose heightened controls at each supplier commensurate with risk until new worst-case cleaning validations can be completed",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "new worst-case cleaning validations can be completed that addresses each of the observed deficiencies for (b)(4) by 1/15/26",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier states it will impose heightened risk-based controls at each supplier until new worst-case cleaning validations addressing the observed deficiencies are completed, with target dates of 1/15/26 and 3/1/26 for two and none given for one.",
+  "containment": {
+   "present": true,
+   "quote": "The immediate correction is to impose heightened controls at each supplier commensurate with risk until new worst-case cleaning validations can be completed",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "containment",
+    "type": "process_change",
+    "statement": "Impose heightened controls at each supplier commensurate with risk until new cleaning validations are complete",
+    "quote": "impose heightened controls at each supplier commensurate with risk",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Complete new worst-case cleaning validations addressing observed deficiencies; target dates 1/15/26 for one supplier, 3/1/26 at latest for another, none given for the third",
+    "quote": "new worst-case cleaning validations can be completed that addresses each of the observed deficiencies for (b)(4) by 1/15/26",
+    "owner_quote": "",
+    "due_date": "2026-01-15",
+    "due_quote": "by 1/15/26, (b)(4) (target date not provided), and (b)(4) by 3/1/26 at the latest",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5227,
+  "output_tokens": 1060,
+  "total_tokens": 6287
+ },
+ "ms": 5343,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "onkos-surgical-inc-712573-07212025#obs1",
+ "wallSeconds": 6.1
+}

@@ -1,0 +1,171 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C11",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "a re-evaluation will be made for our (b)(4) supplier",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C11",
+   "title": "Evidence mentioned but not attached",
+   "quote": "your firm’s response includes your firm’s revised Distributor Quality Agreement",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says it will re-evaluate its supplier, has signed a revised Distributor Quality Agreement and a new Service and Quality agreement in October 2022, and will finish contracts with other suppliers by 31 Dec 2022.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Re-evaluate the supplier because old records could not be reached",
+    "quote": "a re-evaluation will be made for our (b)(4) supplier",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revised Distributor Quality Agreement with the importer/distributor, signed",
+    "quote": "revised Distributor Quality Agreement including the contract between your firm and the (b)(4) importer/distributor, signed on October 11 and 14, 2022",
+    "owner_quote": "",
+    "due_date": "2022-10-14",
+    "due_quote": "signed on October 11 and 14, 2022",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "New Service and Quality agreement (Contracted Service agreement) signed",
+    "quote": "the new Service and Quality agreement (Contracted Service agreement) between your firm and the (b)(4), signed on October 11, 2022",
+    "owner_quote": "",
+    "due_date": "2022-10-11",
+    "due_quote": "signed on October 11, 2022",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "document_update",
+    "statement": "Complete contracts with other suppliers by 31 Dec 2022",
+    "quote": "contracts with other suppliers will be completed until December 31, 2022",
+    "owner_quote": "",
+    "due_date": "2022-12-31",
+    "due_quote": "until December 31, 2022",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "revised Distributor Quality Agreement including the contract between your firm and the (b)(4) importer/distributor"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [
+   {
+    "what": "Revised Distributor Quality Agreement and contract with importer/distributor",
+    "quote": "your firm’s response includes your firm’s revised Distributor Quality Agreement"
+   },
+   {
+    "what": "New Service and Quality (Contracted Service) agreement",
+    "quote": "the new Service and Quality agreement (Contracted Service agreement) between your firm and the (b)(4), signed on October 11, 2022"
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5284,
+  "output_tokens": 1917,
+  "total_tokens": 7201
+ },
+ "ms": 10497,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "turkuaz-saglik-hizmetleri-medikal-temizlik-kimyasa-649158-12292022#obs3",
+ "wallSeconds": 11.0
+}

@@ -1,0 +1,159 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "you plan to perform a gap analysis for the approved supplier list",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier states its immediate correction is to complete the 2024 supplier re-evaluation forms and revise the quality agreement to allow alternative document review methods, and plans a gap analysis of the approved supplier list and a revision of SOP-0025.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Complete the 2024 supplier re-evaluation form for the contract manufacturer and the consultant (called an immediate correction).",
+    "quote": "complete the 2024 supplier re-evaluation form for the contract manufacturer and for the consultant",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revise the quality agreement to allow alternative methods for reviewing supporting validation documentation (onsite review, FDA master file, or 3rd party consultant review).",
+    "quote": "revise the quality agreement to allow alternative methods for reviewing all supporting documentation",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Perform a gap analysis of the approved supplier list.",
+    "quote": "you plan to perform a gap analysis for the approved supplier list",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revise SOP-0025 to allow alternative methods for review of supporting documents.",
+    "quote": "revise SOP-0025 to allow alternative methods for review of supporting documents",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "other",
+    "quote": "revise the quality agreement to allow alternative methods for reviewing all supporting documentation"
+   },
+   {
+    "document": "procedure",
+    "quote": "revise SOP-0025 to allow alternative methods for review of supporting documents"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5300,
+  "output_tokens": 1254,
+  "total_tokens": 6554
+ },
+ "ms": 6091,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "miach-orthopaedics-709827-08192025#obs6",
+ "wallSeconds": 7.0
+}

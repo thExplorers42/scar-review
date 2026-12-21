@@ -50,6 +50,7 @@ const TRAINING = new Set(['training', 'reminder_awareness']);
 // Action types that change how the part is made or checked, rather than asking people to try harder.
 const PROCESS_CHANGE = new Set(['error_proofing', 'process_change', 'design_change', 'supplier_change']);
 const permanent = (a) => a.kind === 'corrective' || a.kind === 'preventive';
+const FIX_WORDS = { error_proofing: 'error-proofed', process_change: 'process changed', design_change: 'design changed', supplier_change: 'source changed' };
 const listText = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 // Shortens a quote for use inside a question. A final full stop is dropped because the question adds its own.
 const short = (s, n = 140) => {
@@ -91,6 +92,7 @@ export function applyRules(data, ctx = {}) {
       source: def.source,
       include: fields.include !== false,
       pending: fields.pending || null,
+      resolved: fields.resolved || null,
       askedBefore: false,
     });
   };
@@ -255,12 +257,22 @@ export function applyRules(data, ctx = {}) {
     const allHuman = causeList.every((m) => m.human);
     const times = causeList.length + 1;
     const nth = times === 2 ? 'second' : times === 3 ? 'third' : `${times}th`;
+    // H1 asks "what is different this time?". A reply that no longer blames the operator and changes the process in a
+    // way none of the matched SCARs did (an interlock where they only retrained) has answered it. The repeat stays on
+    // the review as context, with the new fix quoted, but it is not asked again. Found in the golden journey's round 2.
+    const fixedBefore = new Set(causeList.flatMap((m) => (m.h.actions || []).filter(permanent).map((a) => a.type)));
+    const newFix = currentHuman ? null : changesProcess.find((a) => !fixedBefore.has(a.type));
+    const priorTraining = fixedBefore.size > 0 && [...fixedBefore].every((t) => TRAINING.has(t));
     add('H1', {
       id: 'H1',
       key: top.h.key,
-      title: allHuman ? `Operator error for the ${nth} time` : causeList.length > 1 ? `Same root cause as ${causeList.length} earlier SCARs` : `Same root cause as ${top.h.key}`,
+      title: newFix
+        ? `Repeat of ${causeList.length > 1 ? `${causeList.length} earlier SCARs` : top.h.key}, ${FIX_WORDS[newFix.type]} this time`
+        : allHuman ? `Operator error for the ${nth} time` : causeList.length > 1 ? `Same root cause as ${causeList.length} earlier SCARs` : `Same root cause as ${top.h.key}`,
       quote: top.currentQuote,
       earlier: { key: top.h.key, quote: top.earlierQuote, date: top.h.created, outcome: top.h.outcome, others: causeList.slice(1).map((m) => m.h.key), all: earlierAll(causeList) },
+      include: !newFix,
+      resolved: newFix ? { quote: newFix.quote, type: newFix.type, priorFix: priorTraining ? 'retraining' : '' } : null,
       question: allHuman
         ? `This is the ${nth} time operator error has been given as the root cause for your parts: ${keysText(causeList)}. What in the process keeps allowing it, and what will change there?`
         : `${keysText(causeList)} gave the same root cause (“${short(top.earlierQuote, 100)}”). What is different this time, and why will the new action hold when the last one did not?`,

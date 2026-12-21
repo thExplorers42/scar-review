@@ -1,0 +1,145 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C7",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "your firm opened a CAPA and provide supplier evaluation records, and supplier list initially by 9/30/2023, revised to 10/31/2023",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The reply says a CAPA was opened, a revised Purchasing and Receiving Process procedure was provided on 2023-11-30, and a note to file dated 10/21/2023 records 10 suppliers identified, approved and added to the supplier list. It gives no root cause, containment or effectiveness check.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Opened a CAPA and set a due date for supplier evaluation records and the supplier list, initially 9/30/2023 and revised to 10/31/2023",
+    "quote": "your firm opened a CAPA and provide supplier evaluation records, and supplier list initially by 9/30/2023, revised to 10/31/2023",
+    "owner_quote": "",
+    "due_date": "2023-10-31",
+    "due_quote": "supplier list initially by 9/30/2023, revised to 10/31/2023",
+    "status": "unclear"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Provided a revised Purchasing and Receiving Process procedure",
+    "quote": "a revised Purchasing and Receiving Process procedure on November 30, 2023",
+    "owner_quote": "",
+    "due_date": "2023-11-30",
+    "due_quote": "a revised Purchasing and Receiving Process procedure on November 30, 2023",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Identified and approved 10 suppliers and added them to the supplier list, as recorded in a note to file dated 10/21/2023",
+    "quote": "10 suppliers were identified, approved, and added to your supplier list",
+    "owner_quote": "",
+    "due_date": "2023-10-21",
+    "due_quote": "a note to file dated 10/21/2023",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "a revised Purchasing and Receiving Process procedure on November 30, 2023"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5186,
+  "output_tokens": 1806,
+  "total_tokens": 6992
+ },
+ "ms": 9920,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "dr-joel-kaplan-inc-667193-01082024#obs4",
+ "wallSeconds": 10.4
+}

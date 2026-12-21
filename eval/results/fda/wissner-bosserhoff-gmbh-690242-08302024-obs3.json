@@ -1,0 +1,145 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "Q1",
+  "C5",
+  "C7",
+  "C8",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "Q1",
+   "title": "Root cause is operator error",
+   "quote": "CAPA 2024_29 revealed the main root cause for lack of adequate supplier qualification procedures was lack of knowledge.",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "your employees will be trained on the revised procedure, in addition to being trained on the international requirements for supplier management",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier text states CAPAs 2024_28 and 2024_29 were implemented; root cause was lack of knowledge, with revision of procedure VA17 to add a supplier category/requirements assignment matrix and training of employees.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Lack of adequate supplier qualification procedures due to lack of knowledge",
+    "quote": "CAPA 2024_29 revealed the main root cause for lack of adequate supplier qualification procedures was lack of knowledge.",
+    "category": "human_error",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Revise VA17 Supplier Management procedure to include a new assignment matrix linking supplier category to specific requirements (audit, contracts, etc.)",
+    "quote": "you proposed to revise your VA17, Supplier Management procedure, to include a new assignment matrix to show the supplier category in connection with specific requirements",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "training",
+    "statement": "Train employees on the revised procedure and on international requirements for supplier management",
+    "quote": "your employees will be trained on the revised procedure, in addition to being trained on the international requirements for supplier management",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [
+   {
+    "document": "procedure",
+    "quote": "you proposed to revise your VA17, Supplier Management procedure, to include a new assignment matrix"
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5243,
+  "output_tokens": 1081,
+  "total_tokens": 6324
+ },
+ "ms": 5593,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "wissner-bosserhoff-gmbh-690242-08302024#obs3",
+ "wallSeconds": 6.3
+}

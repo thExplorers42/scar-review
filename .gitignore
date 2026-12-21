@@ -19,3 +19,6 @@ __pycache__/
 tools/ui-preview/node_modules/
 tools/ui-preview/shots/
 tools/ui-preview/bundle.*
+app/manifest.prod.yml
+app/manifest.dev.yml.bak
+app/src/index.dev.js.bak

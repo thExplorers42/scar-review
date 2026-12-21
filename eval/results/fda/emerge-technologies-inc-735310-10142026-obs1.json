@@ -1,0 +1,137 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "Q2",
+  "C5",
+  "C7",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "Q2",
+   "title": "Root cause restates the problem",
+   "quote": "supplier qualification and purchasing activities were managed operationally but had not been formally documented within a quality system structure",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "began evaluation of supplier qualification requirements",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "The reply says supplier qualification and purchasing were run operationally without formal documentation in a quality system, and that evaluation of supplier qualification requirements has begun. It gives no containment, verified cause, corrective actions, or effectiveness plan.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Supplier qualification and purchasing activities were managed operationally and not formally documented within a quality system structure.",
+    "quote": "supplier qualification and purchasing activities were managed operationally but had not been formally documented within a quality system structure",
+    "category": "method_process",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": true
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Began evaluation of supplier qualification requirements.",
+    "quote": "began evaluation of supplier qualification requirements",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "unclear"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5128,
+  "output_tokens": 1351,
+  "total_tokens": 6479
+ },
+ "ms": 7928,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "emerge-technologies-inc-735310-10142026#obs1",
+ "wallSeconds": 8.8
+}

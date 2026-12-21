@@ -1,0 +1,135 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C6",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C6",
+   "title": "No permanent action",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier states that CAPA-203866 found its supplier risk improvement procedure GSOP-00045 Rev AB does not require evaluation of internal inspection plans or link risk improvement plans to receiving inspection; no containment, actions or verification are given.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [
+   {
+    "type": "systemic",
+    "statement": "Procedure GSOP-00045 does not require evaluation of internal inspection plans when supplier risk improvement plans are issued or revised due to part failure rate changes.",
+    "quote": "GSOP-00045 Rev AB Global Supplier Risk Improvement does not require evaluation of internal inspection plans when supplier risk improvement plans are issued or revised in response to changes in part failure rate",
+    "category": "method_process",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   },
+   {
+    "type": "systemic",
+    "statement": "Procedure lacks defined linkage between supplier risk improvement plans and receiving inspection requirements.",
+    "quote": "the procedure lacks defined linkage between supplier risk improvement plans and corresponding receiving inspection requirements",
+    "category": "method_process",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5185,
+  "output_tokens": 1011,
+  "total_tokens": 6196
+ },
+ "ms": 5171,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "olympus-medical-systems-corporation-729208-10072026#obs10iii",
+ "wallSeconds": 5.9
+}

@@ -70,6 +70,20 @@ function Finding({ f, onToggle, checked }) {
   );
 }
 
+/** A repeat the supplier has answered with a new kind of fix: context for the decision, not a question. */
+function RepeatAnswered({ f, supplier }) {
+  const keys = (f.earlier?.all || [f.earlier]).map((e) => e.key);
+  const before = f.resolved.priorFix ? `, ${keys.length > 1 ? 'each ' : ''}fixed by ${f.resolved.priorFix}` : '';
+  return (
+    <SectionMessage appearance="information" title={f.title}>
+      <Stack space="space.075">
+        <Text size="small">{supplier || 'The supplier'} gave the same root cause in {listText(keys)}{before}. This time the fix changes the process:</Text>
+        <Quote>{f.resolved.quote}</Quote>
+      </Stack>
+    </SectionMessage>
+  );
+}
+
 /** Earlier SCARs from the same supplier, newest first, with how each one ended. */
 function History({ items, supplier }) {
   if (!items?.length) return null;
@@ -214,8 +228,12 @@ const App = () => {
   const findings = review?.findings || [];
   const asked = findings.filter((f) => included[f.id]);
   const pending = findings.filter((f) => f.pending);
-  const historyFindings = findings.filter((f) => f.kind === 'history');
+  // A repeat the supplier has already answered (a new kind of process fix) is shown as a note, not as a question.
+  const answeredRepeats = findings.filter((f) => f.kind === 'history' && f.resolved);
+  const historyFindings = findings.filter((f) => f.kind === 'history' && !f.resolved);
   const otherFindings = findings.filter((f) => !f.pending && f.kind !== 'history');
+  const askable = findings.filter((f) => !f.pending && !f.resolved);
+  const answeredNotes = answeredRepeats.map((f) => <RepeatAnswered key={f.id} f={f} supplier={scar.supplierName} />);
 
   const who = scar.contactName ? `${scar.contactName}, ${scar.supplierName}` : scar.supplierName;
   const meta = [scar.part ? `Part ${scar.part}` : null, scar.lot ? `Lot ${scar.lot}` : null, scar.round > 1 ? `Round ${scar.round}` : null].filter(Boolean).join(' · ');
@@ -264,9 +282,10 @@ const App = () => {
               <Text size="small">{scar.supplierName || 'The supplier'} gave the same answer in {listText(repeatKeys)}. {repeatKeys.length === 1 ? 'Both answers are' : repeatKeys.length === 2 ? 'All three answers are' : 'All the answers are'} quoted below.</Text>
             </SectionMessage>
           ) : null}
+          {answeredNotes}
           {summary ? <Text size="small" color="color.text.subtle">Reply summary: {summary}</Text> : null}
-          <Heading size="xxsmall">Questions to send ({asked.length} of {findings.filter((f) => !f.pending).length})</Heading>
-          {findings.filter((f) => f.kind === 'history').map((f) => <Finding key={f.id} f={f} checked={Boolean(included[f.id])} onToggle={toggle} />)}
+          <Heading size="xxsmall">Questions to send ({asked.length} of {askable.length})</Heading>
+          {historyFindings.map((f) => <Finding key={f.id} f={f} checked={Boolean(included[f.id])} onToggle={toggle} />)}
           {otherFindings.map((f) => <Finding key={f.id} f={f} checked={Boolean(included[f.id])} onToggle={toggle} />)}
           {pending.length ? <Text size="small" color="color.text.subtle">Promised for later, not asked now: {pending.map((p) => `${p.title.toLowerCase()}${p.pending.date ? ` (by ${fmtDate(p.pending.date)})` : p.pending.when ? ` (${p.pending.when})` : ''}`).join('; ')}.</Text> : null}
           <Stack space="space.050">
@@ -283,6 +302,7 @@ const App = () => {
 
       {scar.state === 'ready' && review ? (
         <Stack space="space.150">
+          {answeredNotes}
           {summary ? <Text size="small" color="color.text.subtle">Reply summary: {summary}</Text> : null}
           <Checklist items={view.checklist} />
           <Inline><Button appearance="primary" onClick={() => setModal('accept')} isDisabled={busy}>Accept response</Button></Inline>

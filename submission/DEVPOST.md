@@ -136,7 +136,7 @@ flowchart TB
 
 **Tested, not just demoed.** 49 unit tests cover the rules, the quote check and the drafts. The evaluation runs real cases through the deployed pipeline (the same model, prompt, quote check and rules as the panel):
 - **18 varied replies**, with expected results written before each case's first run: a formal 8D, a terse email, non-native English, promises with and without dates, follow-up rounds, repeats from history, missing attachments, and a prompt-injection attempt. **18 of 18 are fully right** on build 4.22.0: 31 of 31 expected questions asked, and no unexpected ones.
-- **39 real FDA warning-letter cases**, where FDA quotes a firm's corrective-action response and says why it falls short. The reviewer raised **51 of FDA's 56 in-scope gaps (91%)**, or 54 (96%) counting items it listed as promised. *(Update after the rerun on the current build.)*
+- **39 real FDA warning-letter cases**, where FDA quotes a firm's corrective-action response and says why it falls short. The reviewer raised **52 of FDA's 56 in-scope gaps (93%)**, or 54 (96%) counting items it listed as promised, with 0 invented quotes.
 - **0 invented quotes** in either set. Median model time is 8.1 s.
 
 The lifecycle lives in the issue property and the JSM workflow:
@@ -225,7 +225,7 @@ The MCP server signs a person in with OAuth, and the tools read Jira as that per
 
 ## Accomplishments that we're proud of
 
-- 18 of 18 varied cases fully right, and 91% of FDA's own gaps found in real warning-letter cases, with 0 invented quotes.
+- 18 of 18 varied cases fully right, and 93% of FDA's own gaps found in real warning-letter cases, with 0 invented quotes.
 - The engineer learns almost nothing new, and the supplier learns nothing at all. They still answer an email.
 - A repeat is caught at the moment of decision, with the supplier's earlier words on screen, not months later in an audit.
 - One memory serves three places: the panel, Rovo chat and any MCP client.

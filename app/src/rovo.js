@@ -154,12 +154,15 @@ export const getScarReview = action('get-scar-review', async (payload, context, 
   if (!review) return { ...out, message: 'No supplier reply has been reviewed yet.' };
   const asked = review.findings.filter((f) => f.include);
   const pending = review.findings.filter((f) => f.pending);
+  const answered = review.findings.filter((f) => f.resolved);
   const draft = questionsDraft({ issueKey, contactName: scar.contactName, findings: review.findings, senderName: '' });
   return {
     ...out,
     reviewedAt: review.createdAt || scar.lastReviewAt,
     replySummary: review.summary ? `(model summary) ${review.summary}` : undefined,
     findings: asked.map(findingOut),
+    // A repeat root cause the supplier has answered with a new kind of fix: context, not a question.
+    repeatAnswered: answered.length ? answered.map((f) => ({ title: f.title, earlierScars: (f.earlier?.all || [f.earlier]).map((e) => ({ key: e.key, date: e.date, quote: e.quote, outcome: e.outcome })), fixThisTime: f.resolved.quote })) : undefined,
     stillToCome: pending.map((f) => ({ title: f.title, promisedBy: f.pending.date || f.pending.when || 'no date given', supplierQuote: f.pending.quote })),
     draftMessage: asked.length ? draft : undefined,
     howItWasChecked: 'The model only extracted quotes from the supplier text; each quote was found in the reply, and fixed rules turned them into findings and questions.',
