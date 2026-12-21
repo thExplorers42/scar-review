@@ -3,6 +3,7 @@
 
     python3 -I eval/run.py fda       # 39 FDA warning-letter cases (data/fda-warning-letters/cases.jsonl)
     python3 -I eval/run.py varied    # the labelled varied replies (eval/varied_cases.json)
+    python3 -I eval/run.py varied V18 # only the cases whose id starts with V18
 
 Each case goes to the development-only web trigger (op "evalReply"), which runs the same code as the panel and
 saves nothing. Results are cached in eval/results/<set>/<case>.json, so a rerun only does missing cases. Forge LLM
@@ -54,6 +55,8 @@ def varied_cases():
 def main():
     which = sys.argv[1] if len(sys.argv) > 1 else 'fda'
     cases = list(fda_cases() if which == 'fda' else varied_cases())
+    if len(sys.argv) > 2:
+        cases = [(cid, p) for cid, p in cases if any(cid.startswith(x) for x in sys.argv[2:])]
     outdir = OUT / which
     outdir.mkdir(parents=True, exist_ok=True)
     done = 0

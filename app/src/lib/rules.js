@@ -47,6 +47,8 @@ export const GROUP_LABEL = { history: 'History', containment: 'Containment (D3)'
 const LOCATION_WORDS = { supplier_stock: 'stock and work in progress at your site', in_transit: 'parts in transit to us', customer_stock: 'parts already at our site' };
 const ELEMENT_WORDS = { containment: 'containment', root_cause: 'root cause analysis', corrective_action: 'corrective actions', effectiveness: 'effectiveness results', full_8d: 'full 8D report', other: 'remaining information' };
 const TRAINING = new Set(['training', 'reminder_awareness']);
+// Action types that change how the part is made or checked, rather than asking people to try harder.
+const PROCESS_CHANGE = new Set(['error_proofing', 'process_change', 'design_change', 'supplier_change']);
 const permanent = (a) => a.kind === 'corrective' || a.kind === 'preventive';
 const listText = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 // Shortens a quote for use inside a question. A final full stop is dropped because the question adds its own.
@@ -235,8 +237,18 @@ export function applyRules(data, ctx = {}) {
       matches.same_fix.set(h.key, { h, earlierQuote: priorPerm[0].quote, currentQuote: perm[0].quote, human: false });
     }
   }
+  // H2 asks "what will change in the process this time?". A reply that also changes the process in a way the earlier
+  // SCAR did not (error-proofing, or a process, design or supplier change) has answered it, even if it keeps the
+  // retraining from before as an extra step. Without this, an updated 8D that adds an interlock would still be asked.
+  const changesProcess = perm.filter((a) => PROCESS_CHANGE.has(a.type));
+  for (const [key, m] of [...matches.same_fix]) {
+    const before = new Set((m.h.actions || []).map((a) => a.type));
+    if (changesProcess.some((a) => !before.has(a.type))) matches.same_fix.delete(key);
+  }
   const byDate = (a, b) => String(b.h.created).localeCompare(String(a.h.created));
   const keysText = (list) => listText(list.map((m) => `${m.h.key} (${fmtDate(m.h.created)})`));
+  // Every earlier answer, newest first, so the panel can show them side by side with this reply.
+  const earlierAll = (list) => list.map((m) => ({ key: m.h.key, quote: m.earlierQuote, date: m.h.created, outcome: m.h.outcome }));
   const causeList = [...matches.same_root_cause.values()].sort(byDate);
   if (causeList.length) {
     const top = causeList[0];
@@ -248,7 +260,7 @@ export function applyRules(data, ctx = {}) {
       key: top.h.key,
       title: allHuman ? `Operator error for the ${nth} time` : causeList.length > 1 ? `Same root cause as ${causeList.length} earlier SCARs` : `Same root cause as ${top.h.key}`,
       quote: top.currentQuote,
-      earlier: { key: top.h.key, quote: top.earlierQuote, date: top.h.created, outcome: top.h.outcome, others: causeList.slice(1).map((m) => m.h.key) },
+      earlier: { key: top.h.key, quote: top.earlierQuote, date: top.h.created, outcome: top.h.outcome, others: causeList.slice(1).map((m) => m.h.key), all: earlierAll(causeList) },
       question: allHuman
         ? `This is the ${nth} time operator error has been given as the root cause for your parts: ${keysText(causeList)}. What in the process keeps allowing it, and what will change there?`
         : `${keysText(causeList)} gave the same root cause (“${short(top.earlierQuote, 100)}”). What is different this time, and why will the new action hold when the last one did not?`,
@@ -264,7 +276,7 @@ export function applyRules(data, ctx = {}) {
       key: top.h.key,
       title: `${training ? 'Retraining' : 'Same fix'} again, as in ${top.h.key}${failed.length ? ", which didn't hold" : ''}`,
       quote: top.currentQuote,
-      earlier: { key: top.h.key, quote: top.earlierQuote, date: top.h.created, outcome: top.h.outcome, others: fixList.slice(1).map((m) => m.h.key) },
+      earlier: { key: top.h.key, quote: top.earlierQuote, date: top.h.created, outcome: top.h.outcome, others: fixList.slice(1).map((m) => m.h.key), all: earlierAll(fixList) },
       question: failed.length
         ? `${keysText(fixList)} ${fixList.length > 1 ? 'were' : 'was'} closed with the same kind of fix (“${short(top.earlierQuote, 90)}”), and the problem came back. What will change in the process this time?`
         : `${keysText(fixList)} relied on the same kind of fix (“${short(top.earlierQuote, 90)}”). Why will it work better this time?`,

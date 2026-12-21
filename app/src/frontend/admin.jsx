@@ -80,11 +80,14 @@ const App = () => {
               <Stack space="space.100">
                 <Label labelFor="desk">Service project</Label>
                 <Select inputId="desk" placeholder="Choose a service project" options={options} value={options.find((o) => o.value === deskId) || null} onChange={(o) => setDeskId(o?.value || null)} />
-                <Inline>
-                  <Button appearance={configured ? 'default' : 'primary'} isDisabled={!deskId || Boolean(busy) || (configured && deskId === s.serviceDeskId)} onClick={() => run('setup', () => invoke('runSetup', { serviceDeskId: deskId }))}>
-                    {busy === 'setup' ? 'Setting up…' : configured ? 'Use this project' : 'Set up'}
-                  </Button>
-                </Inline>
+                {/* Once set up, the button only appears when the admin picks a different project. */}
+                {!configured || deskId !== s.serviceDeskId ? (
+                  <Inline>
+                    <Button appearance="primary" isDisabled={!deskId || Boolean(busy)} onClick={() => run('setup', () => invoke('runSetup', { serviceDeskId: deskId }))}>
+                      {busy === 'setup' ? 'Setting up…' : configured ? 'Use this project instead' : 'Set up'}
+                    </Button>
+                  </Inline>
+                ) : null}
               </Stack>
             )}
           {configured && <Text size="small">Suppliers can raise a SCAR from the portal, or you raise one on their behalf. Request types created by an app only have a Summary field: in Project settings, open Request types and add Description and Attachment to this form. Until then the problem statement goes to the supplier in the app’s first comment.</Text>}

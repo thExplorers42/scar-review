@@ -14,6 +14,7 @@ const KIND = { missing: { label: 'Missing', appearance: 'default' }, weak: { lab
 const OUTCOME_APPEARANCE = (o) => (o.startsWith('accepted, then came back') ? 'removed' : o === 'closed as effective' ? 'success' : o.startsWith('accepted') ? 'inprogress' : 'default');
 
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+const listText = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const fmtWhen = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
 
 // Reviews saved before sources had short names show the part of the label before the colon.
@@ -45,12 +46,16 @@ function Finding({ f, onToggle, checked }) {
           <Lozenge appearance={kind.appearance}>{kind.label}</Lozenge>
         </Inline>
         {f.earlier ? (
-          // A repeat: the two answers side by side are the point, so both quotes are shown in full.
+          // A repeat: the answers side by side are the point, so this reply and every earlier one are quoted in full.
           <Stack space="space.050">
             <Text size="small" color="color.text.subtle">This reply:</Text>
             <Quote>{f.quote}</Quote>
-            <Text size="small" color="color.text.subtle">{f.earlier.key}, {fmtDate(f.earlier.date)} ({f.earlier.outcome}):</Text>
-            <Quote>{f.earlier.quote}</Quote>
+            {(f.earlier.all || [f.earlier]).map((e) => (
+              <Stack key={e.key} space="space.050">
+                <Text size="small" color="color.text.subtle">{e.key}, {fmtDate(e.date)} ({e.outcome}):</Text>
+                <Quote>{e.quote}</Quote>
+              </Stack>
+            ))}
           </Stack>
         ) : null}
         <Text size="small">{f.question}{f.askedBefore ? ' (We asked this before.)' : ''}</Text>
@@ -256,7 +261,7 @@ const App = () => {
         <Stack space="space.150">
           {historyFindings.length ? (
             <SectionMessage appearance="warning" title={historyFindings[0].title}>
-              <Text size="small">{scar.supplierName || 'The supplier'} gave the same answer in {repeatKeys.join(' and ')}. Both answers are quoted below.</Text>
+              <Text size="small">{scar.supplierName || 'The supplier'} gave the same answer in {listText(repeatKeys)}. {repeatKeys.length === 1 ? 'Both answers are' : repeatKeys.length === 2 ? 'All three answers are' : 'All the answers are'} quoted below.</Text>
             </SectionMessage>
           ) : null}
           {summary ? <Text size="small" color="color.text.subtle">Reply summary: {summary}</Text> : null}

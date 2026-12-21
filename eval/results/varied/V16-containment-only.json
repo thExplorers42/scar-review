@@ -1,0 +1,145 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C6",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C6",
+   "title": "No permanent action",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier reports containment at its site, in transit and at the customer (lot replaced), identifies degraded material buildup in the extruder screw after a shortened purge as the root cause and weak visual lighting as the escape cause, and states no corrective actions yet.",
+  "containment": {
+   "present": true,
+   "quote": "we put on hold and inspected all 1170-T at our site (4,200 pcs, 77 with specks)",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "we put on hold and inspected all 1170-T at our site (4,200 pcs, 77 with specks)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "recalled 600 pcs in transit (inspected, 9 with specks)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "replaced lot T26-330 at your site"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "4,200 pcs, 77 with specks"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot T26-341 is the first lot made after cleaning and is clean."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Degraded material built up in the extruder screw after the purge step was shortened to save time.",
+    "quote": "degraded material built up in the extruder screw after the purge step was shortened to save time",
+    "category": "method_process",
+    "verification": "verified_with_evidence",
+    "verification_quote": "Confirmed by the specks matching the degraded material in lab analysis.",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "Visual check at the line uses normal light, where small specks are hard to see.",
+    "quote": "the visual check at the line uses normal light, where small specks are hard to see",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "containment",
+    "type": "inspection_sorting",
+    "statement": "Held and inspected all 1170-T at supplier site.",
+    "quote": "we put on hold and inspected all 1170-T at our site",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "containment",
+    "type": "inspection_sorting",
+    "statement": "Recalled and inspected 600 pcs in transit.",
+    "quote": "recalled 600 pcs in transit (inspected, 9 with specks)",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "containment",
+    "type": "other",
+    "statement": "Replaced lot T26-330 at customer site.",
+    "quote": "replaced lot T26-330 at your site",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5196,
+  "output_tokens": 1505,
+  "total_tokens": 6701
+ },
+ "ms": 7093,
+ "attempts": 2,
+ "problems": [],
+ "caseId": "V16-containment-only",
+ "wallSeconds": 14.0
+}

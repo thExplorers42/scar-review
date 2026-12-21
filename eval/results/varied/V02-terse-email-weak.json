@@ -1,0 +1,161 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C2",
+  "C3",
+  "Q6",
+  "Q1",
+  "C5",
+  "Q4",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C2",
+   "title": "Containment doesn't cover all stock",
+   "quote": "We sorted the 600 parts in our warehouse and found 5 bad ones.",
+   "include": true
+  },
+  {
+   "rule": "C3",
+   "title": "No clean point",
+   "quote": "We sorted the 600 parts in our warehouse and found 5 bad ones.",
+   "include": true
+  },
+  {
+   "rule": "Q6",
+   "title": "Called isolated without data",
+   "quote": "This was an isolated case and won't happen again.",
+   "include": true
+  },
+  {
+   "rule": "Q1",
+   "title": "Root cause is operator error",
+   "quote": "It was an operator mistake.",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "Q4",
+   "title": "Training is the only fix",
+   "quote": "The operator has been retrained.",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "Effectiveness is only a statement",
+   "quote": "won't happen again",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says 600 parts in their warehouse were sorted and 5 bad ones found, attributes the problem to operator mistake, retrained the operator, and claims it was isolated.",
+  "containment": {
+   "present": true,
+   "quote": "We sorted the 600 parts in our warehouse and found 5 bad ones.",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "We sorted the 600 parts in our warehouse"
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": true,
+    "quote": "We sorted the 600 parts in our warehouse and found 5 bad ones."
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Operator mistake caused the wrong label",
+    "quote": "It was an operator mistake.",
+    "category": "human_error",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "training",
+    "statement": "Operator has been retrained",
+    "quote": "The operator has been retrained.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "containment",
+    "type": "inspection_sorting",
+    "statement": "Sorted 600 parts in supplier warehouse",
+    "quote": "We sorted the 600 parts in our warehouse",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "won't happen again",
+   "method": "statement_only"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": true,
+   "quote": "This was an isolated case and won't happen again."
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5088,
+  "output_tokens": 1101,
+  "total_tokens": 6189
+ },
+ "ms": 5539,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "V02-terse-email-weak",
+ "wallSeconds": 6.3
+}

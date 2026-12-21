@@ -54,7 +54,7 @@ What a judge sees:
   - one primary button
 - **Calm, native look.** UI Kit components only; Atlassian words (request, comment, status); no invented jargon.
 - **Every state is designed:** empty, loading, error, quota exceeded and "not a SCAR".
-- **The supplier sees nothing new.** It's still email. If they open the portal, a small panel lists what a complete reply needs and which questions are open.
+- **The supplier sees nothing new.** It's still email. If they open the portal, they see the same checklist and the engineer's questions as comments.
 
 ## 3. Potential Impact: a credible, specific case for a real audience
 

@@ -1,0 +1,130 @@
+{
+ "verdict": "ready",
+ "asked": [],
+ "pending": [],
+ "findings": [],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says an expired torque tool calibration gave 18% lower torque and the system did not alarm. They contained stock at all locations, blocked expired tools in the software, added a torque audit every 2 hours, and checked the other torque tools.",
+  "containment": {
+   "present": true,
+   "quote": "For containment we make the stop of delivery on 2 December.",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "We make the checking of all stock in our factory (7,500 pcs, 95 NG)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "also the parts on the way to you (1,000 pcs, 12 NG)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "our engineer go to your warehouse and check the 2,000 pcs there (21 NG)"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "7,500 pcs, 95 NG), also the parts on the way to you (1,000 pcs, 12 NG)"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "From lot T26-070 all parts are OK, this is first good lot."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Torque tool calibration expired 3 weeks earlier, giving lower torque",
+    "quote": "the torque tool calibration is expired since 3 weeks, so the torque is lower",
+    "category": "machine_equipment",
+    "verification": "verified_with_evidence",
+    "verification_quote": "We confirm this by test the tool with the calibration machine: it give 18% lower torque.",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "Calibration system gave no alarm for an expired tool, and final check measured torque only once per day",
+    "quote": "the calibration system not give alarm for expired tool, and the final check measure torque only 1 time per day",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "error_proofing",
+    "statement": "Calibration software now blocks the tool when calibration is expired",
+    "quote": "calibration software now block the tool when calibration is expired",
+    "owner_quote": "responsible Mr. Chen",
+    "due_date": "2026-12-09",
+    "due_quote": "finished 9 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "inspection_sorting",
+    "statement": "Torque audit of 5 pcs every 2 hours",
+    "quote": "torque audit 5 pcs every 2 hours",
+    "owner_quote": "responsible Ms. Liu",
+    "due_date": "2026-12-10",
+    "due_quote": "start 10 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "other",
+    "statement": "Checked all other 14 torque tools; 2 were expired and are now calibrated",
+    "quote": "We also check all other 14 torque tools in factory, 2 tools was expired and now is calibrated.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "we check 10 lots after the action, all torque inside limit, we will send the data with every shipment until end of January",
+   "method": "data_after_change"
+  },
+  "document_updates": [
+   {
+    "document": "control_plan",
+    "quote": "We update the control plan (rev K)"
+   },
+   {
+    "document": "work_instruction",
+    "quote": "work instruction WI-T-07"
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "We also check all other 14 torque tools in factory, 2 tools was expired and now is calibrated."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "effectiveness",
+    "date": "2027-01-31",
+    "quote": "we will send the data with every shipment until end of January"
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5465,
+  "output_tokens": 1773,
+  "total_tokens": 7238
+ },
+ "ms": 8829,
+ "attempts": 2,
+ "problems": [],
+ "caseId": "V13-non-native-english-complete",
+ "wallSeconds": 19.4
+}

@@ -1,6 +1,6 @@
 # SPEC.md: SCAR review for Jira Service Management
 
-Working name in the UI is "Supplier response review"; the Forge app name is `scar-probe`. The video and pitch use the metaphors; the product uses plain Atlassian words.
+The UI name is "SCAR review" (panel label "Supplier 8D"; see DECISIONS #14). The registered Forge app name is also "SCAR review" (renamed from `scar-probe` on 21 Dec; DECISIONS #17). The video and pitch use the metaphors; the product uses plain Atlassian words.
 
 ## Golden journey
 
@@ -14,12 +14,12 @@ Working name in the UI is "Supplier response review"; the Forge app name is `sca
    - The rules engine (`research/voices-and-rules.md` §4) turns the extraction into findings. Each finding has the supplier's quote, the rule, its source, and one question to the supplier.
    - History: the supplier's earlier SCARs (JQL on our indexed property) go into the same call. The model may report "same root cause" or "same action" matches, but only quote-verified ones that point at a real earlier key are kept.
    - The verdict is one of:
-     - **Needs more from supplier** (questions drafted)
-     - **Waiting for the rest** (containment given, the rest promised by a date)
-     - **Ready for your decision**
-4. **Decide.** The SQE opens the request. The panel's collapsed lozenge already says "3 questions" or "Ready for decision".
+     - **Questions to send** (questions drafted)
+     - **Rest promised** (containment given, the rest promised by a date or with coming lots)
+     - **Ready to decide**
+4. **Decide.** The SQE opens the request. The panel's collapsed lozenge already says "3 questions to send" or "Ready to decide".
    - **Send questions:** the SQE edits or drops findings, edits the draft, and clicks Send. It posts as the SQE, as a public comment, and moves the request to Waiting for customer when that transition exists. The cycle repeats.
-   - **Accept response:** posts an editable short note to the supplier and starts the **effectiveness watch** (default 90 days, set per request). It moves the request to Pending when possible.
+   - **Accept:** posts an editable short note to the supplier and starts the **effectiveness watch** (default 90 days, set per request). It moves the request to Pending when possible.
 5. **Watch.**
    - If a new SCAR for the same supplier and part arrives during the window, it is linked, both panels show "Repeat found", and the SQE can reopen the old SCAR with one click.
    - A daily scheduled trigger finds ended windows. The panel then offers **Close as effective**, and the SQE confirms.
@@ -30,7 +30,6 @@ Working name in the UI is "Supplier response review"; the Forge app name is `sca
 | Screen | Module | Content |
 |---|---|---|
 | Request side panel (agent view) | `jira:issueContext`, with `dynamicProperties` for the collapsed lozenge | Verdict line; findings (title, quoted supplier sentence, question, source link, include toggle); history card; editable draft; one primary button; secondary actions (Accept, Review again, Add a reply received elsewhere). States: not a SCAR, waiting for reply, reviewing, needs more, waiting for rest, ready, watching, repeat found, watch ended, closed, error, quota exceeded |
-| Portal panel (supplier view) | `jiraServiceManagement:portalRequestDetail` | "What a complete reply includes", ticked from the latest review, plus the open questions in plain words |
 | Setup page (admin) | `jira:adminPage` | Pick the service project; create the SCAR request type; settings (watch window, reply checklist on create, model); optional demo data (suppliers, contacts, imported history); health checks |
 | Rovo agent | `rovo:agent` and `action` modules | "SCAR reviewer" with conversation starters |
 | MCP | `rovo:mcp` | The same actions as tools |
@@ -87,6 +86,7 @@ Working name in the UI is "Supplier response review"; the Forge app name is `sca
 ## Not built (on purpose)
 
 - No new form or portal workflow for suppliers. They write freely by email.
+- No portal panel for suppliers (planned at first, dropped; DECISIONS #16). It would show the supplier the app's findings before the engineer approves them. The checklist comment and the questions the engineer sends already appear in the portal and in email.
 - No parsing of PDF, Word or Excel attachments in v1. The panel flags attachments as "not read" and checks that the evidence the supplier mentions was attached. (Stretch: text from PDF attachments.)
 - Not a validated eQMS: no e-signatures and no Part 11 claims. Records stay in Jira.
 - No supplier scoring formula; the agent just counts SCARs and repeats.

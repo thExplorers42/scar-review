@@ -1,0 +1,125 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "Q3"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "Q3",
+   "title": "Root cause not confirmed",
+   "quote": "the most likely cause is a worn locating pin on fixture F-12. We believe the pin wore down and let the part shift during punching.",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier sorted stock at all locations, attributes the defect to a probable worn locating pin on fixture F-12 and the escape to first-part-only checking, replaced the pin, increased check frequency, and will send results for 10 lots.",
+  "containment": {
+   "present": true,
+   "quote": "we stopped production and sorted all 8840-B at our plant (2,500 pcs, 37 rejected), the 400 pcs in transit (5 rejected) and the 900 pcs at your site (8 rejected)",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "sorted all 8840-B at our plant (2,500 pcs, 37 rejected)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "the 400 pcs in transit (5 rejected)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "the 900 pcs at your site (8 rejected)"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "2,500 pcs, 37 rejected), the 400 pcs in transit (5 rejected) and the 900 pcs at your site (8 rejected)"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot B26-560 is the first good lot."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Probable worn locating pin on fixture F-12 let the part shift during punching",
+    "quote": "the most likely cause is a worn locating pin on fixture F-12. We believe the pin wore down and let the part shift during punching.",
+    "category": "machine_equipment",
+    "verification": "hypothesis",
+    "verification_quote": "the most likely cause is a worn locating pin on fixture F-12",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "Hole position checked only on first part of each shift",
+    "quote": "the hole position check is done on the first part of each shift only.",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "other",
+    "statement": "Replaced locating pin on fixture F-12 and added pin-wear gauge check to daily maintenance checklist",
+    "quote": "fixture F-12 pin replaced and a pin-wear gauge check added to the daily maintenance checklist",
+    "owner_quote": "Owner: Maintenance Supervisor",
+    "due_date": "2026-12-08",
+    "due_quote": "done 8 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Hole position now checked every 2 hours",
+    "quote": "Hole position now checked every 2 hours.",
+    "owner_quote": "Owner: Quality Inspector",
+    "due_date": "2026-12-09",
+    "due_quote": "from 9 December 2026",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "we will measure hole position on 5 parts per lot for the next 10 lots and send the results",
+   "method": "monitoring_plan"
+  },
+  "document_updates": [
+   {
+    "document": "control_plan",
+    "quote": "Control plan rev C updated."
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "Fixtures F-10 and F-11 use the same pin design; both were checked and are within limits."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "effectiveness",
+    "date": "",
+    "quote": "we will measure hole position on 5 parts per lot for the next 10 lots and send the results"
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5355,
+  "output_tokens": 1677,
+  "total_tokens": 7032
+ },
+ "ms": 8075,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "V08-hypothesis-cause",
+ "wallSeconds": 8.8
+}

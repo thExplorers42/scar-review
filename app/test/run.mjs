@@ -75,6 +75,11 @@ ok(r.verdict === 'needs_more', 'verdict needs_more');
 ok(r.findings[0].group === 'history', 'history first');
 const h2 = r.findings.find((f) => f.rule === 'H2');
 ok(/didn't hold/.test(h2.title), 'H2 says the fix did not hold');
+// a repeat across two earlier SCARs quotes both of them, newest first
+const twoEarlier = [...history, { key: 'SQE-0', created: '2025-11-04', outcome: 'closed as effective', cameBack: true, rootCauses: [{ type: 'occurrence', category: 'human_error', quote: 'operator skipped the warm-up' }], actions: [{ kind: 'corrective', type: 'training', quote: 'operator retrained' }] }];
+const h1all = applyRules(data, { attachments: [], history: twoEarlier }).findings.find((f) => f.rule === 'H1');
+ok(h1all.earlier.all.map((e) => e.key).join(',') === 'SQE-1,SQE-0' && h1all.earlier.all.every((e) => e.quote), 'H1 carries every earlier quote, newest first');
+ok(/third time/.test(h1all.title), 'two earlier operator errors make this the third time');
 
 // promised items become pending, not questions
 const p = verifyQuotes(unflatten({ ...raw, root_causes: [], actions: [], effectiveness_present: false, effectiveness_quote: '', isolated_claim_present: false, history_matches: [], promised: [{ element: 'full_8d', date: '2027-01-15', quote: 'Best regards' }] }), reply).data;
@@ -121,6 +126,12 @@ const good = verifyQuotes(unflatten({ ...raw,
   isolated_claim_present: false, isolated_claim_quote: '', history_matches: [] }), reply).data;
 const rg = applyRules(good, { history: [] });
 ok(rg.verdict === 'ready', `complete reply is ready (got ${rg.verdict}: ${rg.findings.map((f) => f.rule).join(' ')})`);
+// an updated 8D that keeps the old retraining but adds an interlock has answered "what will change this time?"
+const keptTraining = { ...good, actions: [...good.actions, { kind: 'corrective', type: 'training', statement: 'retrained', quote: 'reminded of the warm-up requirement', owner_quote: '', due_date: '', due_quote: '', status: 'done' }],
+  history_matches: [{ scar_key: 'SQE-1', kind: 'same_fix', current_quote: 'reminded of the warm-up requirement', earlier_quote: 'operator retrained on sealer set-up' }] };
+ok(!applyRules(keptTraining, { history }).findings.some((f) => f.rule === 'H2'), 'same-fix match dropped when the reply adds a process change');
+const onlyTraining = { ...keptTraining, actions: keptTraining.actions.filter((a) => a.type === 'training') };
+ok(applyRules(onlyTraining, { history }).findings.some((f) => f.rule === 'H2'), 'same-fix match kept when the fix is training again');
 
 const draft = questionsDraft({ issueKey: 'SQE-3', contactName: 'Dana Whitfield', findings: r.findings, senderName: 'Sam' });
 ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sam'), 'draft has greeting, numbered questions and sign-off');

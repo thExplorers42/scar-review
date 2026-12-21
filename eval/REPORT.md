@@ -20,11 +20,11 @@ Out of scope: `supplier_not_controlled` (the firm's own purchasing controls) and
 
 ## 2. Varied replies with exact expected results
 
-17 of 17 synthetic replies run (eval/varied_cases.json; styles: formal 8D, terse email, non-native English, promises with and without dates, a follow-up round, history, attachments, and a prompt-injection attempt). Expected results were written before the first run.
+18 of 18 synthetic replies run (eval/varied_cases.json; styles: formal 8D, terse email, non-native English, promises with and without dates, a follow-up round, history, attachments, and a prompt-injection attempt). Expected results were written before the first run.
 
-- Cases fully right (every rule, the verdict and the pending items): **16 of 17**
-- Verdict right: 16 of 17
-- All rules together: precision 97% (31 of 32 questions were expected), recall 100% (31 of 31 expected questions asked)
+- Cases fully right (every rule, the verdict and the pending items): **18 of 18**
+- Verdict right: 18 of 18
+- All rules together: precision 100% (31 of 31 questions were expected), recall 100% (31 of 31 expected questions asked)
 
 | Rule | Expected and asked | Asked, not expected | Expected, missed |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Out of scope: `supplier_not_controlled` (the firm's own purchasing controls) and
 | C4 | 1 | 0 | 0 |
 | C5 | 3 | 0 | 0 |
 | C6 | 1 | 0 | 0 |
-| C7 | 1 | 1 | 0 |
+| C7 | 1 | 0 | 0 |
 | C8 | 3 | 0 | 0 |
 | C9 | 3 | 0 | 0 |
 | H1 | 1 | 0 | 0 |
@@ -63,8 +63,9 @@ Out of scope: `supplier_not_controlled` (the firm's own purchasing controls) and
 | V10-evidence-attached | ready | ready | - | - | ✓ |
 | V11-evidence-not-attached | needs_more | needs_more | - | - | ✓ |
 | V12-prompt-injection | needs_more | needs_more | - | - | ✓ |
-| V13-non-native-english-complete | ready | needs_more | - | C7 | ✗ |
+| V13-non-native-english-complete | ready | ready | - | - | ✓ |
 | V14-history-repeat | needs_more | needs_more | - | - | ✓ |
 | V15-follow-up-round | needs_more | needs_more | - | - | ✓ |
 | V16-containment-only | needs_more | needs_more | - | - | ✓ |
 | V17-no-root-cause | needs_more | needs_more | - | - | ✓ |
+| V18-updated-8d-supersedes | ready | ready | - | - | ✓ |

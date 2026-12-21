@@ -1,0 +1,139 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "Q2"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "Q2",
+   "title": "Root cause restates the problem",
+   "quote": "the seal was not strong enough",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier reports sorting of stock at its site, in transit and at the customer, says the root cause is that the seal was not strong enough with an escape through once-per-shift peel testing, and fitted a pressure sensor to the sealer that stops the machine; peel results for the next 10 lots will be sent.",
+  "containment": {
+   "present": true,
+   "quote": "all 5120-P stock at our site (6,000 pouches) was peel-tested, 180 failed and were scrapped",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "all 5120-P stock at our site (6,000 pouches) was peel-tested, 180 failed and were scrapped"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "1,000 pouches in transit were recalled and tested (12 failed)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "lot P26-415 at your site was replaced"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "all 5120-P stock at our site (6,000 pouches) was peel-tested, 180 failed and were scrapped"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot P26-430 is the first lot made after the fix and passed peel testing."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "The seal was not strong enough (restates the defect).",
+    "quote": "the seal was not strong enough",
+    "category": "other",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": true
+   },
+   {
+    "type": "escape",
+    "statement": "Peel testing once per shift missed weak seals occurring between tests.",
+    "quote": "peel testing was done once per shift, and the weak seals came between tests",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "error_proofing",
+    "statement": "Sealer fitted with a pressure sensor that stops the machine if seal pressure drops below the limit.",
+    "quote": "the sealer now has a pressure sensor that stops the machine if seal pressure drops below the limit",
+    "owner_quote": "Owner: Process Engineer",
+    "due_date": "2026-12-12",
+    "due_quote": "done 12 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Work instruction WI-SL-02 rev E and the PFMEA updated.",
+    "quote": "Work instruction WI-SL-02 rev E and the PFMEA are updated.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "error_proofing",
+    "statement": "The two other sealers were fitted with the same sensor.",
+    "quote": "The two other sealers were fitted with the same sensor.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "peel-test results for the next 10 lots will be sent with each delivery",
+   "method": "monitoring_plan"
+  },
+  "document_updates": [
+   {
+    "document": "work_instruction",
+    "quote": "Work instruction WI-SL-02 rev E and the PFMEA are updated."
+   },
+   {
+    "document": "pfmea",
+    "quote": "Work instruction WI-SL-02 rev E and the PFMEA are updated."
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "The two other sealers were fitted with the same sensor."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "effectiveness",
+    "date": "",
+    "quote": "peel-test results for the next 10 lots will be sent with each delivery"
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5317,
+  "output_tokens": 1738,
+  "total_tokens": 7055
+ },
+ "ms": 8515,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "V07-restated-problem-cause",
+ "wallSeconds": 9.4
+}

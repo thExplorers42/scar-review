@@ -1,39 +1,8 @@
-# Forge Hello World
+# SCAR review: Forge app
 
-This project contains a Forge app written in Javascript that displays `Hello World!` in a Jira issue panel. 
+The app's source. See the [repository README](../README.md) for what it does, how to install it and how it works.
 
-See [developer.atlassian.com/platform/forge/](https://developer.atlassian.com/platform/forge) for documentation and tutorials explaining Forge.
-
-## Requirements
-
-See [Set up Forge](https://developer.atlassian.com/platform/forge/set-up-forge/) for instructions to get set up.
-
-## Quick start
-
-- Modify your app frontend by editing the `src/frontend/index.jsx` file.
-
-- Modify your app backend by editing the `src/resolvers/index.js` file to define resolver functions. See [Forge resolvers](https://developer.atlassian.com/platform/forge/runtime-reference/custom-ui-resolver/) for documentation on resolver functions.
-
-- Build and deploy your app by running:
-```
-forge deploy
-```
-
-- Install your app in an Atlassian site by running:
-```
-forge install
-```
-
-- Develop your app by running `forge tunnel` to proxy invocations locally:
-```
-forge tunnel
-```
-
-### Notes
-- Use the `forge deploy` command when you want to persist code changes.
-- Use the `forge install` command when you want to install the app on a new site.
-- Once the app is installed on a site, the site picks up the new app changes you deploy without needing to rerun the install command.
-
-## Support
-
-See [Get help](https://developer.atlassian.com/platform/forge/get-help/) for how to get help and provide feedback.
+- `manifest.yml`: the Forge modules (issue panel, setup page, triggers, review queue, daily trigger, Rovo agent, actions, skill and MCP server).
+- `src/`: resolvers and handlers (`backend.js`, `rovo.js`), the review pipeline (`lib/extract.js`, `lib/rules.js`, `lib/scar.js`) and the UI Kit frontends (`frontend/`).
+- `skills/supplier-8d-review/SKILL.md`: the Rovo skill, also usable as an open Agent Skills file.
+- `test/run.mjs`: offline tests (`node test/run.mjs`).

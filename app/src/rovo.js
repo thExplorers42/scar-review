@@ -123,6 +123,8 @@ const findingOut = (f) => ({
   step: f.group,
   supplierQuote: f.quote || undefined,
   earlierScar: f.earlier ? { key: f.earlier.key, date: f.earlier.date, quote: f.earlier.quote, outcome: f.earlier.outcome, alsoIn: f.earlier.others?.length ? f.earlier.others : undefined } : undefined,
+  // Every earlier SCAR with the same answer, newest first, each with the supplier's own words from that time.
+  earlierScars: f.earlier?.all?.length > 1 ? f.earlier.all.map((e) => ({ key: e.key, date: e.date, quote: e.quote, outcome: e.outcome })) : undefined,
   question: f.question,
   basis: f.source?.label,
 });
