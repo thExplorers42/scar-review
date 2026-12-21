@@ -2,7 +2,7 @@
 
 Same Fault is a Forge app for Jira Service Management. It reviews a supplier's corrective-action (8D) reply against published 8D rules and against the supplier's own SCAR history, and it quotes the supplier's own sentences. It drafts the follow-up questions and watches for repeats after the engineer accepts a reply. It also runs as a Rovo agent and as MCP tools.
 
-**State on 2026-12-21, 12:10 UTC:**
+**State on 2026-12-21, 12:10 UTC, before the UI upgrade and rename (see STATUS.md for 2.7.0):**
 - The **production** build (Forge app version 2.6.0) is the only install on the demo site.
 - The code is the latest commit on `main` in `apps/supplier-quality`.
 - `app/manifest.yml` is the production manifest, with no web trigger.
@@ -15,7 +15,7 @@ Every step ran in the real, signed-in browser, through the same UI a judge uses.
 
 | Step | How | Result |
 |---|---|---|
-| Deploy | `tools/prod-deploy.sh --deploy`: it deploys `app/manifest.yml` as it is and refuses if a web trigger appears, then lints and deploys | "Deployed Same Fault to the production environment", version 2.6.0. Forge reports it **eligible for Runs on Atlassian**. |
+| Deploy | `tools/prod-deploy.sh --deploy`: it deploys `app/manifest.yml` as it is and refuses if a web trigger appears, then lints and deploys | Deployed to production as version 2.6.0 (under the old name, SCAR review). Forge reports it **eligible for Runs on Atlassian**. |
 | Install | `forge install -e production` | `forge install list` shows production only. |
 | Setup | `tools/browser/flow-setup.sh … setup` | "Requests of type Supplier corrective action (SCAR) in Supplier Quality (SQE) are reviewed." |
 | Demo data | **Remove demo data**, then **Add demo data** | Requests SQE-45 to SQE-50:<br>• 2 closed Calder history SCARs<br>• the Brightwater history SCAR at **Close as effective?**<br>• Kestrel at **Ready to decide**<br>• Brightwater at **Rest promised**<br>• the golden SCAR, waiting for the supplier<br>The 5 seeded reviews ran from stored results: `llmMs` 0, no AI cost (`submission/proof/demo-seed-logs.txt`). |

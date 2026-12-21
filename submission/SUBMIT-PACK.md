@@ -178,7 +178,7 @@ Each one is used in the repo:
 ## 5. Judge install link
 
 **DONE:** the installation link is [Install Same Fault (production)](https://developer.atlassian.com/console/install/c3956479-c6c4-4cde-bc7a-624dabeb1a02?signature=AYABeLWj1HgV3bsg4vh30j5rW60AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALR0BOX7oozeQhVeh7hkjHH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI8Gmbyt3es1RYiojyX0qI8%2BJWzkP1CG7aRQzjRnSduTIHtUpuQTa5jBEE4Y24Y%2Fj7EIj0Hs30EomqfyjZRsSaz7Ks%3D&product=jira), pasted into the story, JUDGE-INSTALL.md and DEVPOST.md. How it was made (the owner of the Forge developer account):
-1. Production 2.7.0 is already deployed and is the only install on the demo site (DONE.md, 21 Dec, 12:10 UTC). Don't redeploy unless the app code changes (`tools/prod-deploy.sh --deploy`). This pack's commit changes no app code.
+1. Production 2.7.0 is already deployed and is the only install on the demo site (STATUS.md, 21 Dec, 23:20 UTC). Don't redeploy unless the app code changes (`tools/prod-deploy.sh --deploy`). This pack's commit changes no app code.
 2. Open developer.atlassian.com › Developer console (`/console/myapps/`) › **Same Fault**.
 3. Left menu › **Distribution** › Distribution controls › **Edit**.
 4. Choose **Sharing**, not "Sharing within organization", because judges are outside the org. Fill in the app details: review records are kept in Jira issue properties and Forge storage, the only AI is Forge LLM, and nothing leaves Atlassian. Then **Save changes**.
@@ -194,7 +194,7 @@ Note: an app that has a licence in its manifest, or that was submitted to the Ma
 
 ## 6. Video
 
-**VIDEO: none yet.** There is no `submission/film/`. The story brief, script and shot list are ready in `submission/DEMO-SCRIPT.md` (about 2:50). Videos stay out of the public repo and off YouTube for now (coordinator, 21 Dec).
+**VIDEO: none yet.** The user records it from [SHOOT-SCRIPT.md](SHOOT-SCRIPT.md) (about 2:55), which also has the current YouTube title, description and disclosures. Use those over the older text below.
 
 For when it exists (Unlisted, not Private):
 - **TITLE:** `Same Fault · blame the operator again, Jira remembers`

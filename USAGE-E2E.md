@@ -1,6 +1,8 @@
 # Same Fault: end-to-end usage
 
-This guide covers everything Same Fault does, from install to reset, with what each screen shows and each action does. It is written from the project's docs, the proof logs in `submission/proof/` and the production install on the demo site (app version 2.7.0, 21 December 2026).
+This guide covers everything Same Fault does, from install to reset, with what each screen shows and each action does. It is written from the project's docs, the proof logs in `submission/proof/` and the production install on the demo site.
+
+The ✅ marks come from runs on version 2.6.0 (21 December 2026). Version 2.7.0 has a new interface and the name Same Fault, and its screens are still being re-checked on production; the MCP tool list and `list-scars-needing-attention` already have been.
 
 **How to read the marks:**
 - **✅ Verified:** run on the production install, in the real browser or through the MCP server, with matching `forge logs`.

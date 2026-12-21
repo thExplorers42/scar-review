@@ -1,7 +1,13 @@
 # STATUS: supplier-quality (Same Fault on JSM)
 
 **Phase:** DONE (see `DONE.md`). The final review's P0 and P1 items are fixed. Only the human steps remain.
-**Updated:** 2026-12-21 12:10 UTC, account yog. The **production** build (app version 2.6.0) is the only install on the demo site.
+**Updated:** 2026-12-21 12:10 UTC, account yog. The **production** build (now 2.7.0) is the only install on the demo site.
+
+## UI upgrade and rename (21 Dec 2026, 23:20 UTC)
+- Production **2.7.0** is live: the name Same Fault, the new panel, the SCAR list under Queues, setup tabs and the tour. 77 unit tests pass.
+- **Not yet checked in the live site:** the new screens, the journey on them, and the Rovo agent under its new name. The run is queued for the shared browser.
+- The site still holds the old "(demo)" records until that run resets it. The sections below describe version 2.6.0.
+- Film: `submission/SHOOT-SCRIPT.md` with props in `submission/shoot-props/`.
 
 ## Done for the final review (REVIEW-FINAL.md)
 - **P0 #1, AI quota:**

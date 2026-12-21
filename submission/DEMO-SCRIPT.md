@@ -1,5 +1,7 @@
 # Demo film: story brief, script and shot list
 
+> To film, use [SHOOT-SCRIPT.md](SHOOT-SCRIPT.md). This earlier version is kept for its story notes.
+
 Target length: about 2:50. Built with the story-first method: a person in a moment, why today's way fails them, one reframing insight, real proof, one example from start to finish, and a human payoff. Everything shown is the real product on the demo site; the disclosures at the end go in the YouTube description and the Devpost text, never in the film.
 
 ## Story brief
