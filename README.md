@@ -36,6 +36,8 @@ Category: **Apps for Specialized Industries** (manufacturing; medical devices). 
 
 ## Try it (judges)
 
+Complete end-to-end usage (install, MCP switch, every screen and action, Rovo prompts, MCP tools, triggers, reset, limits and troubleshooting, with what was verified on production): [USAGE-E2E.md](USAGE-E2E.md). The short judge path is [submission/JUDGE-INSTALL.md](submission/JUDGE-INSTALL.md).
+
 1. **Install** with the install link in the submission. Choose your site; the app needs Jira and Jira Service Management.
 2. **Set up:** open Jira settings (gear) → **Apps** → **SCAR review** in the left menu.
    1. Choose a service project and click **Set up**. This adds the request type "Supplier corrective action (SCAR)".

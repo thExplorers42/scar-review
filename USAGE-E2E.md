@@ -1,0 +1,181 @@
+# SCAR review: end-to-end usage
+
+This guide covers everything SCAR review does, from install to reset, with what each screen shows and each action does. It is written from the project's docs, the proof logs in `submission/proof/` and the production install on the demo site (app version 2.6.0, 21 December 2026).
+
+**How to read the marks:**
+- **✅ Verified:** run on the production install, in the real browser or through the MCP server, with matching `forge logs`.
+- **⚠️ Not verified:** built and unit-tested, but not run end to end on production.
+
+For a shorter, judge-only path, see [`submission/JUDGE-INSTALL.md`](submission/JUDGE-INSTALL.md).
+
+---
+
+## 1. What you need
+
+- A Jira Cloud site with **Jira Service Management**, where you are a Jira admin.
+- **Rovo turned on**, for the agent. A Forge demo site has it; Cloud developer sites don't.
+- For MCP only: an **organisation admin**, to switch on the app's MCP tools.
+
+## 2. Install ✅
+
+1. Open the install link from the submission and choose your site.
+2. Approve the permissions. The app:
+   - reads and writes Jira work items and JSM requests;
+   - creates one request type and the demo customers;
+   - keeps its review records in Forge storage.
+
+   It sends no data outside Atlassian. Its only AI is Forge LLM. The production build has no web triggers and no external egress, and Forge reports it **eligible for Runs on Atlassian**.
+
+## 3. Switch on the MCP tools (optional) ✅
+
+MCP tools are off by default on every site, and **a reinstall switches them off again**. An organisation admin switches them on:
+
+**admin.atlassian.com** → **Apps** → **Sites** → your site → **Connected apps** → **SCAR review** → **View app details** → **Expose tools to MCP-compatible apps** → **Enable**.
+
+(On the demo site this was done with `apps/tools/mcp-enable "SCAR review"`.)
+
+## 4. Setup page
+
+**Jira settings** (gear) → **Apps** → **SCAR review**.
+
+| Section | What you do | What happens |
+|---|---|---|
+| **1. Service project** ✅ | Choose a service project, click **Set up** | The app adds the request type **Supplier corrective action (SCAR)** and shows "Requests of type Supplier corrective action (SCAR) in *your project* are reviewed." |
+| **2. Options** ⚠️ | Review options for the project | The settings are saved for the app. Not walked through on production. |
+| **3. Queues** ⚠️ | Queue suggestions | The `scar` issue property is indexed for JQL, so queues can filter on SCAR states. Not walked through on production. |
+| **4. Demo data (optional)** ✅ | **Add demo data**. If your profile hides your email from apps, type it first. | About 1 minute. Adds:<br>• three fictional suppliers, each with one contact (plus-addresses of your email, so JSM mail reaches only you)<br>• three SCARs imported as supplier history: two Calder SCARs closed, and Brightwater's resin change with its watch over, at **Close as effective?**<br>• three open SCARs: **Kestrel** (Ready to decide), **Brightwater** (Rest promised) and **Calder**, the golden one, waiting for the supplier<br>The seeded replies are reviewed from stored results, at **no AI cost** (`submission/proof/demo-seed-logs.txt`). |
+| **4. Demo data** → **Remove demo data** ✅ | Confirm the warning | Deletes only the project's requests labelled `demo-data`. Then **Add demo data** works again. |
+| **5. Rovo** | Information | Points to the **SCAR reviewer** agent in Rovo chat. |
+
+Every demo supplier name ends in "(demo)" and every demo request has the label `demo-data`. The golden SCAR also has `demo-golden`.
+
+## 5. The SCAR panel (issue sidebar)
+
+The panel **SCAR review** shows in the right sidebar of SCARs in the configured project only. ✅ It is absent on other projects' issues (display condition `entityPropertyExists: scar`). When collapsed, it shows the current status as a lozenge.
+
+### States you will see
+
+| Status | Meaning | Actions in the panel |
+|---|---|---|
+| **Waiting for supplier** | The SCAR is waiting for the supplier's reply | **Add a reply received elsewhere** |
+| **Reviewing reply** | A review is running (usually 10–40 s) | The note clears when the review ends ✅ |
+| **N questions to send** | The reply is incomplete | Tick or untick questions, edit the draft, **Send to supplier** → **Send** |
+| **Rest promised** | Containment is in; the full 8D is promised by a date | Wait. The panel shows what is still to come. |
+| **Ready to decide** | Every 8D step is covered | **Accept response** |
+| **Watching, N days left** | Accepted; the repeat watch is running (90 days) | Nothing needed |
+| **Repeat found** | A new SCAR for the same supplier and part arrived during the watch | **Reopen and send** ⚠️, **Not the same problem** ⚠️ |
+| **Close as effective?** | The watch ended with no repeat | **Close as effective** ⚠️ (the state is verified; the click was not run on production) |
+| **Closed** | The SCAR is closed as effective | None |
+
+### Actions
+
+| Action | What it does | Verified |
+|---|---|---|
+| **Add a reply received elsewhere** | Paste a supplier reply that came by phone, another mailbox or a meeting. The app adds it as an internal comment and reviews it. | ✅ |
+| **Fill in the demo supplier's reply** | Inside the paste dialog, **on the golden demo SCAR only**. Round 1 fills Calder's forwarded email. Round 2 fills the updated 8D and attaches its 3 documents (PFMEA, control plan, work instruction). The text is dated today. | ✅ |
+| **Send to supplier** → **Send** | Posts the ticked questions as a public comment in your name. JSM emails them to the contact. The request moves to **Waiting for customer**. | ✅ |
+| **Accept response** → **Accept and start watch** | Sends the acceptance note and starts the 90-day watch | ✅ |
+| **Reopen and send** | On **Repeat found**: reopens the SCAR and sends the drafted message to the supplier | ⚠️ |
+| **Not the same problem** | On **Repeat found**: dismisses the repeat | ⚠️ |
+| **Close as effective** | On **Close as effective?**: closes the SCAR | ⚠️ |
+| **Review again** / **Try again** | Re-runs a review, for example after the AI usage limit | ⚠️ |
+| Part number edit ("Part number saved.") | Corrects the part number the app read from the problem statement | ⚠️ |
+
+### What a review shows ✅
+- **The headline first.** For example "Not complete yet. Check the 9 questions and send them to Dana Whitfield."
+- **A repeat warning.** For example "**Operator error for the third time**": this reply's root cause sits next to every earlier SCAR that gave the same cause, each quoted with its key, its date and "closed as effective, then the part failed again".
+- **An answered repeat.** When a new process fix answers the repeat, the panel says "Repeat of SQE-n, error-proofed this time" and quotes the fix. It is not asked again.
+- **Findings by 8D step,** each quoting the supplier's own sentence and linking the published rule behind it.
+- **Questions to send (n of n),** with a draft message you can edit.
+- **A checklist of 8D steps** (✓ when covered), the attachments the reply mentions, and what was promised and by when.
+
+Quotes that are not word-for-word in the supplier's text are dropped before anything is shown. That was 0 dropped in every production run.
+
+## 6. The golden journey (about 5 minutes) ✅
+
+1. Search the project for `labels = demo-golden`: "Seal gap on sterile barrier pouch, part 317036, lot L26-1042". Open the **SCAR review** panel (**Waiting for supplier**).
+2. Click **Add a reply received elsewhere** → **Fill in the demo supplier's reply** → **Add and review**.
+3. After about 15–40 s, the panel shows **9 questions to send** and "Operator error for the third time".
+4. Click **Send to supplier** → **Send**. The request moves to **Waiting for customer**, round 2.
+5. Fill the second reply the same way. The 3 documents are attached, and the panel shows **Ready to decide** with "error-proofed this time".
+6. Click **Accept response** → **Accept and start watch**. The panel shows **Watching, 90 days left**.
+7. **Repeat, on Kestrel:**
+   - Accept the Kestrel SCAR.
+   - Raise a new SCAR on behalf of **Priya Natarajan** with the part in the summary, for example "Weld defects again on forceps jaw, part KP-3005-J, lot K27-0102".
+   - Kestrel then shows **Repeat found** (day 1 of 90), and Calder stays at **Watching**.
+
+## 7. Triggers and background work
+
+| Trigger | When | What it does | Verified |
+|---|---|---|---|
+| `avi:jira:commented:issue` (`ignoreSelf`) | A comment lands on a SCAR | A customer comment (supplier email reply or portal reply), or a supplier email forwarded by the engineer, queues a review. | ✅ for a forwarded email added as a comment: review queued, then 9 questions in about 11 s (`submission/proof/auto-review-logs.txt`). ⚠️ for a reply from a real supplier mailbox or a portal login, which wasn't used. Both arrive as the same comment event. |
+| `avi:jira:created:issue` (`ignoreSelf`) | A request is created | Reads the problem statement (supplier, part, lot), and checks watched SCARs for a repeat of the same supplier and part. | ✅ for the Kestrel repeat. |
+| Queue `scar-review` (300 s timeout) | Each review and the demo seed | Runs reviews outside triggers and resolvers | ✅ |
+| `scheduledTrigger` daily | Once a day | Ends watches that ran their 90 days (they move to **Close as effective?**) and flags promised dates that have passed. | ⚠️ Production has no fast-forward. The watch-ended state on the demo is seeded, so the daily run itself was not observed. |
+
+Because of `ignoreSelf`, the triggers never see the app's own comments or transitions. So every app-made path starts its own review directly: the seeding, the paste and fill dialog, **Review again** and **Treat as SCAR**. Nothing waits for a trigger.
+
+## 8. Rovo agent: SCAR reviewer
+
+Open **Rovo chat** (top bar) and choose **SCAR reviewer**. The agent only reads; sending, accepting and closing stay in the panel.
+
+| Prompt | Tool it uses | Verified |
+|---|---|---|
+| "Which SCARs need my attention?" | `list-scars-needing-attention` | ✅ It listed the repeat SCAR and the SCAR to close as effective. |
+| "Has Calder Packaging given the same root cause before?" | `get-supplier-history` | ✅ "Human Error (2 repeats)", with both quotes, and noted the later interlock fix. |
+| "What is missing from the supplier's reply on this request?" (on a SCAR) | `get-scar-review` | ✅ It listed Brightwater's missing items and promised date. |
+| "Check an 8D reply that I paste here" + text | `check-8d-text` | ⚠️ Not asked in Rovo chat; the same tool was verified through MCP. |
+
+Proof: `submission/proof/rovo-logs.txt`, with 3 actions `ok`, `"via":"jira"`.
+
+## 9. MCP tools ✅
+
+The endpoint is `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`. It uses OAuth with your Atlassian account, and the tools read Jira as you (`api.asUser()`).
+
+```bash
+claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02
+# then /mcp to sign in
+```
+
+| Tool | Returns |
+|---|---|
+| `list-scars-needing-attention` | Open SCARs, most urgent first, each with the reason |
+| `get-scar-review` | One SCAR's latest review: findings with quotes, questions, what is still to come, the draft |
+| `get-supplier-history` | A supplier's root causes and fixes in their words, grouped by category (`rootCausesByCategory`), with repeats and training-only fixes |
+| `check-8d-text` | A check of pasted 8D text. It saves nothing and cannot see attachments or history. |
+
+All four were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method.
+
+Example prompt: "Summarise Calder Packaging's SCAR history for our quarterly supplier review."
+
+## 10. Reset ✅
+Setup page → **4. Demo data** → **Remove demo data** → confirm, then **Add demo data**.
+- A reset costs no AI.
+- Delete any request you raised yourself, such as the Kestrel repeat, by hand: it has no `demo-data` label.
+- Ticket keys change after a reset.
+
+## 11. Limits
+
+- **Forge LLM quota:**
+  - Apps that aren't paid Marketplace apps get **$1 of AI per hour**, shared by every site and environment that has the app. It resets on the UTC hour.
+  - That is about 30 reviews; a review costs about $0.03 with Claude Sonnet 5.5.
+  - Demo data uses none, and the golden journey uses 2.
+  - No developer setting lifts the cap.
+- **Request type fields:** request types created by an app have only a Summary field. To let suppliers raise SCARs on the portal with details, add Description and Attachment in Project settings → Request types.
+- **No time fast-forward** in production. Watches run on real days.
+- **MCP switch:** off after every reinstall.
+- **Rovo** must be on for the agent.
+- **One configured project.** The panel appears only on SCARs there.
+- **Decisions stay with the engineer.** The app never accepts, rejects or sends anything without the engineer's click in the panel, and nothing a model writes is sent to a supplier: questions come from fixed templates filled with quotes.
+
+## 12. Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| "The review didn't finish" with the AI usage limit | The hourly Forge LLM quota is used up. Wait for the next UTC hour, then click **Review again** ⚠️. |
+| The panel doesn't appear | By design, it shows only on SCARs in the configured project. Check **1. Service project** on the setup page. |
+| **Fill in the demo supplier's reply** is missing | It appears only on the golden demo SCAR (`labels = demo-golden`), in rounds 1 and 2. |
+| A supplier's reply wasn't reviewed | Only customer comments and supplier emails forwarded by the engineer start a review. An agent's own comment doesn't. Use **Add a reply received elsewhere**. |
+| MCP client sees no tools | The org admin switch is off: see section 3. A reinstall switches it off. |
+| **Add demo data** asks for an email | Your profile hides your email from apps. Type it, so the demo contacts are plus-addresses of it. |
+| A supplier can't add a description or files on the portal | Add the fields to the request type, as in section 11. |
