@@ -3,7 +3,7 @@
 import api, { route } from '@forge/api';
 import { textToAdf, IMPORT_HEADER, DEMO_REPLY_HEADER } from './text';
 import { addComment, addLabels, attachFile, transitionTo } from './jira';
-import { SUPPLIERS, IMPORTED, LIVE, describe, dayText } from './demo';
+import { SUPPLIERS, IMPORTED, LIVE, describe, dayText, storedReview } from './demo';
 import { getSettings, patchScar, saveSettings } from './store';
 import { intake, runReview } from './scar';
 
@@ -66,7 +66,7 @@ export async function seedRecords(suppliers) {
   const created = [];
   const progress = async (step) => saveSettings({ demo: { ...(await getSettings()).demo, status: 'running', step, created: [...created], at: new Date().toISOString() } });
 
-  for (const item of IMPORTED) {
+  for (const [i, item] of IMPORTED.entries()) {
     const s = suppliers[item.supplier];
     await progress(`Importing ${item.summary.split(',')[0]}`);
     const c = await req(false, route`/rest/api/3/issue`, 'POST', {
@@ -76,9 +76,16 @@ export async function seedRecords(suppliers) {
     const key = c.json.key;
     await addComment(key, `${IMPORT_HEADER} (received ${addDays(item.raisedOn, 9)}):\n${item.reply}`, { internal: true });
     await patchScar(key, { imported: true, state: 'reviewing', supplierOrgId: s.orgId, supplierName: s.name, contactName: s.contact, contactAccountId: s.accountId, part: item.part, lot: item.lot, raisedOn: item.raisedOn, raisedAt: `${item.raisedOn}T09:00:00.000Z`, round: 1, checklistSentAt: null });
-    await runReview(key, { reason: 'imported history', force: true });
-    await patchScar(key, { state: 'closed', acceptedAt: `${item.acceptedOn}T12:00:00.000Z`, watchDays: item.watchDays, watchUntil: addDays(item.acceptedOn, item.watchDays), closedAt: `${item.closedOn}T12:00:00.000Z` });
-    await transitionTo(key, ['Resolved', 'Closed', 'Done']).catch((e) => console.warn('transition failed', key, e.message));
+    await runReview(key, { reason: 'imported history', force: true, stored: storedReview(`imported-${i}`) });
+    const watchUntil = addDays(item.acceptedOn, item.watchDays);
+    if (item.watchEnded) {
+      // Accepted, watched with no repeat, waiting for the engineer to close it as effective.
+      await patchScar(key, { state: 'watch_ended', acceptedAt: `${item.acceptedOn}T12:00:00.000Z`, watchDays: item.watchDays, watchUntil, watchEndedAt: `${watchUntil}T06:00:00.000Z` });
+      await transitionTo(key, ['Pending']).catch((e) => console.warn('transition failed', key, e.message));
+    } else {
+      await patchScar(key, { state: 'closed', acceptedAt: `${item.acceptedOn}T12:00:00.000Z`, watchDays: item.watchDays, watchUntil, closedAt: `${item.closedOn}T12:00:00.000Z` });
+      await transitionTo(key, ['Resolved', 'Closed', 'Done']).catch((e) => console.warn('transition failed', key, e.message));
+    }
     created.push(key);
   }
 
@@ -101,7 +108,7 @@ export async function seedRecords(suppliers) {
       for (const a of item.attachments ? item.attachments(day) : []) {
         await attachFile(key, a.filename, a.content, a.type).catch((e) => console.warn('demo attachment failed', key, e.message));
       }
-      await runReview(key, { reason: 'demo setup', force: true });
+      await runReview(key, { reason: 'demo setup', force: true, stored: storedReview(`live-${item.supplier}`, now) });
     }
     created.push(key);
   }

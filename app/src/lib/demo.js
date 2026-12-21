@@ -2,6 +2,8 @@
 // public FDA recall records (openFDA, CC0). Supplier replies are written for the demo after common patterns
 // described by practitioners (see research/voices-and-rules.md). Everything carries the label `demo-data`.
 
+import { STORED } from './demo-reviews';
+
 export const DEMO_LABELS = ['demo-data'];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -13,6 +15,18 @@ export const dayText = (offset = 0, now = Date.now()) => {
   const d = new Date(now + offset * 86400000);
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
+
+/**
+ * The stored extraction for a seeded demo reply (`imported-0..2`, `live-kestrel`, `live-brightwater`), with its dates
+ * filled in for the seeding day. Seeding reviews these without calling the model.
+ */
+export function storedReview(id, now = Date.now()) {
+  const t = STORED[id];
+  if (!t) return null;
+  const iso = (o) => new Date(now + o * 86400000).toISOString().slice(0, 10);
+  const json = JSON.stringify(t).replace(/\{\{(d|dm|iso):(-?\d+)\}\}/g, (_, k, o) => (k === 'd' ? dayText(+o, now) : k === 'dm' ? dayText(+o, now).replace(/ \d{4}$/, '') : iso(+o)));
+  return { data: JSON.parse(json), model: 'stored demo review (the app\'s own extraction, captured 21 Dec 2026)' };
+}
 
 const footer = (source) => `\n\n${source ? `Scenario adapted from FDA recall ${source} (openFDA, CC0). ` : 'Fictional demo scenario. '}Companies and people are fictional.`;
 
@@ -52,7 +66,8 @@ Corrective action: the setter has been retrained and a reminder was posted at th
     supplier: 'brightwater',
     summary: 'Resin composition change without notice on catheter tubing, part 2271-RES, lot B26-114',
     problem: 'FTIR at incoming inspection showed an additive peak on tubing lot B26-114 that does not match the approved resin. The resin sub-supplier appears to have changed without notice.',
-    raisedOn: '2026-05-06', acceptedOn: '2026-06-01', closedOn: '2026-08-30', watchDays: 90, part: '2271-RES', lot: 'B26-114', source: 'Z-0699-2019',
+    // Accepted and watched with no repeat, but not closed yet: the demo's "Close as effective?" example.
+    raisedOn: '2026-05-06', acceptedOn: '2026-06-01', closedOn: null, watchEnded: true, watchDays: 90, part: '2271-RES', lot: 'B26-114', source: 'Z-0699-2019',
     reply: `Containment: we stopped shipments on 7 May. All 2271-RES stock was put on hold at our site (4 lots), in transit (1 lot, recalled to our warehouse) and at your site (lot B26-114, replaced). FTIR on every held lot found 2 lots made with the new resin; both were scrapped. Lot B26-131 is the first lot made only with approved resin and tested by FTIR.
 
 Root cause (occurrence): our purchasing team switched to a second resin source during a shortage. Our change procedure did not treat a sub-supplier change as a notifiable change, so no notice was sent. Confirmed by comparing FTIR spectra of retained samples from both resin sources.

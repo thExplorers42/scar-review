@@ -43,7 +43,8 @@ const PANEL_CASES = {
 
 async function dev(body) {
   const url = fs.readFileSync(path.join(ROOT, 'tools/.devtools-url'), 'utf8').trim();
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const devKey = fs.readFileSync(path.join(ROOT, 'tools/.devtools-key'), 'utf8').trim();
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Devtools-Key': devKey }, body: JSON.stringify(body) });
   const out = await res.json();
   if (out?.error) throw new Error(`${body.op}: ${out.error}`);
   return out;

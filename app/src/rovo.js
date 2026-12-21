@@ -220,9 +220,10 @@ export const getSupplierHistory = action('get-supplier-history', async (payload,
       summary: i.fields.summary,
       part: s.part || '',
       status: i.fields.status?.name,
-      outcome: s.repeat?.key ? `accepted, then came back in ${s.repeat.key}` : s.state === 'closed' ? 'closed as effective' : ['watching', 'watch_ended'].includes(s.state) ? 'accepted, being watched' : 'open',
+      outcome: s.repeat?.key ? `accepted, then came back in ${s.repeat.key}` : s.state === 'closed' ? 'closed as effective' : s.state === 'watch_ended' ? 'accepted, no repeat during the watch' : s.state === 'watching' ? 'accepted, being watched' : 'open',
       rootCauses: (d.rootCauses || []).map((c) => ({ category: c.category, quote: c.quote })),
       fixes: (d.actions || []).map((a) => ({ type: a.type, quote: a.quote })),
+      repeatAnswered: s.repeatAnswered ? 'This reply answered the earlier repeat with a process change none of the earlier fixes made.' : undefined,
       url: linkTo(base, i.key),
     };
   });
@@ -235,12 +236,16 @@ export const getSupplierHistory = action('get-supplier-history', async (payload,
   // Patterns an engineer raises in a supplier review: the same cause again, training as the fix, repeats.
   const causeCounts = {};
   for (const sc of scars) for (const c of new Set(sc.rootCauses.map((x) => x.category))) causeCounts[c] = (causeCounts[c] || 0) + 1;
+  // Grouped here, by the category on each quote, so an answer never files a quote under the wrong cause.
+  const byCategory = {};
+  for (const sc of scars) for (const c of sc.rootCauses) (byCategory[c.category] = byCategory[c.category] || []).push({ key: sc.key, quote: c.quote });
   const trainingOnly = scars.filter((sc) => sc.fixes.length && sc.fixes.every((f) => ['training', 'reminder_awareness'].includes(f.type))).map((sc) => sc.key);
   return {
     supplier: orgName,
     scarCount: scars.length,
     openCount: scars.filter((sc) => sc.outcome === 'open').length,
     rootCauseCounts: causeCounts,
+    rootCausesByCategory: byCategory,
     fixedByTrainingOnly: trainingOnly,
     acceptedButFailedAgain: scars.filter((sc) => sc.samePartFailedAgainIn || sc.outcome.startsWith('accepted, then came back')).map((sc) => sc.key),
     scars,

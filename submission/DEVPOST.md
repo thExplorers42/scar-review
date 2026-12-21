@@ -2,15 +2,29 @@
 
 Paste these fields into the Devpost form. Items marked *(human)* are filled in at submission time.
 
-Devpost does not render Mermaid. Where a diagram appears below, insert the matching PNG from `submission/diagrams/` (`user-flow.png`, `architecture.png`, `lifecycle.png`) with the editor's image button. Add the first two to the image gallery too.
+Devpost does not render Mermaid. Where a diagram appears below, insert the matching PNG from `submission/diagrams/` (`user-flow.png`, `architecture.png`, `lifecycle.png`) with the editor's image button. The image gallery is listed below.
 
 - **Project name:** SCAR review
 - **Tagline:** Supplier 8D replies, checked the moment they land in Jira Service Management. Every gap quoted in the supplier's own words, and a repeated root cause caught.
 - **Category:** Apps for Specialized Industries (manufacturing: medical-device makers and their suppliers)
-- **Bonus prizes:** Best Agents; Best app with Atlassian MCP
+- **Bonus prizes:** Best app with Atlassian MCP (lead), and Best Agents (write-ups for both below)
 - **Video:** *(human: YouTube link)*
 - **Install link:** *(human: the distribution link)*
 - **Repository:** *(human: link, if published)*
+
+## Image gallery (upload in this order, with these captions)
+
+All screenshots are from the production install on the shared demo site, 21 December 2026.
+
+| # | File (`submission/gallery/`) | Caption |
+|---|---|---|
+| 0 | `00-user-flow.png` | How a SCAR moves: the supplier replies, the app reviews the reply in the request, the engineer sends the questions or accepts, and a repeat during the watch brings the SCAR back. |
+| 1 | `01-review-operator-error-third-time.png` | The supplier blames the operator for the third time. The panel says so first and drafts 9 questions from the gaps. |
+| 2 | `02-repeat-quoted-side-by-side.png` | The repeat in the supplier's own words: this reply next to the two earlier SCARs that gave the same cause. |
+| 3 | `03-ready-to-decide.png` | Round 2: a temperature interlock answers the repeat, every 8D step is covered, and the engineer can accept. |
+| 4 | `04-accepted-watching.png` | Accepted: the app watches the part for 90 days. |
+| 5 | `05-rovo-scar-reviewer.png` | The SCAR reviewer agent in Rovo chat groups a supplier's root causes exactly as its tool returns them, with quotes and SCAR keys. |
+| 6 | `06-kestrel-repeat-found.png` | A new SCAR for the same part during the watch: the accepted SCAR shows Repeat found, with a draft to the supplier. |
 
 ---
 
@@ -28,6 +42,8 @@ But each 8D arrives on its own. The supplier's earlier answers sit in a SCAR log
 At a medical-device maker, the regulator checks this exact loop. Since FDA's new device quality rule (QMSR) took effect on 2 Feb 2026, corrective action (ISO 13485 clause 8.5.2) has been the 2nd most-cited finding in FDA device inspections: 122 of 1,540 citations up to 7 Dec 2026. Supplier monitoring (clause 7.4.1) is 4th. A supplier fix that is accepted but doesn't hold is a finding waiting to happen.
 
 Jira Service Management already has what the back-and-forth needs: an email channel and a portal for the supplier, customers and organisations, statuses and SLAs. What it can't do is read the reply. So we built that missing piece, and nothing else.
+
+**How it differs from 8D and CAPA tools.** Most 8D software is a form for the supplier to fill in, or a quality-system record the customer files afterwards. SCAR review works on the customer's side at the moment a reply arrives in JSM, whatever its form (email, portal or a forwarded message). It checks the reply against published 8D rules and the supplier's own history, quotes only sentences the supplier actually wrote, and is benchmarked against FDA's written reasons in 39 real warning letters.
 
 ## What it does
 
@@ -52,10 +68,10 @@ flowchart TB
 
 SCAR review is a Forge app for JSM. Suppliers keep replying by email or in the portal, and engineers keep working in the request.
 
-- **It reviews every supplier reply when it lands.** Replies by email, on the portal, or forwarded or pasted by the engineer are all reviewed. Within seconds, the request's sidebar panel goes from "Reviewing reply" to "9 questions to send", "Rest promised" or "Ready to decide".
+- **It reviews every supplier reply when it lands.** Replies by email, on the portal, or forwarded or pasted by the engineer are all reviewed. Within seconds, the request's sidebar panel goes from "Reviewing reply" to "9 questions to send", "Rest promised" or "Ready to decide". On production, a forwarded supplier email added as a comment started a review by itself and finished in 11 seconds (`submission/proof/auto-review-logs.txt`). Replies from a real supplier mailbox or the portal arrive as the same kind of comment, but we haven't tested them with a real mailbox.
 - **It quotes the supplier.** Every finding shows the supplier's own sentence next to the question it raises. For example, "Containment doesn't cover all stock" quotes "in our warehouse (2,400 pcs)" and asks about parts in transit and parts already at the customer. Code checks every quote word for word against the reply, so the panel never shows a sentence the supplier didn't write.
 - **It remembers the supplier.** Each reply is compared with the same supplier's earlier SCARs. If the supplier gave the same root cause or the same fix before, the panel says so and puts every answer side by side: "Operator error for the third time", quoting this reply and the two earlier ones, each marked "closed as effective, then the part failed again".
-- **It drafts questions, not verdicts.** The engineer unticks what they don't want, edits the draft, and clicks **Send to supplier**. The questions are posted as a public comment in the engineer's name, JSM emails them, and the request moves to Waiting for customer. Nothing reaches the supplier without that click.
+- **It drafts questions, not verdicts.** The engineer unticks what they don't want, edits the draft, and clicks **Send to supplier**. The questions are posted as a public comment in the engineer's name, JSM emails them, and the request moves to Waiting for customer. Apart from the optional 8D checklist sent when a SCAR is raised, nothing reaches the supplier without that click.
 - **It follows the conversation.** Round 2 is checked against the questions sent in round 1, so an unanswered question is raised again. Promised items ("full 8D by 30 June") are tracked as promised rather than missing, and a promise without a date is flagged.
 - **It watches the fix.** Accepting a reply starts a repeat watch, 90 days by default. A new SCAR for the same supplier and part during the watch turns the accepted one into **Repeat found**, with **Reopen and send** or **Not the same problem**. If the watch ends quietly, the panel suggests **Close as effective**.
 - **It works in Jira's own tools.** The review state is an indexed issue property, so `scarState = "needs_more"` works in JSM queues, filters and dashboards. The supplier is the reporter's JSM organisation.
@@ -134,10 +150,10 @@ flowchart TB
 
 **JSM does the rest:** the email channel, the portal, customers and organisations, public and internal comments, Waiting for customer and Waiting for support, and SLAs. The app moves a request's status only when the engineer acts.
 
-**Tested, not just demoed.** 49 unit tests cover the rules, the quote check and the drafts. The evaluation runs real cases through the deployed pipeline (the same model, prompt, quote check and rules as the panel):
+**Tested, not just demoed.** 68 unit tests cover the rules, the quote check and the drafts. The evaluation runs real cases through the deployed pipeline (the same model, prompt, quote check and rules as the panel):
 - **18 varied replies**, with expected results written before each case's first run: a formal 8D, a terse email, non-native English, promises with and without dates, follow-up rounds, repeats from history, missing attachments, and a prompt-injection attempt. **18 of 18 are fully right** on build 4.22.0: 31 of 31 expected questions asked, and no unexpected ones.
 - **39 real FDA warning-letter cases**, where FDA quotes a firm's corrective-action response and says why it falls short. The reviewer raised **52 of FDA's 56 in-scope gaps (93%)**, or 54 (96%) counting items it listed as promised, with 0 invented quotes.
-- **0 invented quotes** in either set. Median model time is 8.1 s.
+- **0 invented quotes** in either set. Median model time is 8.1 s on the varied set and 5.6 s on the FDA set.
 
 The lifecycle lives in the issue property and the JSM workflow:
 
@@ -169,6 +185,28 @@ stateDiagram-v2
   closed --> [*]
 ```
 
+## Bonus: Best app with Atlassian MCP
+
+The `rovo:mcp` module exposes the same four tools through the Atlassian MCP server, so an engineer's own AI assistant can use the SCAR memory outside Jira. The best moment for it is the **quarterly supplier review**. The engineer asks their assistant to "summarise Calder Packaging's SCAR history for our quarterly review". The assistant calls `get-supplier-history` and `list-scars-needing-attention` and returns:
+- each root cause in the supplier's words, with dates;
+- which fixes were training only;
+- which accepted fixes failed again;
+- what is still open.
+
+Without it, that evidence sits in old SCARs that someone has to remember to search.
+
+The MCP server signs a person in with OAuth, and the tools read Jira as that person (`api.asUser()`), so they return only the requests that person can see.
+
+`app.rovo` gives the tools a tag (`scar`) and keywords (`8d`, `supplier-quality`, `corrective-action`) for discovery. The open **`SKILL.md`** (`app/skills/supplier-8d-review/SKILL.md`, MIT) tells any MCP-capable agent:
+- which tool to call for which question, and how to read each result;
+- to quote the supplier exactly and put repeats first;
+- that `check-8d-text` cannot see attachments or history, so a SCAR in Jira gets the full review;
+- to leave every decision to the engineer in the panel.
+
+**Judges:** MCP tools are off by default on each site. An organisation admin turns them on at admin.atlassian.com → Apps → Sites → your site → Connected apps → SCAR review → View app details → **Expose tools to MCP-compatible apps** → Enable. The endpoint is `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
+
+*(Proof: `submission/proof/mcp-logs.txt`, a real MCP client's calls and the matching `forge logs` lines.)*
+
 ## Bonus: Best Agents
 
 The **SCAR reviewer** (`rovo:agent`) is the engineer's memory of every supplier. It has four reusable `action` modules that other agents can use as tools:
@@ -191,34 +229,12 @@ The agent's **`rovo:skill`**, *supplier-8d-review*, holds the method. It tells t
 
 *(Proof: `submission/proof/rovo-logs.txt`, the agent's answers and the `forge logs` lines of each action call.)*
 
-## Bonus: Best app with Atlassian MCP
-
-The `rovo:mcp` module exposes the same four tools through the Atlassian MCP server, so an engineer's own AI assistant can use the SCAR memory outside Jira. The best moment for it is the **quarterly supplier review**. The engineer asks their assistant to "summarise Calder Packaging's SCAR history for our quarterly review". The assistant calls `get-supplier-history` and `list-scars-needing-attention` and returns:
-- each root cause in the supplier's words, with dates;
-- which fixes were training only;
-- which accepted fixes failed again;
-- what is still open.
-
-That evidence used to take an afternoon in the SCAR log.
-
-The MCP server signs a person in with OAuth, and the tools read Jira as that person (`api.asUser()`), so they return only the requests that person can see.
-
-`app.rovo` gives the tools a tag (`scar`) and keywords (`8d`, `supplier-quality`, `corrective-action`) for discovery. The open **`SKILL.md`** (`app/skills/supplier-8d-review/SKILL.md`, MIT) tells any MCP-capable agent:
-- which tool to call for which question, and how to read each result;
-- to quote the supplier exactly and put repeats first;
-- that `check-8d-text` cannot see attachments or history, so a SCAR in Jira gets the full review;
-- to leave every decision to the engineer in the panel.
-
-**Judges:** MCP tools are off by default on each site. An organisation admin turns them on at admin.atlassian.com → Apps → Sites → your site → Connected apps → SCAR review → View app details → **Expose tools to MCP-compatible apps** → Enable. The endpoint is `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
-
-*(Proof: `submission/proof/mcp-logs.txt`, a real MCP client's calls and the matching `forge logs` lines.)*
-
 ## Challenges we ran into
 
 - **Trusting a model's reading of an 8D.** A reviewer that invents a quote is worse than none. We split the work: the model only extracts, with a verbatim quote for every item, then code drops any quote that isn't in the text and fixed rules decide. The questions come from templates, which also makes prompt injection pointless.
 - **History is subtle.** A supplier that adds an interlock and also keeps retraining has answered "what will change this time?". Our own evaluation case caught us still asking it. The fix: an earlier "same fix" match is dropped when the reply adds a process change (error-proofing, or a process, design or supplier change) that the earlier SCAR didn't have.
 - **Follow-up rounds.** A good second reply answers the questions, not the whole 8D again. So each review reads every supplier reply so far together with the questions already sent, and promised items with a date count as promised, not missing.
-- **Forge LLM's quota for unpaid apps** is about $1 an hour. Our evaluation runs are paced by the clock hour, and the demo data costs about five reviews.
+- **Forge LLM's quota for apps that aren't paid Marketplace apps** is $1 an hour, shared by every site that has the app installed. So the demo data is seeded from stored reviews: the app's own extractions, captured once, still run through the quote check and the rules. A judge's run then costs only the golden journey's 2 live reviews, about $0.03 each. Our evaluation runs are paced by the clock hour.
 - **JSM details found on a live site:**
   - Request types created by an app have only a Summary field. Adding Description and Attachment is one manual step, documented for teams whose suppliers raise SCARs on the portal.
   - Issue panels show on every project unless limited. Ours shows only on SCARs, through a display condition on the indexed property.

@@ -60,7 +60,7 @@ The supplier's reply lands by email. Before the SQE has opened it, the request a
 >
 > [Send these questions] [Edit] [Accept anyway]
 
-They read it, change one word and click Send. That takes thirty seconds instead of a morning.
+They read it, change one word and click Send.
 
 Ninety days after they accept a reply, the case asks: *"No repeat from this supplier on this part in 90 days. Close as effective?"* They click once.
 

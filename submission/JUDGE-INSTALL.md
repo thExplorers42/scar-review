@@ -21,7 +21,7 @@ About 10 minutes, plus about 1 minute of waiting for AI reviews.
 
    In about a minute it adds:
    - three fictional suppliers, one contact each;
-   - three closed SCARs, imported as supplier history;
+   - three SCARs imported as supplier history: two closed, and one (Brightwater's resin change) whose watch ended with no repeat, at **Close as effective?**;
    - three open SCARs: Kestrel (**Ready to decide**), Brightwater (**Rest promised**) and Calder, the golden one, waiting for the supplier's reply.
 
    Supplier names end in "(demo)" and every demo request has the label `demo-data`.
@@ -38,11 +38,11 @@ About 10 minutes, plus about 1 minute of waiting for AI reviews.
 4. **Send the questions.** Untick any you don't want and edit the draft if you like. Then click **Send to supplier** → **Send**. The questions appear as a public comment in your name, JSM emails them to the demo contact (your plus-address), and the request moves to **Waiting for customer**.
 5. **The supplier's second reply.** Add it the same way as step 2: **Add a reply received elsewhere** → **Fill in the demo supplier's reply** → **Add and review**. For this round the fill also attaches the three documents the reply mentions (PFMEA, control plan and work instruction). After the review the panel shows **Ready to decide**, with every 8D step covered.
 6. **Accept.** Click **Accept response**, keep or edit the note to the supplier, then click **Accept and start watch**. The status shows **Watching, 90 days left**.
-7. **A repeat (optional).** Raise a new request of type **Supplier corrective action (SCAR)** on behalf of **Dana Whitfield**, with the part number in the summary. For example: "Seal gap again on pouch part 317036, lot L26-1101". Open the accepted SCAR again: it shows **Repeat found**, with **Reopen and send** and **Not the same problem**.
+7. **A repeat (optional, on Kestrel).** Open the **Kestrel** SCAR ("Weld defects on forceps jaw sub-assembly…", **Ready to decide**), click **Accept response** → **Accept and start watch**. Then raise a new request of type **Supplier corrective action (SCAR)** on behalf of **Priya Natarajan**, with the part number in the summary, for example "Weld defects again on forceps jaw, part KP-3005-J, lot K27-0102". Open the Kestrel SCAR again: it shows **Repeat found**, with **Reopen and send** and **Not the same problem**. Calder stays at **Watching**, because its interlock fix is the point of the story.
 
 To start over, open the setup page → **4. Demo data** → **Remove demo data**. It deletes only the project's requests labelled `demo-data`. Then click **Add demo data** again.
 
-The other demo SCARs show the other states. **Kestrel** is ready to accept. **Brightwater** has containment now and the full 8D promised by a date.
+The other demo SCARs show the other states. **Kestrel** is ready to accept. **Brightwater** has containment now and the full 8D promised by a date. Brightwater's **resin change** SCAR from the history has finished its watch: click **Close as effective** to end the lifecycle.
 
 ## 4. Rovo agent (2 minutes)
 
@@ -71,6 +71,6 @@ The other demo SCARs show the other states. **Kestrel** is ready to accept. **Br
 
 ## If something looks off
 
-- **"The review didn't finish" with the AI usage limit:** Forge LLM allows unpaid apps about $1 of AI per clock hour, roughly 24 reviews. Wait for the next hour, then click **Review again**.
+- **"The review didn't finish" with the AI usage limit:** Forge LLM allows apps that are not paid Marketplace apps $1 of AI per hour, shared by every site that has the app installed: about 30 reviews. Demo data uses none; the golden journey uses 2. Wait for the next hour (it resets on the UTC hour), then click **Review again**.
 - **A supplier can't add a description or files on the portal:** request types created by an app have only a Summary field. Add Description and Attachment in Project settings → Request types → Supplier corrective action (SCAR). Engineers raising SCARs on a supplier's behalf don't need this.
 - **The panel doesn't appear on a work item:** by design, it shows only on SCARs in the configured project.

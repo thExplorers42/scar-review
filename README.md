@@ -28,7 +28,7 @@ SCAR review is a Forge app that adds a thin layer to Jira Service Management (JS
 - **It reviews each supplier reply when it arrives** (by email, in the portal, or forwarded or pasted by the engineer) and checks it against the 8D steps.
 - **It quotes the supplier.** Every finding shows the supplier's own sentence, and code checks each quote word for word against the reply.
 - **It remembers.** It compares the reply with the same supplier's earlier SCARs and says when a root cause or a fix comes back: "Operator error for the third time", with every earlier answer quoted next to this one.
-- **It drafts questions, not verdicts.** The engineer edits, drops or sends them. Nothing reaches the supplier without the engineer's click.
+- **It drafts questions, not verdicts.** The engineer edits, drops or sends them. Apart from the optional 8D checklist sent when a SCAR is raised, nothing reaches the supplier without the engineer's click.
 - **It watches the fix.** Accepting a reply starts a repeat watch (90 days by default). A new SCAR for the same supplier and part during the watch flags a repeat; when the watch ends quietly, the engineer closes the SCAR as effective.
 - **It works from Rovo and MCP.** The "SCAR reviewer" Rovo agent and any MCP client can list the SCARs that need attention, explain a review, show a supplier's history or check pasted 8D text.
 
@@ -39,13 +39,13 @@ Category: **Apps for Specialized Industries** (manufacturing; medical devices). 
 1. **Install** with the install link in the submission. Choose your site; the app needs Jira and Jira Service Management.
 2. **Set up:** open Jira settings (gear) → **Apps** → **SCAR review** in the left menu.
    1. Choose a service project and click **Set up**. This adds the request type "Supplier corrective action (SCAR)".
-   2. Optional, recommended: in **4. Demo data**, click **Add demo data**. In about a minute it adds three fictional suppliers (one contact each, using plus-addresses of your own email), three closed SCARs as supplier history, and three open SCARs.
+   2. Optional, recommended: in **4. Demo data**, click **Add demo data**. In about a minute it adds three fictional suppliers (one contact each, using plus-addresses of your own email), three SCARs as supplier history (one waiting to be closed as effective), and three open SCARs.
 3. **Open the golden SCAR:** in the service project, open "Seal gap on sterile barrier pouch, part 317036, lot L26-1042" (label `demo-golden`). In the right sidebar, open **SCAR review**.
 4. **Add the supplier's reply:** click **Add a reply received elsewhere**, then **Fill in the demo supplier's reply** (shown only on the demo SCAR), then **Add and review**. It writes Calder's first reply, a supplier email forwarded by the engineer, dated today. After about 15 seconds the panel shows 9 questions, led by "Operator error for the third time", with the supplier's sentence next to their answers in the two earlier SCARs that the demo data imported as history.
    - In real use the supplier just replies to JSM's email, or the engineer forwards the supplier's email to the request; the app reviews it the same way.
 5. **Send** the questions (you can untick any). JSM emails them to the supplier contact, which is your own plus-address.
 6. **Round 2:** add the supplier's next reply the same way. It names the process weakness, error-proofs the sealer and answers every question; the fill also attaches the three documents the reply mentions. The panel then shows **Ready to decide**.
-7. **Accept** to start the repeat watch. Then raise a new SCAR on behalf of Dana Whitfield with the part number in the summary (for example "Seal gap again on pouch part 317036, lot L26-1101"): the accepted SCAR shows **Repeat found**.
+7. **Accept** to start the repeat watch: the panel shows **Watching, 90 days left**. To see a repeat, use Kestrel: accept the Kestrel SCAR (**Ready to decide**), then raise a new SCAR on behalf of Priya Natarajan with the part number in the summary (for example "Weld defects again on forceps jaw, part KP-3005-J, lot K27-0102"). The Kestrel SCAR shows **Repeat found**.
 8. **Ask Rovo:** open Rovo chat, choose **SCAR reviewer**, and ask "Which SCARs need my attention?" or "Has Calder Packaging given the same root cause before?"
    - To start over: **4. Demo data** → **Remove demo data** deletes only the project's requests labelled `demo-data`; then click **Add demo data** again.
 9. **MCP (optional):** an organisation admin turns on MCP tools for the app: admin.atlassian.com → Apps → Sites → your site → Connected apps → SCAR review → View app details → **Expose tools to MCP-compatible apps** → Enable. Then connect an MCP client to the Atlassian MCP server and ask "Which supplier corrective action requests need me today?"
@@ -156,7 +156,7 @@ Measured on the deployed pipeline (the same model, prompt, quote check and rules
 | **18 varied replies**, expected results written before each case's first run: a formal 8D, a terse email, non-native English, promises with and without dates, follow-up rounds, repeats from history, attachments mentioned but missing, a prompt-injection attempt | **18 of 18 fully right** (verdict, every question and every promised item). 31 of 31 expected questions asked, no unexpected ones. Build 4.22.0, 21 Dec 2026 |
 | **39 real FDA warning-letter cases**: FDA quotes a firm's corrective-action response and writes why it falls short | The reviewer raised **52 of FDA's 56 in-scope gaps (93%)**, and 54 (96%) counting items it listed as promised. Current build, 0 quotes dropped |
 | Quotes the model returned that were not in the supplier's text | 0 in both sets (code drops any that aren't found word for word) |
-| Model time per review | median 8.1 s, longest 28.6 s |
+| Model time per review | median 8.1 s on the varied set (longest 28.6 s), 5.6 s on the FDA set (longest 10.8 s) |
 
 How to read these numbers:
 - We wrote the varied cases ourselves, so they are a regression check, not an independent benchmark. Each earlier run found real misses that we then fixed: questions about effectiveness data promised "per lot", a complete 8D in non-native English judged incomplete when the model returned a malformed list (now repaired or retried), and a "retraining again" question still asked after the supplier added an interlock.
@@ -188,9 +188,9 @@ forge install -e development --site <your-site>.atlassian.net --product jira
 node test/run.mjs     # rule, quote-check and draft tests, no network
 ```
 
-- Production: `tools/prod-deploy.sh --deploy` deploys the same code without the development web trigger, then `forge install -e production ...`. The submission's install link is the production build.
-
-- `eval/run.py` runs the evaluation sets through the deployed pipeline (development only; it uses a development web trigger that the production build doesn't include). `eval/score.py` writes `eval/REPORT.md`.
+- `app/manifest.yml` is the production manifest: no web triggers. `tools/prod-deploy.sh --deploy` checks that, lints, and deploys it to production; then `forge install -e production ...`. The submission's install link is the production build.
+- `tools/dev-deploy.sh` deploys a development build that adds one web trigger for the evaluation and test scripts. It sets a random `DEVTOOLS_KEY` for development only, and `src/dev.js` refuses any call without that key.
+- `eval/run.py` runs the evaluation sets through that development trigger (`tools/dev`). `eval/score.py` writes `eval/REPORT.md`.
 - `tools/ui-preview/` renders the panel's UI Kit tree locally with Atlaskit for screenshots; `tools/browser/` drives a signed-in browser for checks on a real site.
 - Decisions and their reasons: [DECISIONS.md](DECISIONS.md). User research: [USER.md](USER.md). Rule sources: `research/voices-and-rules.md`.
 

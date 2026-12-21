@@ -1,4 +1,6 @@
-// DEVELOPMENT ONLY web trigger for driving and inspecting the backend from the CLI. Removed before submission.
+// DEVELOPMENT ONLY web trigger for driving and inspecting the backend from the CLI (tools/dev, eval/run.py).
+// Not in app/manifest.yml or the production build: tools/dev-deploy.sh adds it for a development deploy only,
+// and every call must carry the X-Devtools-Key header matching the DEVTOOLS_KEY variable set for development.
 import { kvs } from '@forge/kvs';
 import { getScar, getSettings, saveSettings, getReview, patchScar } from './lib/store';
 import { intake, runReview, supplierReplies } from './lib/scar';
@@ -9,7 +11,16 @@ import api, { route } from '@forge/api';
 
 const ok = (body) => ({ statusCode: 200, headers: { 'Content-Type': ['application/json'] }, body: JSON.stringify(body) });
 
+/** True when the caller sent the development key. Without DEVTOOLS_KEY set, nothing is allowed. */
+function authorised(request) {
+  const expected = process.env.DEVTOOLS_KEY;
+  if (!expected) return false;
+  const name = Object.keys(request.headers || {}).find((h) => h.toLowerCase() === 'x-devtools-key');
+  return Boolean(name) && request.headers[name]?.[0] === expected;
+}
+
 export async function devtools(request) {
+  if (!authorised(request)) return { statusCode: 403, headers: { 'Content-Type': ['text/plain'] }, body: 'forbidden' };
   let input = {};
   try { input = JSON.parse(request.body || '{}'); } catch { return ok({ error: 'bad json' }); }
   const { op, key } = input;

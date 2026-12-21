@@ -70,9 +70,6 @@ modules:
     - key: daily-watch-trigger
       function: daily-watch
       interval: day
-  webtrigger:
-    - key: devtools-trigger
-      function: devtools
   rovo:agent:
     - key: scar-reviewer
       name: SCAR reviewer
@@ -188,8 +185,6 @@ modules:
       timeoutSeconds: 300
     - key: daily-watch
       handler: index.dailyWatch
-    - key: devtools
-      handler: index.devtools
     - key: rovo-list-scars
       handler: index.listScarsNeedingAttention
     - key: rovo-get-review

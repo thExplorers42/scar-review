@@ -101,5 +101,5 @@ Triggers and the queue act as the app. The panel's buttons post as the engineer.
 
 ## Builds
 
-- **Development** adds one web trigger (`devtools-trigger`) used by the evaluation scripts and to fast-forward a repeat watch for the demo film.
-- **Production** removes it, so the app has no web triggers and no external egress.
+- **Production** is `app/manifest.yml` as it is in the repo: no web triggers and no external egress.
+- **Development** (`tools/dev-deploy.sh`) adds one web trigger (`devtools-trigger`) for the evaluation scripts. Calls need a key set only for the development environment.

@@ -1,0 +1,12 @@
+# Automatic review proof: PRODUCTION install, 2026-12-21 11:25 UTC
+# A supplier reply arriving as a comment starts a review on its own, with no click in the panel.
+# What was done: the engineer's account added a comment to the golden SCAR SQE-43 through the JSM REST API
+# (POST /rest/servicedeskapi/request/SQE-43/comment, internal), containing Calder's email forwarded by the engineer
+# ("---------- Forwarded message ---------" with From/Date/Subject headers). The app's comment trigger found the
+# forwarded supplier email, queued a review and finished it in about 11 s: 9 questions, 0 dropped quotes.
+# Not tested here: a reply sent from a real supplier mailbox or typed by the customer in the portal. Both arrive as
+# comments on the request, the same event, but no real mailbox or customer login was used.
+
+INFO    2026-12-21T11:25:41.432Z 27bdd0fc-efaf-4014-8412-8bd5d6bfea49 review queued {"issueKey":"SQE-43","commentId":"85553","source":"forwarded email"}
+INFO    2026-12-21T11:25:52.516Z 22bea08a-be80-4813-9281-8239d54daeb3 review done {"issueKey":"SQE-43","seq":1,"verdict":"needs_more","asked":9,"dropped":0,"llmMs":9487,"totalMs":10252,"model":"claude-sonnet-5-5","usage":{"input_tokens":5757,"output_tokens":1931,"total_tokens":7688}}
+INFO    2026-12-21T11:25:52.517Z 22bea08a-be80-4813-9281-8239d54daeb3 consumer ok review SQE-43 10802ms

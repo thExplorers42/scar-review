@@ -11,7 +11,7 @@ const lib = path.join(root, 'app', 'src', 'lib');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'scar-rescore-'));
 for (const f of fs.readdirSync(lib)) {
   let src = fs.readFileSync(path.join(lib, f), 'utf8');
-  src = src.replace(/from '\.\/([a-z]+)'/g, "from './$1.mjs'").replace(/from '@forge\/(llm|kvs|api)'/g, "from './stub.mjs'");
+  src = src.replace(/from '\.\/([a-z-]+)'/g, "from './$1.mjs'").replace(/from '@forge\/(llm|kvs|api)'/g, "from './stub.mjs'");
   fs.writeFileSync(path.join(tmp, f.replace(/\.js$/, '.mjs')), src);
 }
 fs.writeFileSync(path.join(tmp, 'stub.mjs'), 'export const chat = async () => { throw new Error("no llm"); }; export const kvs = {}; export const route = () => ""; export default {};');

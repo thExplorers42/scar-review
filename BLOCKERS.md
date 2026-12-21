@@ -6,6 +6,11 @@ Nothing blocks the build. These steps need a person (a signed-in browser, a mail
 1. **Rovo chat run of the "SCAR reviewer" agent:** done in the shared signed-in browser (`tools/browser/rovo-ask.sh`). Transcript and matching `forge logs -e production` lines: `submission/proof/rovo-logs.txt`; screenshot: `submission/gallery/05-rovo-scar-reviewer.png`.
 2. **MCP tools enabled and called:** switched on with `apps/tools/mcp-enable "SCAR review"`; all four tools called through `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02` with OAuth. Transcript and logs: `submission/proof/mcp-logs.txt`. A reinstall turns the switch off again: rerun `mcp-enable` after any reinstall. Judges need the same enable step; it is in `submission/JUDGE-INSTALL.md`.
 
+## Forge LLM quota (no human setting can lift it)
+- Forge LLM gives an app that isn't a paid Marketplace app **$1.00 of usage per hour, shared by all its environments and installations**. It resets on the UTC hour. Only production installs of a paid Marketplace app with an active licence are exempt (`docs/platform/forge/runtime-reference/forge-llms-api-pricing.md`). There is no billing setting in the developer account that raises it; adding a payment method doesn't change the hourly quota.
+- What the app does about it: demo data is seeded from stored reviews (no AI calls). A judge's golden journey costs 2 reviews, about $0.03 each with Sonnet 5.5 ($2 / $10 per million input / output tokens), so roughly 15 judges per hour fit under the cap instead of about 4. When the cap is hit, the panel says so and offers **Review again** after the hour.
+- Human option, only if wanted: don't run evaluations or bulk tests on this app during judging, because they spend the same quota.
+
 ## For the demo video
 3. **Read the SQE project's email address:** SQE project → Settings → Email requests. There is no public API for it; I checked the REST API, and the admin UI is bot-gated.
 4. **Supplier replies by real email:**

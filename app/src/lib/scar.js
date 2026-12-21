@@ -191,7 +191,7 @@ const digestOf = (data) => ({
  * Runs one review over every supplier reply so far. Writes the full record to KVS and the summary to the
  * issue property. Returns the summary.
  */
-export async function runReview(issueKey, { reason = 'reply', force = false } = {}) {
+export async function runReview(issueKey, { reason = 'reply', force = false, stored = null } = {}) {
   const t0 = Date.now();
   const settings = await getSettings();
   const issue = await getIssue(issueKey);
@@ -212,7 +212,11 @@ export async function runReview(issueKey, { reason = 'reply', force = false } = 
   const supplierText = replies.map((r) => r.text).join('\n\n');
   const problem = adfToText(f.description);
 
-  const llm = await extract({ scar: { key: issueKey, summary: f.summary, problem: clip(problem, 6000) }, replies, previousQuestions, history });
+  // Demo seeding passes a stored extraction (see demo-reviews.js), so it costs no AI calls; the quote check and the
+  // rules below still run on it exactly as on a live one.
+  const llm = stored
+    ? { data: stored.data, model: stored.model, usage: null, ms: 0, raw: null }
+    : await extract({ scar: { key: issueKey, summary: f.summary, problem: clip(problem, 6000) }, replies, previousQuestions, history });
   const { data, dropped } = verifyQuotes(llm.data, supplierText, historyText(history), history.map((h) => h.key));
   const attachments = (f.attachment || []).map((a) => ({ filename: a.filename, created: a.created, mimeType: a.mimeType }));
   const result = applyRules(data, { attachments, firstReplyAt: replies[0].created, previousQuestions, history });
@@ -260,12 +264,14 @@ export async function runReview(issueKey, { reason = 'reply', force = false } = 
     lastReplyOn: new Date(replies[replies.length - 1].created).toISOString().slice(0, 10),
     acknowledged: result.verdict === 'acknowledged',
     digest: digestOf(data),
+    // The supplier answered an earlier repeat with a new kind of process fix (H1 resolved): history tools say so.
+    repeatAnswered: result.findings.some((x) => x.rule === 'H1' && x.resolved) || null,
     // Earliest date the supplier promised the rest by (indexed as scarPromisedBy for queues and Rovo).
     promisedBy: (data.promised || []).map((p) => p.date).filter(Boolean).sort()[0] || null,
     reviewingSince: null,
     error: null,
   });
-  console.log('review done', JSON.stringify({ issueKey, seq, verdict: result.verdict, asked: result.counts.asked, dropped: dropped.length, llmMs: llm.ms, totalMs: record.totalMs, model: REVIEW_MODEL, usage: llm.usage }));
+  console.log('review done', JSON.stringify({ issueKey, seq, verdict: result.verdict, asked: result.counts.asked, dropped: dropped.length, llmMs: llm.ms, totalMs: record.totalMs, model: stored ? 'stored demo review' : REVIEW_MODEL, usage: llm.usage }));
   return scar;
 }
 

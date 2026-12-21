@@ -1,0 +1,12 @@
+# Demo data seeded from stored reviews: PRODUCTION install, 2026-12-21 12:05 UTC (app version 2.6.0)
+# Setup page -> 4. Demo data -> Remove demo data, then Add demo data (tools/browser/flow-remove-demo.sh, flow-setup.sh ... demo).
+# Each seeded reply is reviewed from the app's own stored extraction (src/lib/demo-reviews.js): llmMs 0, usage null, no Forge LLM cost.
+# The quote check and the rules still run on the reply text. The seed job calls intake and runReview itself, so ignoreSelf triggers are not involved.
+# Result: SQE-45, SQE-46 closed history; SQE-47 watch ended (Close as effective?); SQE-48 Kestrel ready; SQE-49 Brightwater rest promised; SQE-50 golden, waiting for the supplier.
+
+INFO    2026-12-21T12:05:22.956Z 3b7b5195-e119-48ec-aa45-f2bf1b8c30cb review done {"issueKey":"SQE-45","seq":1,"verdict":"needs_more","asked":6,"dropped":0,"llmMs":0,"totalMs":691,"model":"stored demo review","usage":null}
+INFO    2026-12-21T12:05:27.007Z 3b7b5195-e119-48ec-aa45-f2bf1b8c30cb review done {"issueKey":"SQE-46","seq":1,"verdict":"needs_more","asked":7,"dropped":0,"llmMs":0,"totalMs":901,"model":"stored demo review","usage":null}
+INFO    2026-12-21T12:05:31.265Z 3b7b5195-e119-48ec-aa45-f2bf1b8c30cb review done {"issueKey":"SQE-47","seq":1,"verdict":"ready","asked":0,"dropped":0,"llmMs":0,"totalMs":755,"model":"stored demo review","usage":null}
+INFO    2026-12-21T12:05:39.206Z 3b7b5195-e119-48ec-aa45-f2bf1b8c30cb review done {"issueKey":"SQE-48","seq":1,"verdict":"ready","asked":0,"dropped":0,"llmMs":0,"totalMs":756,"model":"stored demo review","usage":null}
+INFO    2026-12-21T12:05:44.859Z 3b7b5195-e119-48ec-aa45-f2bf1b8c30cb review done {"issueKey":"SQE-49","seq":1,"verdict":"waiting_for_rest","asked":0,"dropped":0,"llmMs":0,"totalMs":716,"model":"stored demo review","usage":null}
+INFO    2026-12-21T12:05:49.140Z 3b7b5195-e119-48ec-aa45-f2bf1b8c30cb consumer ok seed undefined 29570ms

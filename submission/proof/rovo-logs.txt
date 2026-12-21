@@ -1,11 +1,12 @@
-# Rovo chat proof: SCAR reviewer agent, PRODUCTION install, 2026-12-21 10:25-10:28 UTC
-# Asked in Rovo chat (top bar) on SQE-29, through tools/browser/rovo-ask.sh in the real browser. Screenshots: gallery.
-# Demo data: fictional suppliers ("(demo)"), label demo-data.
+# Rovo chat proof: SCAR reviewer agent, PRODUCTION install, 2026-12-21 11:50-11:58 UTC (after the demo reset)
+# Asked in Rovo chat (top bar) on SQE-42, through tools/browser/rovo-ask.sh in the real browser. Screenshot: submission/gallery/05-rovo-scar-reviewer.png.
+# State: Calder's golden SCAR SQE-43 accepted after its interlock fix (Watching); Kestrel SQE-41 accepted, then repeat SQE-44 raised (Repeat found);
+# Brightwater's history SCAR SQE-40 at Close as effective?. Demo data: fictional suppliers ("(demo)"), label demo-data.
 
 ## Matching production logs (tools/fx forge logs -e production): the agent's actions
-INFO    2026-12-21T10:27:15.382Z e20644ab-8a89-4898-94c3-86fc14f779db action list-scars-needing-attention: ok {"ms":341,"via":"jira"}
-INFO    2026-12-21T10:27:30.413Z 06d0f631-1623-48b1-8426-aedb503a323e action get-supplier-history: ok {"ms":644,"via":"jira"}
-INFO    2026-12-21T10:27:46.919Z 838c87f4-b48b-4ade-8002-0acb08308bf2 action get-scar-review: ok {"ms":301,"via":"jira"}
+INFO    2026-12-21T11:56:47.267Z 70607f14-c987-4ca4-9ac7-7b34147a7572 action list-scars-needing-attention: ok {"ms":914,"via":"jira"}
+INFO    2026-12-21T11:57:03.303Z e1da6a2f-072b-493e-b577-8ecd8c013e70 action get-supplier-history: ok {"ms":972,"via":"jira"}
+INFO    2026-12-21T11:57:20.084Z 04f91f55-b885-4d92-817e-c782003bd032 action get-scar-review: ok {"ms":936,"via":"jira"}
 
 ## Transcript (page text of the chat panel)
 open: clicked
@@ -24,18 +25,16 @@ Sent by user
 Which SCARs need my attention?
 
 Referencing
-SQE-29: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
+SQE-42: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
 Sent by Rovo
 
-Two SCARs need your attention now, starting with a recurring problem.
+These two SCARs need your attention now:
 
-SQE-30: Seal gap on sterile barrier pouch, part 317036, lot L26-1042Pending
-: Seal gap on sterile barrier pouch (Calder Packaging)
-The problem came back during the effectiveness watch. A new SCAR (SQE-31) was raised for the same part; decide whether to reopen this one.
+SQE-41: Weld defects on forceps jaw sub-assembly, part KP-3005-J, lot K26-0907Pending
+: The problem came back during the effectiveness watch: decide whether to reopen it with the supplier. (New SCAR SQE-44 for the same part).
 
-SQE-28: Weld defects on forceps jaw sub-assembly, part KP-3005-J, lot K26-0907Waiting for support
-: Weld defects on forceps jaw sub-assembly (Kestrel Precision)
-The reply covers every 8D step. Check the review and accept the response in the SCAR review panel.
+SQE-40: Resin composition change without notice on catheter tubing, part 2271-RES, lot B26-114Pending
+: The effectiveness watch ended with no repeat: close it as effective.
 
 
 
@@ -43,11 +42,11 @@ The reply covers every 8D step. Check the review and accept the response in the 
 
 
 
-What should I do about SQE-30?
+What happened with SQE-41?
 
-How do I review SQE-28?
+Should SQE-44 be reopened?
 
-Are there any other SCARs pending?
+Can you summarize SQE-40 status?
 == Q2: Has Calder Packaging given the same root cause before?
 type: typed
 send: sent
@@ -59,22 +58,15 @@ Has Calder Packaging given the same root cause before?
 
 Sent by Rovo
 
-Yes, Calder Packaging has repeatedly cited human error and process discipline as root causes for sealing issues on this part.
+Yes, Calder Packaging has given "human error" as a root cause twice before for the same part.
 
-Human Error (Repeated):
+Human Error (2 repeats):
 
-SQE-30: "...the warm-up and recipe checks depend on the operator remembering them"
+SQE-39: "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch."
 
-SQE-26: "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch."
+SQE-38: "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size."
 
-SQE-25: "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size."
-
-Outcome: Problems have returned three times after being "accepted" or "closed as effective" (SQE-30, SQE-26, SQE-25).
-
-Fixes: Previous fixes relied heavily on training (SQE-26, SQE-25), though SQE-30 introduced error-proofing like a "temperature interlock" and "barcode" recipe selection.
-
-The latest failure (SQE-31) occurred despite these recent error-proofing measures. You can view the full history here: SQE-30: Seal gap on sterile barrier pouch, part 317036, lot L26-1042Pending
-.
+Note: Both earlier SCARs were fixed by training only and the problem failed again. In the latest SCAR (SQE-43), the supplier changed the process by adding a temperature interlock and barcode recipe selection.
 
 
 
@@ -82,11 +74,11 @@ The latest failure (SQE-31) occurred despite these recent error-proofing measure
 
 
 
-What changed in SQE-31?
+Which SCAR needs reopening now?
 
-Should SQE-30 be reopened?
+What was Calder Packaging's latest fix?
 
-Show Calder's fix history.
+Show Calder Packaging's SCAR history.
 == Q3: What is missing from the supplier's reply on this request?
 type: typed
 send: sent
@@ -98,24 +90,24 @@ What is missing from the supplier's reply on this request?
 
 Sent by Rovo
 
-The supplier has only provided containment actions so far; the rest of the 8D steps are promised by 15 January 2027.
+Containment has been received, but the rest of the 8D steps are missing and promised by 15 Jan 2027.
 
-The following items are still to come for SQE-29: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
-:
+The following items are still to come (quoted as "We will send the full 8D report by 15 January 2027" in SQE-42: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
+):
 
-No root cause: "We will send the full 8D report by 15 January 2027."
+No root cause
 
-No escape cause: "We will send the full 8D report by 15 January 2027."
+No escape cause
 
-No permanent action: "We will send the full 8D report by 15 January 2027."
+No permanent action
 
-No effectiveness check: "We will send the full 8D report by 15 January 2027."
+No effectiveness check
 
-No document updates: "We will send the full 8D report by 15 January 2027."
+No document updates
 
-No check of similar parts: "We will send the full 8D report by 15 January 2027."
+No check of similar parts
 
-The supplier reports they have held stock, replaced the lot at the customer, and added 100% pressure testing as containment. You can manage this in the SQE-29: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
+You can manage these promises and the review in the "SCAR review" panel on the SQE-42: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
 .
 
 
@@ -124,8 +116,8 @@ The supplier reports they have held stock, replaced the lot at the customer, and
 
 
 
-Should I reopen SQE-30?
+When is the promised 8D due?
 
-What did Calder miss in SQE-31?
+What did they say exactly?
 
-Which SCAR needs review next?
+Should I reopen this SCAR?

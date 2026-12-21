@@ -10,7 +10,7 @@ const lib = path.join(here, '..', 'src', 'lib');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'scar-test-'));
 for (const f of fs.readdirSync(lib)) {
   let src = fs.readFileSync(path.join(lib, f), 'utf8');
-  src = src.replace(/from '\.\/([a-z]+)'/g, "from './$1.mjs'");
+  src = src.replace(/from '\.\/([a-z-]+)'/g, "from './$1.mjs'");
   src = src.replace(/from '@forge\/llm'/g, "from './stub-llm.mjs'").replace(/from '@forge\/kvs'/g, "from './stub-kvs.mjs'").replace(/from '@forge\/api'/g, "from './stub-api.mjs'");
   fs.writeFileSync(path.join(tmp, f.replace(/\.js$/, '.mjs')), src);
 }
@@ -174,6 +174,25 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
   ok(r2.includes('behind ABC-3, ABC-4 and this case') && r2.includes('validated on 15 January 2027'), 'golden round 2 names the real earlier keys and today');
   const all = [r1, r2, ...goldenDocuments(jan).map((f) => f.content), ...LIVE.map((s) => describe(s, jan) + (s.reply ? s.reply((o) => dayText(o, jan)) : '') + (s.attachments ? s.attachments((o) => dayText(o, jan)).map((a) => a.content).join('') : ''))].join('\n');
   ok(!/December 2026|2026 at|\$\{/.test(all.replace('31 December 2026', '')) && /by 9 February 2027/.test(all), 'no demo text keeps a fixed 2026 date; the promise stays ahead');
+}
+
+// Seeded demo reviews come from stored extractions: on any day, every quote is still found and each SCAR lands in its state.
+{
+  const { storedReview, IMPORTED, LIVE, dayText } = await imp('demo');
+  const jan = Date.UTC(2027, 0, 20, 9);
+  const at = new Date(jan).toISOString();
+  const check = (id, text, attachments, want) => {
+    const s = storedReview(id, jan);
+    const { data, dropped } = verifyQuotes(s.data, text, '', []);
+    const r = applyRules(data, { attachments, firstReplyAt: at, previousQuestions: [], history: [] });
+    ok(s && dropped.length === 0 && r.verdict === want && !JSON.stringify(s.data).includes('{{'), `stored demo review ${id}: ${want} (got ${r.verdict}, ${dropped.length} dropped)`);
+  };
+  IMPORTED.forEach((it, i) => check(`imported-${i}`, it.reply, [], i === 2 ? 'ready' : 'needs_more'));
+  const k = LIVE.find((x) => x.supplier === 'kestrel');
+  const b = LIVE.find((x) => x.supplier === 'brightwater');
+  const d = (o) => dayText(o, jan);
+  check('live-kestrel', k.reply(d), k.attachments(d).map((a) => ({ filename: a.filename, created: at, mimeType: a.type })), 'ready');
+  check('live-brightwater', b.reply(d), [], 'waiting_for_rest');
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });

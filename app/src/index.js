@@ -5,7 +5,6 @@ import { lozenge } from './lib/view';
 export { handler } from './resolvers';
 export { adminHandler } from './admin';
 export { onComment, onCreated, reviewConsumer, dailyWatch } from './backend';
-export { devtools } from './dev';
 
 /** jira:issueContext dynamic properties: the lozenge shown while the panel is collapsed. */
 export async function panelStatus(payload) {

@@ -126,7 +126,7 @@ const App = () => {
       <Box xcss={section}>
         <Stack space="space.150">
           <Heading size="small">4. Demo data (optional)</Heading>
-          <Text>Adds three fictional suppliers with one contact each, three closed SCARs imported as supplier history, and three open SCARs: one ready to accept, one with a full 8D still to come, and one waiting for the supplier’s reply. Contacts use plus-addresses of your own email address, so any notification goes only to you.</Text>
+          <Text>Adds three fictional suppliers with one contact each, three SCARs imported as supplier history (one has finished its watch and can be closed as effective), and three open SCARs: one ready to accept, one with a full 8D still to come, and one waiting for the supplier’s reply. Contacts use plus-addresses of your own email address, so any notification goes only to you.</Text>
           {demo?.status === 'done' && (
             <SectionMessage appearance="success"><Text>Demo data added: {(demo.created || []).join(', ')}.</Text></SectionMessage>
           )}
