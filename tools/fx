@@ -1,10 +1,15 @@
 #!/bin/bash
 # Run a forge CLI command in the app dir with credentials loaded; redact email and site from output.
-set -a; source /Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env; set +a
+# Credentials (FORGE_EMAIL, FORGE_API_TOKEN, FORGE_TEST_SITE) come from $SCAR_REVIEW_ENV, by default
+# codegeist-context/.env two folders above this repo (the original workspace layout).
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+set -a; source "${SCAR_REVIEW_ENV:-$HERE/../../../codegeist-context/.env}"; set +a
 export npm_config_cache=/tmp/npmcache-sq
-APP=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/app
+APP="$(cd "$HERE/../app" && pwd)"
 SITE="${FORGE_TEST_SITE#https://}"; SITE="${SITE%/}"; SITE_RE="${SITE//./\\.}"
-cd /Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context
+# The workspace pins Node with mise; without it, run the command directly.
+cd "$HERE/../../../codegeist-context" 2>/dev/null || cd "$APP"
+RUN=(); command -v mise >/dev/null && RUN=(mise exec --)
 # An argument written as @SITE@ becomes the test site's hostname (never typed into commands or logs).
 ARGS=(); for a in "$@"; do [ "$a" = "@SITE@" ] && ARGS+=("$SITE") || ARGS+=("$a"); done
-mise exec -- bash -c "cd '$APP' && $(printf '%q ' "${ARGS[@]}")" 2>&1 | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]+/<email>/g; s/${SITE_RE}/<site>/g"
+"${RUN[@]}" bash -c "cd '$APP' && $(printf '%q ' "${ARGS[@]}")" 2>&1 | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]+/<email>/g; s/${SITE_RE}/<site>/g"

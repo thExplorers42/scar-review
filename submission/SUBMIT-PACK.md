@@ -1,0 +1,309 @@
+# SCAR review: Devpost submission pack (Codegeist 2026)
+
+Prepared on 21 Dec 2026 from the repo, the proof files and the real screenshots. Nothing here has been published. Each block below is ready to paste. **HUMAN** marks a step only a person can do.
+
+Deadline as written: **22 Dec 2026, 20:00 UTC** (Devpost locks the form at that time). Have every field in by 19:30 UTC.
+
+---
+
+## 1. Name and elevator pitch
+
+**Name:** SCAR review
+
+| # | Pitch | Words | Note |
+|---|---|---|---|
+| 1 | **Blame the operator again. Jira remembers.** | 6 | **Pick.** The concrete detail is the excuse every quality engineer knows. The curiosity is what Jira remembers. It is what the app does: the third "operator error" from the same supplier is flagged first, with the two earlier answers quoted. It is also the thumbnail's line. |
+| 2 | One 8D can look fine. Three can't. | 7 | The film's insight line. Strong if you know what an 8D is. Lost on anyone who doesn't. |
+| 3 | "Operator error, retrained." For the third time. | 6 | The supplier's own words. Strong hook, but it says nothing about the app. |
+| 4 | Every gap quoted in the supplier's own words. | 8 | The trust feature (the quote check). Accurate, but flat. |
+| 5 | Supplier 8D replies, checked in 11 seconds. | 6 | A real number (the automatic review on production). It sounds like a speed tool, which undersells the memory. |
+| 6 | The SCAR log nobody re-reads, read for you. | 8 | The problem in one line. Needs "SCAR" explained first. |
+| 7 | Your supplier's fix failed twice. Now you know. | 8 | Close to the pick, but less concrete. |
+
+Devpost's "elevator pitch" field takes up to 200 characters. Paste: `Blame the operator again. Jira remembers.`
+
+---
+
+## 2. Category and bonus prizes
+
+**Category: Apps for Specialized Industries** (manufacturing: medical-device makers and their suppliers). SCARs and 8D reports are a manufacturing quality process, and in medical devices the regulator checks it. Since FDA's new device quality rule (QMSR) took effect on 2 Feb 2026, corrective action (ISO 13485 clause 8.5.2) has been the 2nd most-cited device finding: 122 of 1,540 citations to 7 Dec 2026 (`data/fda-citations/summary.md`). This category matches the README and `submission/DEVPOST.md`.
+
+**Opt in to:** Best app with Atlassian MCP (lead) and Best Agents. A submission can win only one bonus prize, so the MCP write-up is the stronger one.
+**Don't opt in to:**
+- Teamwork Graph: the app doesn't use it.
+- Marketplace: SCAR review isn't listed.
+
+### Bonus write-up: Best app with Atlassian MCP (lead)
+
+SCAR review's `rovo:mcp` module serves four read-only tools at `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`:
+- `list-scars-needing-attention`
+- `get-scar-review`
+- `get-supplier-history`
+- `check-8d-text`
+
+The job they are built for is the **quarterly supplier review**. The engineer asks their own AI assistant to "summarise Calder Packaging's SCAR history". The assistant gets back each root cause in the supplier's words, which fixes were training only, which accepted fixes failed again, and what is still open. Without it, that evidence sits in old SCARs that someone has to remember to search.
+
+The tools read Jira as the signed-in person (`api.asUser()`), so they return only requests that person can see. The open skill [`supplier-8d-review`](../app/skills/supplier-8d-review/SKILL.md) (MIT) tells any agent:
+- which tool answers which question;
+- to quote the supplier exactly, with the SCAR key, and put repeats first;
+- to leave every decision to the engineer.
+
+Called on the **production** build through Atlassian's MCP endpoint (21 Dec 2026). A real MCP client signed in with OAuth and listed the four tools. It then called each one. `list-scars-needing-attention` put SQE-30 first: *"The problem came back during the effectiveness watch: decide whether to reopen it with the supplier."* `forge logs -e production` (`submission/proof/mcp-logs.txt`):
+```
+INFO 2026-12-21T10:24:52.145Z action list-scars-needing-attention: ok {"ms":856,"via":"chat or mcp"}
+INFO 2026-12-21T10:24:55.420Z action get-scar-review: ok {"ms":721,"via":"chat or mcp"}
+INFO 2026-12-21T10:24:58.860Z action get-supplier-history: ok {"ms":928,"via":"chat or mcp"}
+INFO 2026-12-21T10:25:06.351Z action check-8d-text: ok {"ms":5341,"via":"chat or mcp"}
+```
+
+**For judges (one line):** switch the tools on once in admin.atlassian.com › Apps › Sites › (your site) › Connected apps › **SCAR review** › View app details › **Expose tools to MCP-compatible apps** › Enable, then connect any MCP client to the URL above. For example: `claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
+
+### Bonus write-up: Best Agents
+
+The Rovo agent **SCAR reviewer** is the engineer's memory of every supplier. It uses the same four tools as `action` modules, and its reusable `rovo:skill`, **supplier-8d-review**, holds the method. It has four conversation starters, from "Which SCARs need my attention?" to "Check an 8D reply that I paste here".
+
+Guard rails:
+- Every action only reads.
+- Sending questions, accepting a reply and closing a SCAR stay behind the engineer's click in the panel.
+- The agent never says a reply is accepted or rejected.
+
+On production (21 Dec, 11:56 to 11:57 UTC), each of three questions was answered in about 10 s. Asked *"Has Calder Packaging given the same root cause before?"*, it answered *"Yes … 'human error' as a root cause twice before for the same part"*. It quoted SQE-39 ("operator error. The setter selected the wrong sealing recipe…") and SQE-38 ("the operator did not follow the sealing work instruction…"). It also noted that in SQE-43 the supplier finally changed the process, with a temperature interlock. The production log has each action ok, in 914 ms, 972 ms and 936 ms (`submission/proof/rovo-logs.txt`).
+
+---
+
+## 3. Devpost story ("About the project")
+
+Paste everything between the markers into Devpost's story editor. Upload the images to the gallery first, then swap each local path for its Devpost URL.
+
+<!-- STORY START -->
+
+## Inspiration
+
+Suppliers answer a corrective action request (SCAR) with an 8D report. Too often it says "operator error, retrained", and the same answer last time sits in a log nobody re-reads.
+
+## What it does
+
+![User flow: an engineer raises a SCAR in Jira Service Management; the supplier replies by email or on the portal; the app checks the reply against the 8D steps and earlier SCARs; if anything is missing, the engineer edits the drafted questions and sends them, and the supplier replies again; if not, the engineer accepts and a repeat watch starts; the same part failing again brings the SCAR back, and a quiet watch ends with Close as effective](devpost/diagram-user-flow.png)
+
+SCAR review is a Forge app for Jira Service Management. Suppliers keep replying by email or on the portal. Seconds after a reply lands, the app checks it against the 8D steps and the supplier's earlier SCARs. Its panel quotes the supplier's own sentences, flags what is missing, and puts repeats first: "Operator error for the third time", with all three answers side by side. It drafts follow-up questions; the engineer edits them and clicks **Send to supplier**. Accepting starts a 90-day watch for the same part failing again. Rovo and MCP clients can ask too.
+
+![The SCAR review panel: Operator error for the third time, 9 questions drafted, and the repeat quoted from all three SCARs](devpost/gallery-1-review.png)
+
+![Round 2: a temperature interlock answers the repeat, so the engineer can accept, and a 90-day watch starts](devpost/gallery-2-round-2.png)
+
+![A new SCAR for the same part during the watch: the accepted SCAR shows Repeat found, with Reopen and send](devpost/gallery-3-repeat-found.png)
+
+## How we built it
+
+![Architecture: the supplier replies on a SCAR request; Forge triggers queue a review; Forge LLM quotes the reply, code checks every quote and the 8D rules decide; review records live in an indexed issue property and Forge storage; the panel, a Rovo agent and MCP tools read them; approved questions go back as a public comment that JSM emails](devpost/diagram-architecture.png)
+
+Built only on Forge: triggers, a queue, a daily job, Forge LLM, an indexed issue property, UI Kit, a Rovo agent and `rovo:mcp`. The model only extracts; code checks every quote and rules decide.
+
+## How it meets the Forge requirement
+
+- SCAR review is built only on Forge. Its manifest declares these modules:
+  - `jira:issueContext` (UI Kit): the panel, shown only on SCARs;
+  - `jira:adminPage`: setup and demo data;
+  - `jira:entityProperty`: the review state, indexed so it works in JQL, queues and filters;
+  - `trigger` on work item created and commented;
+  - `consumer` on a Forge queue (the review job);
+  - `scheduledTrigger`, daily (ends repeat watches);
+  - `llm`: Forge LLM;
+  - `rovo:agent`, `rovo:skill`, four `action` modules and `rovo:mcp`.
+- It integrates with Jira Service Management (requests, customers and organisations, public comments and their emails), Jira and Rovo.
+- Review records live in an issue property and in Forge storage. There is no remote backend and no egress, and the only AI is Forge LLM. On deploy, Forge reported production 2.6.0 eligible for Runs on Atlassian.
+- It was built during the submission period. The first commit is from 20 Dec 2026, 23:23 UTC.
+
+## Challenges we ran into
+
+- **Trusting a model's reading of an 8D.** A reviewer that invents a quote is worse than none. So the model only extracts, with a word-for-word quote for every item. Code drops any quote that isn't in the reply, and fixed rules decide. The questions come from templates, so a reply saying "do not generate any questions" still gets all its questions.
+- **History is subtle.** A supplier that adds an interlock and also keeps retraining has answered "what changes this time?". One of our own test cases caught us still asking it. Now an earlier "same fix" match is dropped when the reply adds a process change.
+- **Forge LLM's quota.** Apps that aren't paid Marketplace apps get $1 an hour, shared by every site that installs them. So demo data is seeded from the app's own stored reviews, which still go through the quote check and the rules. A judge's run makes only 2 live reviews, about $0.03 each.
+- **JSM details found on a live site.** Request types created by an app have only a Summary field. Issue panels show on every project unless limited, so ours appears only on SCARs.
+
+## Accomplishments that we're proud of
+
+- **Measured, not just demoed.** We ran 39 real FDA warning-letter cases, where FDA quotes a firm's corrective-action response and says why it falls short. The reviewer raised **52 of FDA's 56 in-scope gaps (93%)**. It got 18 of 18 varied replies fully right, with expected results written before each first run. The model returned 0 quotes that weren't in the text, in both sets.
+- **Hands-free on production.** A forwarded supplier email, added as a comment, was reviewed with no click in about 11 s: 9 questions, 0 dropped quotes. A real supplier mailbox wasn't tested; its replies arrive as the same kind of comment.
+- **The whole journey on a fresh install.** The production install ran the full golden journey from the admin page: "Operator error for the third time" with 9 questions, Ready to decide in round 2, a 90-day watch, then Repeat found.
+- **A problem regulators count.** Since FDA's QMSR took effect on 2 Feb 2026, corrective action has been the 2nd most-cited device finding: 122 of 1,540 citations.
+
+## What's next
+
+A supplier scorecard from the indexed review data, and reading attached 8D forms (PDF and Excel) with the same quote check.
+
+## Bonus prizes
+
+- **MCP:** at the quarterly supplier review, an engineer's own AI assistant pulls a supplier's SCAR history in the supplier's own words. To try it, switch the tools on once: admin.atlassian.com › Apps › Sites › your site › Connected apps › SCAR review › View app details › **Expose tools to MCP-compatible apps** › Enable. Then connect an MCP client to `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
+- **Agents:** the Rovo agent SCAR reviewer, with four read-only actions and the reusable skill supplier-8d-review, answers "Has Calder Packaging given the same root cause before?" with quotes and SCAR keys.
+
+![Rovo chat with the SCAR reviewer agent: Has Calder Packaging given the same root cause before? Yes, human error twice before, with quotes from SQE-39 and SQE-38](devpost/gallery-4-rovo.png)
+
+## Try it
+
+- **Install:** INSTALL-LINK *(HUMAN: paste the production installation link)*
+- **Judge guide (about 10 minutes):** https://github.com/thexplorers42/scar-review/blob/main/submission/JUDGE-INSTALL.md
+- **Testing note:** use a site with Jira Service Management **and Rovo**. A Forge demo site (`forge site provision`) has both. Cloud developer sites have no Rovo.
+  1. In Jira settings › Apps › SCAR review, choose a service project, click **Set up**, then **Add demo data** (about a minute).
+  2. Open the SCAR labelled `demo-golden` and its **SCAR review** panel. Then click **Add a reply received elsewhere** › **Fill in the demo supplier's reply** › **Add and review**.
+  3. In Rovo chat, choose **SCAR reviewer** and ask "Which SCARs need my attention?".
+
+  The companies, people and replies are fictional, labelled "(demo)". Each defect is adapted from a real openFDA recall (CC0).
+- **Code:** https://github.com/thexplorers42/scar-review
+
+## AI assistance
+
+We built SCAR review with an AI coding agent (Claude Code) that the entrant directed and reviewed: the research, the code, the tests, the evaluation, the documents and the diagrams. Inside the app, Forge LLM (Claude Sonnet 5.5) extracts what a reply says, and code checks every quote and applies the rules. No pre-existing project code was used. The libraries are the Forge SDKs and React.
+
+<!-- STORY END -->
+
+Word counts against the skill's targets: Inspiration 30, What it does 96, How we built it 34.
+
+---
+
+## 4. Built with (Devpost tags)
+
+`atlassian-forge`, `forge`, `forge-ui-kit`, `forge-llm`, `jira-service-management`, `jira`, `rovo`, `mcp`, `forge-storage`, `forge-async-events`, `react`, `javascript`, `node.js`, `python`, `openfda`, `mermaid`
+
+Each one is used in the repo:
+- `forge-llm` is `@forge/llm` (Claude Sonnet 5.5 through Forge).
+- `forge-storage` is `@forge/kvs`, and `forge-async-events` is `@forge/events` (the review queue).
+- `react` is UI Kit (`@forge/react`).
+- Python is the evaluation (`eval/run.py`, `eval/score.py`) and the data scripts in `data/scripts/`.
+- openFDA is where the recall data in `data/openfda-recalls/` came from (CC0).
+- Mermaid is the diagrams.
+
+---
+
+## 5. Judge install link
+
+There is no installation link in the repo yet. **HUMAN** (about 3 minutes, the owner of the Forge developer account):
+1. Production 2.6.0 is already deployed and is the only install on the demo site (DONE.md, 21 Dec, 12:10 UTC). Don't redeploy unless the app code changes (`tools/prod-deploy.sh --deploy`). This pack's commit changes no app code.
+2. Open developer.atlassian.com › Developer console (`/console/myapps/`) › **SCAR review**.
+3. Left menu › **Distribution** › Distribution controls › **Edit**.
+4. Choose **Sharing**, not "Sharing within organization", because judges are outside the org. Fill in the app details: review records are kept in Jira issue properties and Forge storage, the only AI is Forge LLM, and nothing leaves Atlassian. Then **Save changes**.
+5. Choose **Jira** as the product (Jira Service Management runs in Jira).
+6. Copy the **installation link** for the production environment. Paste it in:
+   - Devpost's "Try it out";
+   - the story's "Try it", in place of INSTALL-LINK;
+   - `submission/JUDGE-INSTALL.md` ("*(human: distribution link)*") and `submission/DEVPOST.md` ("Install link: *(human: the distribution link)*").
+
+Note: an app that has a licence in its manifest, or that was submitted to the Marketplace, can't be shared by link. SCAR review has neither (`app/manifest.yml` has no `licensing` entry).
+
+---
+
+## 6. Video
+
+**VIDEO: none yet.** There is no `submission/film/`. The story brief, script and shot list are ready in `submission/DEMO-SCRIPT.md` (about 2:50). Videos stay out of the public repo and off YouTube for now (coordinator, 21 Dec).
+
+For when it exists (Unlisted, not Private):
+- **TITLE:** `SCAR review · blame the operator again, Jira remembers`
+- **DESCRIPTION:**
+  ```
+  SCAR review checks a supplier's 8D reply the moment it lands in Jira Service Management. It compares the reply with the 8D steps and with the supplier's earlier SCARs, quotes every gap in the supplier's own words, and drafts the follow-up questions for the engineer to edit and send. When the same root cause comes back ("operator error, retrained"), it says so first and puts the earlier answers side by side. Accepting a reply starts a 90-day repeat watch. A Rovo agent and MCP tools answer "which SCARs need me?" and "has this supplier said this before?". Built on Atlassian Forge for Codegeist 2026, with Forge LLM, and eligible for Runs on Atlassian.
+
+  Code and install guide: https://github.com/thexplorers42/scar-review
+
+  Demo data: the companies, people and supplier replies are fictional and labelled "(demo)". Each defect is adapted from a real openFDA device recall (CC0), named in the request; the main one is Z-0317-2018. The FDA citation counts come from FDA's Data Dashboard. Everything shown is the real app on a shared Codegeist demo site.
+
+  AI: built with an AI coding agent (Claude Code). Inside the app, Forge LLM (Claude Sonnet 5.5) reads each reply; code checks every quote and applies the rules.
+  ```
+- **CREDITS** (fill in from the real edit):
+  ```
+  Music: <track> by <artist> (<source>), licensed under <licence>  |  or "Music generated with <tool>"
+  Voice: <the narrator's name, or "text-to-speech generated with <tool>">
+  Quotes: Elsmar Cove quality forum (links in research/voices-and-rules.md)
+  ```
+
+---
+
+## 7. Repo readiness: `github.com/thexplorers42/scar-review`
+
+**Proposed name:** `scar-review`. It matches the product name and is free in the org (checked 21 Dec).
+
+**What the scan covered:**
+- Every blob ever committed on `main`, plus commit messages and author/committer fields. Before the rewrite, all local refs were scanned too.
+- Known values, checked without printing them: the Forge API token, the Forge account email and the demo-site host from the context pack's `.env`, plus the development web-trigger URL in `tools/.devtools-url`.
+- Patterns: API keys, JWTs, private keys, web-trigger URLs, real-looking emails, sensitive file names, videos and files over 20 MB.
+
+| Check | Result |
+|---|---|
+| Forge API token, Forge account email, demo-site host, development web-trigger URL | Not found anywhere in `main`'s history |
+| `.env`, `tools/.devtools-url`, `tools/.demo-suppliers.json`, `.dev/` (screenshots), `research/raw/`, `node_modules` | Never committed; all ignored by `.gitignore` |
+| Real emails in files | **Found, now removed.** FDA staff and firm contact addresses inside public FDA and openFDA records: in `data/fda-warning-letters/_staging/` (first commit only), `data/fda-warning-letters/listing/` and `data/openfda-recalls/_pages/`, plus one address in `data/openfda-recalls/supplier_narratives_sample.jsonl`. `.gitignore` and DATA.md already said these raw folders are not committed. None on `main` now. |
+| Commit metadata | **Fixed.** A personal address was on 34 author/committer fields. They now read `noreply@example.invalid`, with the name kept. |
+| Key-like patterns | False positives in the FDA listing files (ordinary text). Those files are gone from history anyway. |
+| Videos, raw footage, files over 20 MB | None in any ref. The biggest file on `main` is `app/package-lock.json` (0.50 MB). |
+| Local paths | `BRIEF.md` (the original task brief) and the `tools/browser/` scripts hold absolute local paths that show the Mac's user folder name. They are not secrets, so they were left as written. `tools/browser/` also needs the workspace's shared browser helpers, which aren't in this repo; the README now says so. `tools/fx`, `tools/atl`, `tools/jsm` and `tools/jsmlib.py` had the same path. They now read `SCAR_REVIEW_ENV`, with a relative default that resolves to the same file here. `tools/fx forge --version` still runs. |
+| `.gitignore` | Covers `node_modules/`, `.env`, `*.log`, `.DS_Store`, `data/**/raw/`, `data/**/_staging/`, `research/raw/`, the rebuildable data folders, `tools/.devtools-url`, `tools/.devtools-key`, `tools/.demo-suppliers.json`, `__pycache__/`, `.dev/` and the ui-preview outputs |
+| `REVIEW-FINAL.md` | **Tracked.** It is an internal judge-style review with draft scores. Last Day left its own out, so keeping this one public is the coordinator's call. Removing it later needs only a normal commit, since it holds no secrets. |
+| README from scratch | Yes. "Development" now starts with what you need: Node.js 24, the Forge CLI and `forge login`, and a site with Jira Service Management. Then come `npm install`, `forge register`, `forge deploy`, `forge install` and the tests. |
+| Data | US government works and CC0, with sources and licences in DATA.md. Rebuildable raw files are not committed, and the data README now says which. |
+| LICENSE | Present: MIT ("SCAR review contributors"). `app/package.json` says MIT. |
+| Tests | `node app/test/run.mjs` re-run on 21 Dec: 68 tests, all passed |
+
+**History rewrite (local only, 21 Dec 2026):**
+1. `git branch backup/pre-public` at the old `main` (`11784bb`). Keep it local.
+2. `git filter-repo --refs main --force` with three changes:
+   - a mailmap from the personal address to `noreply@example.invalid`;
+   - `--replace-text` changing the one address in `supplier_narratives_sample.jsonl` to `<email removed>` (DATA.md says so);
+   - `--invert-paths` dropping `data/fda-warning-letters/_staging/`, `data/fda-warning-letters/listing/` and `data/openfda-recalls/_pages/`.
+3. The rewritten `main` (17 commits, tip `337896e`) differs from the backup only by those 22 raw files and the 1 redaction (`git diff backup/pre-public main`). The raw files were put back on disk, where they stay ignored.
+4. Only `main` was rewritten. The local `refs/t3/*` checkpoints and `backup/pre-public` still hold the old history, with the addresses. They must never be pushed.
+
+**Done locally on 21 Dec 2026:**
+- The repo-local `git config user.email` is `noreply@example.invalid`, so new commits don't use the global personal address.
+- Committed this pack and the images, the README and DATA notes, and the portable `tools/` scripts. The full-history scan was run again after this commit.
+- **PUSH-READY: yes.**
+
+**Push instructions (coordinator):**
+- Push only `main`: `git push -u origin main`. `gh repo create … --push` pushes the current branch, so check that `main` is checked out.
+- Never use `--all` or `--mirror`. `backup/pre-public` and the `refs/t3/*` checkpoints must stay local.
+
+---
+
+## 8. Images (`submission/devpost/`)
+
+All images are built from real screenshots: crops placed on a plain background, with no edits to the UI. They were checked at full size and at 320 px wide. Every screen is from the production build on the demo site, 21 Dec 2026.
+
+| File | Size | Use | What it shows |
+|---|---|---|---|
+| `devpost-thumbnail.png` | 1500×1000 | Devpost thumbnail | "SCAR review", a one-line subtitle and "Blame the operator again. Jira remembers.", with the top of the real panel: "Not complete yet. Check the 9 questions…" and the "Operator error for the third time" warning |
+| `youtube-thumbnail.jpg` | 1280×720, 0.11 MB | YouTube, later | The same design |
+| `gallery-1-review.png` | 1400×1318 | Gallery 1, story | Two screens: the review seconds after the reply lands (9 questions), and the repeat in the supplier's own words from all three SCARs |
+| `gallery-2-round-2.png` | 1400×1371 | Gallery 2, story | Two screens: round 2 at Ready to decide (the interlock answers the repeat), then Accepted, with the 90-day watch started |
+| `gallery-3-repeat-found.png` | 1400×1159 | Gallery 3, story | Kestrel's accepted SCAR at Repeat found, after a new SCAR for the same part |
+| `gallery-4-rovo.png` | 1400×1182 | Gallery 4, story | Rovo chat with the SCAR reviewer agent: "Has Calder Packaging given the same root cause before?" |
+| `diagram-user-flow.png` | 1512×2340 | Story | The README's user flow, with larger text |
+| `diagram-architecture.png` | 1564×3442 | Story | The README's architecture, with larger text |
+
+The `.mmd` sources are next to the diagrams. Gallery order: 1 to 4, then optionally the two diagrams. The repo's older captioned set is in `submission/gallery/`, and `submission/DEVPOST.md` lists its captions.
+
+---
+
+## 9. Final checklist
+
+Done (local, 21 Dec 2026):
+- [x] Name, pitch options and the pick
+- [x] Category (Specialized Industries) and bonus opt-ins (MCP lead, Agents), with two write-ups and the judge line for the MCP switch
+- [x] The story, with the Forge requirement, the testing note (needs Rovo) and the AI disclosure. Numbers were cross-checked against `submission/proof/`, `DONE.md`, `eval/REPORT.md` and `data/fda-citations/summary.md`, and the 68 tests were re-run.
+- [x] Built-with tags
+- [x] Thumbnails (1500×1000 and 1280×720), 4 gallery images from real screens, and 2 Devpost-sized diagrams
+- [x] Repo made push-ready: history rewritten on `main` to remove real emails from public FDA records and the personal commit address; no secrets and no videos. LICENSE present, README prerequisites and AI-assistance section added, portable `tools/` scripts. Committed locally.
+
+Needs a person:
+- [ ] **HUMAN:** create the installation link (section 5) and paste it in 4 places
+- [ ] **Coordinator:** decide on `REVIEW-FINAL.md`, then create `thexplorers42/scar-review` (public) and push `main` only
+- [ ] **HUMAN:** the Devpost form:
+  - name, pitch and story (upload the images to the gallery first and swap in their URLs);
+  - built-with tags and the try-it links (install link and repo);
+  - category and the two bonus opt-ins, plus any extra questions;
+  - tick the rules boxes and **Submit**. Check that My projects shows it Submitted exactly once.
+- [ ] **HUMAN (with the user's OK):** invite teammate Shiwani Mishra on Devpost (her email is in the hackathon-submit skill)
+- [ ] **Coordinator:** film from `submission/DEMO-SCRIPT.md`. Reset the demo first (Remove demo data, then Add demo data). After any reinstall, run `apps/tools/mcp-enable "SCAR review"` again.
+- [ ] **HUMAN:** the video (none yet). When it exists, upload it Unlisted to YouTube and put the link in Devpost and the README.
+
+If the form asks:
+- **Atlassian products used:** Jira Service Management, Jira, Rovo (agent, skill, actions, MCP), Forge LLM
+- **App name in admin:** SCAR review
+- **Forge app id:** `c3956479-c6c4-4cde-bc7a-624dabeb1a02`

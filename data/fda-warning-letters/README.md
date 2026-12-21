@@ -21,9 +21,9 @@ FDA Website Policies (https://www.fda.gov/about-fda/about-website/website-polici
 | File | What |
 |---|---|
 | `cases.jsonl`, `cases.csv` | the 39 cases (fields below) |
-| `raw/<slug>.txt` | plain text of each letter (280 letters fetched), so every quote can be re-checked |
+| `raw/<slug>.txt` | plain text of each letter (280 letters fetched), so every quote can be re-checked (not committed; `letters_index.jsonl` has each letter's URL) |
 | `letters_index.jsonl` | the 280 fetched letters: URL, firm, date, subject |
-| `listing/` | FDA's warning-letter listing export used to find candidates |
+| `listing/` | FDA's warning-letter listing export used to find candidates (not committed; `data/scripts/parse_listing.py` rebuilds it from the JSON behind FDA's listing page) |
 | `curation/case_spec.jsonl` | paragraph pointers used to cut each quote from the letter |
 
 Fields: `case_id, letter_url, letter_date, firm, product_area, cfr_cite, topic, observation, response_quote,

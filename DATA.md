@@ -35,6 +35,7 @@ All sources below are US government works or CC0. Every number in the README, De
   - Counted recalls by `root_cause_description` (`counts_by_root_cause.json`). "Nonconforming Material/Component" accounts for 6,012 of 60,030 records with a root cause (10.0%).
   - Selected 9,194 records in supplier-related root-cause categories (`supplier_related_recalls.jsonl`).
   - Picked 7 recalls whose text describes a supplier defect in physical terms (`supplier_narratives_sample.jsonl`, with each record's API URL).
+  - One contact e-mail address in a recall's action text is replaced with `<email removed>` in our copy. The record's API URL gives the original.
 - **Used for:** the defect scenarios in the demo. Each demo SCAR's problem description is adapted from one recall and names its recall number. For example, the golden-journey SCAR uses Z-0317-2018: a gap in the supplier's manufacturing seal on a sterile-barrier pouch, with 701 of 3,195 units rejected at post-sterilisation inspection.
 
 ## 4. Practitioner evidence (not data in the app)
@@ -60,4 +61,4 @@ Nothing synthetic is presented as a measurement. The only statistics shown come 
 - Warning letters: `scripts/wl_cases.py` (the curation spec is in `data/fda-warning-letters/curation/case_spec.jsonl`).
 - Citations: `python3 scripts/citations_xlsx_to_csv.py data/fda-citations/raw/CitationsDataset.xlsx data/fda-citations/citations.csv`, then the counts in `data/fda-citations/summary.md`.
 - Recalls: `scripts/openfda_download_selected.sh`, `scripts/openfda_build_selected.py` and `scripts/pick_recall_narratives.py`.
-- Large raw files (`openfda-recalls/_pages/`, `fda-citations/citations.csv`, the xlsx and the letter texts) are not committed; the scripts rebuild them.
+- Large raw files (`openfda-recalls/_pages/`, `fda-warning-letters/listing/`, `fda-citations/citations.csv`, the xlsx and the letter texts) are not committed; the scripts rebuild them.

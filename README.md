@@ -179,6 +179,8 @@ How to read these numbers:
 
 ## Development
 
+You need Node.js 24 and the Forge CLI (`npm install -g @forge/cli`), signed in with `forge login`, and an Atlassian Cloud site with Jira Service Management.
+
 ```bash
 cd app
 npm install
@@ -191,7 +193,12 @@ node test/run.mjs     # rule, quote-check and draft tests, no network
 - `app/manifest.yml` is the production manifest: no web triggers. `tools/prod-deploy.sh --deploy` checks that, lints, and deploys it to production; then `forge install -e production ...`. The submission's install link is the production build.
 - `tools/dev-deploy.sh` deploys a development build that adds one web trigger for the evaluation and test scripts. It sets a random `DEVTOOLS_KEY` for development only, and `src/dev.js` refuses any call without that key.
 - `eval/run.py` runs the evaluation sets through that development trigger (`tools/dev`). `eval/score.py` writes `eval/REPORT.md`.
-- `tools/ui-preview/` renders the panel's UI Kit tree locally with Atlaskit for screenshots; `tools/browser/` drives a signed-in browser for checks on a real site.
+- `tools/fx`, `tools/atl` and `tools/jsm` run the Forge CLI or the Jira REST API with credentials (`FORGE_EMAIL`, `FORGE_API_TOKEN`, `FORGE_TEST_SITE`) from the file named by `SCAR_REVIEW_ENV`. Without it they look for `codegeist-context/.env` two folders above this repo, our workspace layout.
+- `tools/ui-preview/` renders the panel's UI Kit tree locally with Atlaskit for screenshots; `tools/browser/` drives a signed-in browser for checks on a real site. It needs our workspace's shared browser helpers (`apps/tools`), which are not in this repo.
 - Decisions and their reasons: [DECISIONS.md](DECISIONS.md). User research: [USER.md](USER.md). Rule sources: `research/voices-and-rules.md`.
 
-Licence: MIT.
+## AI assistance
+
+We built SCAR review with an AI coding agent (Claude Code) that the entrant directed and reviewed: the research, the code, the tests, the evaluation, the documents and the diagrams. Inside the app, Forge LLM (Claude Sonnet 5.5) extracts what a reply says, and code checks every quote and applies the rules. No pre-existing project code was used. The libraries are the Forge SDKs and React.
+
+Licence: MIT ([LICENSE](LICENSE)).

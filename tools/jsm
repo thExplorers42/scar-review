@@ -1,6 +1,9 @@
 #!/bin/bash
 # usage: jsm METHOD PATH [json-body]  — like atl, but sends the JSM experimental-API opt-in header. Prints JSON only.
-set -a; source /Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env; set +a
+# Credentials (FORGE_EMAIL, FORGE_API_TOKEN, FORGE_TEST_SITE) come from $SCAR_REVIEW_ENV, by default
+# codegeist-context/.env two folders above this repo (the original workspace layout).
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+set -a; source "${SCAR_REVIEW_ENV:-$HERE/../../../codegeist-context/.env}"; set +a
 SITE="${FORGE_TEST_SITE%/}"; case "$SITE" in http*) ;; *) SITE="https://$SITE";; esac
 if [ -n "$3" ]; then
   curl -sS -u "$FORGE_EMAIL:$FORGE_API_TOKEN" -X "$1" -H "Accept: application/json" -H "Content-Type: application/json" -H "X-ExperimentalApi: opt-in" "$SITE$2" --data "$3"

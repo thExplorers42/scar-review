@@ -2,7 +2,8 @@
 Never prints the account email or the site host."""
 import base64, json, os, re, urllib.request, urllib.error
 
-ENV = '/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env'
+ENV = os.environ.get('SCAR_REVIEW_ENV') or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'codegeist-context', '.env')
 
 def _env():
     vals = {}
