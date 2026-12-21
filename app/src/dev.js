@@ -45,14 +45,16 @@ export async function devtools(request) {
         // Offline evaluation: the panel's pipeline (extract, verify quotes, rules) on one reply text; saves nothing.
         const { extract, verifyQuotes } = await import('./lib/extract');
         const { applyRules } = await import('./lib/rules');
-        const text = String(input.text || '');
+        // One reply (text), or several in order (replies), as the panel reviews every supplier reply so far.
+        const texts = Array.isArray(input.replies) && input.replies.length ? input.replies.map(String) : [String(input.text || '')];
+        const text = texts.join('\n\n');
         const history = input.history || [];
-        const replies = [{ id: 'eval', created: new Date().toISOString(), text }];
+        const replies = texts.map((t, i) => ({ id: `eval-${i + 1}`, created: new Date(Date.now() - (texts.length - 1 - i) * 86400000).toISOString(), text: t }));
         const llm = await extract({ scar: { key: input.caseId || 'EVAL', summary: input.summary || 'Evaluation case', problem: input.problem || '' }, replies, previousQuestions: input.previousQuestions || [], history });
         const histText = history.map((h) => [...(h.rootCauses || []).map((c) => c.quote), ...(h.actions || []).map((a) => a.quote)].join('\n')).join('\n');
         const { data, dropped } = verifyQuotes(llm.data, text, histText, history.map((h) => h.key));
         // Attachments in a case have no upload time: treat them as uploaded with the reply.
-        const attachments = (input.attachments || []).map((a) => ({ created: replies[0].created, ...a }));
+        const attachments = (input.attachments || []).map((a) => ({ created: replies[replies.length - 1].created, ...a }));
         const r = applyRules(data, { attachments, attachmentsUnknown: Boolean(input.attachmentsUnknown), firstReplyAt: replies[0].created, previousQuestions: input.previousQuestions || [], history });
         return ok({
           verdict: r.verdict,
@@ -61,7 +63,8 @@ export async function devtools(request) {
           findings: r.findings.map((f) => ({ rule: f.rule, title: f.title, quote: f.quote, include: f.include })),
           dropped,
           extraction: data,
-          usage: llm.usage, ms: llm.ms, attempts: llm.attempts,
+          usage: llm.usage, ms: llm.ms, attempts: llm.attempts, problems: llm.problems || [],
+          raw: input.withRaw ? llm.raw : undefined,
         });
       }
       case 'panelData': {

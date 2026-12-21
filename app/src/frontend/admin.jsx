@@ -65,7 +65,7 @@ const App = () => {
 
   return (
     <Stack space="space.300">
-      <Text>Supplier response review reads each supplier reply to a corrective action request (SCAR), checks it against the 8D steps your team expects, and drafts the follow-up questions. You confirm everything before it goes to the supplier.</Text>
+      <Text>SCAR review reads each supplier reply to a corrective action request (SCAR), checks it against the 8D steps your team expects, and drafts the follow-up questions. You confirm everything before it goes to the supplier.</Text>
       {msg && <SectionMessage appearance={msg.appearance}><Text>{msg.text}</Text></SectionMessage>}
 
       <Box xcss={section}>

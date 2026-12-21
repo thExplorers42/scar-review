@@ -1,0 +1,128 @@
+{
+ "verdict": "acknowledged",
+ "asked": [
+  "C1",
+  "C4",
+  "C5",
+  "C6",
+  "C8",
+  "C9",
+  "C10",
+  "P2"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C1",
+   "title": "No containment",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C6",
+   "title": "No permanent action",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "P2",
+   "title": "No date for what is still to come",
+   "quote": "We will come back to you.",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": false,
+  "summary": "Supplier acknowledged receipt of the complaint and says its quality team is investigating, with no content or date given for a later reply.",
+  "containment": {
+   "present": false,
+   "quote": "",
+   "supplier_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "in_transit": {
+    "covered": false,
+    "quote": ""
+   },
+   "customer_stock": {
+    "covered": false,
+    "quote": ""
+   },
+   "quantities": {
+    "present": false,
+    "quote": ""
+   },
+   "clean_point": {
+    "present": false,
+    "quote": ""
+   }
+  },
+  "root_causes": [],
+  "actions": [],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "other",
+    "date": "",
+    "quote": "We will come back to you."
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4879,
+  "output_tokens": 641,
+  "total_tokens": 5520
+ },
+ "ms": 3377,
+ "attempts": 1,
+ "caseId": "V03-acknowledgement-only",
+ "wallSeconds": 4.0
+}

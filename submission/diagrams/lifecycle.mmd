@@ -1,0 +1,25 @@
+stateDiagram-v2
+  state "Waiting for supplier" as awaiting
+  state "Reviewing reply" as reviewing
+  state "Questions to send" as needs_more
+  state "Rest promised" as rest
+  state "Ready to decide" as ready
+  state "Watching" as watching
+  state "Repeat found" as repeat
+  state "Close as effective?" as ended
+  state "Closed as effective" as closed
+  [*] --> awaiting: SCAR raised
+  awaiting --> reviewing: supplier reply
+  rest --> reviewing: the rest arrives
+  reviewing --> needs_more: gaps found
+  reviewing --> rest: containment now, the rest by a date
+  reviewing --> ready: every 8D step covered
+  needs_more --> awaiting: engineer sends questions
+  needs_more --> watching: engineer accepts anyway
+  ready --> watching: engineer accepts
+  watching --> repeat: new SCAR, same supplier and part
+  repeat --> awaiting: engineer reopens and sends
+  repeat --> watching: not the same problem
+  watching --> ended: daily check, watch over
+  ended --> closed: engineer closes
+  closed --> [*]

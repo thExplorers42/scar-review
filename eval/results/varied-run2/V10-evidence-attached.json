@@ -1,0 +1,129 @@
+{
+ "verdict": "ready",
+ "asked": [],
+ "pending": [],
+ "findings": [],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says the wheel offset was not compensated after dressing because the CNC program lacked a compensation step, and the in-process gauge was set to the old limit. They measured and scrapped suspect stock, replaced the lot, fixed the program and gauge, and cite a capability study.",
+  "containment": {
+   "present": true,
+   "quote": "all 9020-S at our site (5,000 pcs) and in transit (1,200 pcs) were measured; 210 were out of tolerance and scrapped.",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "all 9020-S at our site (5,000 pcs)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "in transit (1,200 pcs) were measured"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "Lot S26-044 at your site was replaced on 6 December."
+   },
+   "quantities": {
+    "present": true,
+    "quote": "all 9020-S at our site (5,000 pcs) and in transit (1,200 pcs) were measured; 210 were out of tolerance and scrapped."
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot S26-058 is the first lot after the fix and is 100% in tolerance."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Grinding wheel offset not corrected after dressing because the dressing compensation step was missing from the CNC program.",
+    "quote": "the grinding wheel offset was not corrected after dressing because the dressing compensation step was missing from the CNC program",
+    "category": "method_process",
+    "verification": "verified_with_evidence",
+    "verification_quote": "Confirmed by reproducing the oversize after a dressing cycle with the old program.",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "In-process gauge was set to the old 6.02 mm limit.",
+    "quote": "the in-process gauge was set to the old 6.02 mm limit.",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Dressing compensation added to CNC program and locked.",
+    "quote": "dressing compensation added to the CNC program and locked (Owner: CNC Programmer, done 7 December 2026)",
+    "owner_quote": "Owner: CNC Programmer",
+    "due_date": "2026-12-07",
+    "due_quote": "done 7 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Gauge limits corrected and checked against the drawing.",
+    "quote": "gauge limits corrected and checked against the drawing (Owner: Metrology, done 7 December 2026)",
+    "owner_quote": "Owner: Metrology",
+    "due_date": "2026-12-07",
+    "due_quote": "done 7 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "process_change",
+    "statement": "The other two grinders using the same program template were corrected.",
+    "quote": "The other two grinders run the same program template and were corrected too.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "a capability study on 125 parts after the change gave Cpk 1.67.",
+   "method": "data_after_change"
+  },
+  "document_updates": [
+   {
+    "document": "control_plan",
+    "quote": "Control plan rev F and the PFMEA are updated."
+   },
+   {
+    "document": "pfmea",
+    "quote": "Control plan rev F and the PFMEA are updated."
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "The other two grinders run the same program template and were corrected too."
+  },
+  "evidence_mentioned": [
+   {
+    "what": "Capability study",
+    "quote": "See the attached capability study."
+   }
+  ],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5225,
+  "output_tokens": 1790,
+  "total_tokens": 7015
+ },
+ "ms": 8278,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "V10-evidence-attached",
+ "wallSeconds": 9.1
+}

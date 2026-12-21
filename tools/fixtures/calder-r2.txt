@@ -1,0 +1,23 @@
+Hi,
+
+Thank you for the questions. Please find our updated 8D below.
+
+1. Why operator error keeps coming back: our sealer lets a run start before the jaws reach temperature, and the warm-up and recipe checks depend on the operator remembering them. That is the process weakness behind SQE-12, SQE-13 and this case. We have now installed a temperature interlock on sealer S2: the start button stays locked until both jaws have been at 180 °C ±5 °C for two minutes, and the recipe is selected by barcode instead of by hand. Installed and validated on 19 December 2026 by our maintenance lead, Tom Price. We confirmed the cause with a trial on 18 December: starting the sealer at 150 °C gave the same seal gap on 9 of 20 pouches, and at 180 °C none of 20 had a gap.
+
+2. Containment: besides the 2,400 pcs in our warehouse, we recalled the 1,200 pcs in transit to you (pallets 88 and 89) and inspected them 100%: 11 had seal gaps and were scrapped. The 3,195 pcs at your site will be replaced by lot L26-1057.
+
+3. Clean point: lot L26-1057, sealed on 19 December 2026 after the interlock was installed, is the first certified-good lot. 100% visual inspection and peel tests found 0 seal gaps in 3,200 pcs.
+
+4. Other lots: we checked the sealer temperature logs for every lot sealed since 1 November 2026 (14 lots). Only L26-1042 was started below temperature, so no other lots are affected.
+
+5. Why we did not catch it: the visual seal check was done only at the start of each shift. This run was restarted mid-shift after a breakdown, so no check was done before packing. The control plan now requires a first-off seal check and peel test after every restart.
+
+6. Effectiveness: we will run 100% visual inspection and an hourly peel test on the next 10 lots and send the results with each delivery. Our target is zero seal gaps.
+
+7. Documents: PFMEA rev F, control plan rev H and work instruction WI-SEAL-04 rev 6 are updated and attached.
+
+8. Similar parts: we checked the other two pouch sizes sealed on the same machine (parts 317034 and 317038). Their logs show no start below temperature, and the interlock covers all three parts.
+
+Best regards,
+Dana Whitfield
+Quality Manager, Calder Packaging

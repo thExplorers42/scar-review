@@ -1,0 +1,22 @@
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
+flowchart TB
+  SUP["Supplier quality contact"]
+  REQ["SCAR request in Jira Service Management, with comments and attachments"]
+  subgraph FORGE["Forge app"]
+    TRIG["Triggers: new request, new comment"]
+    REVIEW["Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide"]
+    DAILY["Daily trigger ends repeat watches"]
+    REC[("Review records: issue property for JQL, Forge storage")]
+    PANEL["SCAR review panel on the request"]
+    ACT["Rovo agent and MCP tools, read only"]
+  end
+  SQE["Supplier quality engineer"]
+  ASK["Rovo chat or an MCP client"]
+  SUP -- "replies by email or portal" --> REQ
+  REQ --> TRIG --> REVIEW --> REC
+  DAILY --> REC
+  REC --> PANEL
+  REC --> ACT
+  PANEL <-- "reviews, edits, approves" --> SQE
+  ACT --> ASK
+  PANEL -- "approved questions as a public comment, JSM emails them" --> REQ

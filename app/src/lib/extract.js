@@ -47,7 +47,7 @@ export const TOOL_SCHEMA = {
     },
     actions: {
       type: 'array',
-      description: 'Every action the supplier states, including containment.',
+      description: 'Every action the supplier states, including containment. Not checks of whether the actions work (results to be sent for coming lots): those are effectiveness.',
       items: {
         type: 'object',
         properties: {
@@ -81,7 +81,7 @@ export const TOOL_SCHEMA = {
       description: 'Documents or data the supplier says are attached, enclosed or sent with this reply ("see attached", "please find enclosed", "attached is the report"). Not results described in the text itself, and not documents only said to be updated.',
       items: { type: 'object', properties: { what: { type: 'string' }, quote: Q('Where it is mentioned.') }, required: ['what', 'quote'] },
     },
-    isolated_claim_present: B('Claims the problem is isolated, a one-off, or poses no risk, without data.'),
+    isolated_claim_present: B("Claims the problem is isolated, a one-off, or poses no risk, without data. false if the supplier's later reply gives the data behind the claim."),
     isolated_claim_quote: Q('The claim.'),
     promised: {
       type: 'array',
@@ -152,6 +152,7 @@ Your only job is to record what the reply contains by calling ${TOOL_NAME}. Do n
 Rules:
 - Every quote must be copied exactly, character for character, from the SUPPLIER TEXT section (never from the problem statement, our questions, or earlier SCARs, except earlier_quote). One contiguous span, no ellipses.
 - If something is not in the supplier text, mark it absent (present/covered false, empty quote). Never infer what the supplier "probably" did.
+- The SUPPLIER TEXT can hold several replies, oldest first. Record the supplier's current position: when a later reply replaces or corrects something said earlier (a new root cause, a different action, data behind an earlier claim), record only the later version and quote it from the later reply. Keep earlier content that later replies leave standing, such as containment given only in the first reply.
 - Containment covers a location only if the supplier says so explicitly.
 - A root cause is human_error when it blames a person (operator error, did not follow the work instruction, inattention, lack of training) without naming the process weakness that allowed it.
 - Training, retraining, reminders and awareness sessions are type training or reminder_awareness even when called corrective actions.
@@ -164,11 +165,11 @@ export function buildUserPrompt({ scar, replies, previousQuestions, history }) {
   lines.push(scar.problem || '(none)');
   lines.push('');
   lines.push('SUPPLIER TEXT (every reply from the supplier on this SCAR so far, oldest first):');
-  for (const r of replies) {
-    lines.push(`[reply ${r.id}, ${r.created.slice(0, 10)}]`);
+  replies.forEach((r, i) => {
+    lines.push(`[reply ${i + 1} of ${replies.length}${i === replies.length - 1 && replies.length > 1 ? ', the latest' : ''}, ${r.created.slice(0, 10)}]`);
     lines.push(r.text);
     lines.push('');
-  }
+  });
   if (previousQuestions?.length) {
     lines.push('QUESTIONS WE ASKED LAST ROUND:');
     for (const q of previousQuestions) lines.push(`${q.id}: ${q.question}`);
@@ -185,6 +186,34 @@ export function buildUserPrompt({ scar, replies, previousQuestions, history }) {
   }
   lines.push(`Today is ${new Date().toISOString().slice(0, 10)}. Call ${TOOL_NAME} now.`);
   return lines.join('\n');
+}
+
+const ARRAY_FIELDS = ['root_causes', 'actions', 'document_updates', 'evidence_mentioned', 'promised', 'previous_questions', 'history_matches'];
+
+/**
+ * Repairs the ways a tool call's array fields have come back from the model: a JSON string instead of an array,
+ * or an object keyed "0", "1", ... Returns { args, problems }, where problems lists fields that could not be read
+ * and keys outside the schema (a sign of a malformed call, which is then retried).
+ */
+export function normalizeArgs(input) {
+  const args = { ...input };
+  const problems = [];
+  for (const k of ARRAY_FIELDS) {
+    let v = args[k];
+    if (v === undefined || v === null || v === '') { args[k] = []; continue; }
+    if (typeof v === 'string') {
+      try { v = JSON.parse(v); } catch { problems.push(`${k}: unparseable string`); v = []; }
+    }
+    if (v && typeof v === 'object' && !Array.isArray(v)) v = Object.keys(v).every((n) => /^\d+$/.test(n)) ? Object.values(v) : [v];
+    if (!Array.isArray(v)) { problems.push(`${k}: ${typeof v}`); v = []; }
+    args[k] = v;
+  }
+  for (const k of Object.keys(args)) if (!(k in TOOL_SCHEMA.properties)) problems.push(`unexpected key ${k.slice(0, 40)}`);
+  // Later 8D sections without any cause or action is very unlikely in a real reply, and has been seen once as a
+  // model slip (V13 in eval/REPORT.md). It is worth one more call.
+  const later = args.effectiveness_present || args.read_across_present || args.document_updates.length;
+  if (args.is_corrective_action_response && later && !args.root_causes.length && !args.actions.length) problems.push('later 8D sections but no causes or actions');
+  return { args, problems };
 }
 
 /** Calls the model once (retrying once on a malformed tool call). Returns { data, usage, ms, model }. */
@@ -209,7 +238,14 @@ export async function extract(input, { model = REVIEW_MODEL } = {}) {
       try { args = JSON.parse(args); } catch { args = null; }
     }
     if (args && typeof args === 'object' && 'root_causes' in args && 'containment_present' in args) {
-      return { raw: args, data: unflatten(args), usage: res.usage || {}, ms: Date.now() - t0, model, attempts: attempt };
+      const { args: fixed, problems } = normalizeArgs(args);
+      if (!problems.length || attempt === 2) {
+        if (problems.length) console.warn('extraction kept with problems', JSON.stringify(problems));
+        return { raw: args, data: unflatten(fixed), usage: res.usage || {}, ms: Date.now() - t0, model, attempts: attempt, problems };
+      }
+      console.warn('malformed extraction, retrying', JSON.stringify(problems));
+      lastErr = new Error(`Malformed ${TOOL_NAME} call: ${problems.join('; ')}`);
+      continue;
     }
     lastErr = new Error(`Model returned no usable ${TOOL_NAME} call (finish_reason ${res?.choices?.[0]?.finish_reason})`);
   }

@@ -1,0 +1,152 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C10",
+  "P2"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "P2",
+   "title": "No date for what is still to come",
+   "quote": "salt-spray tests on the next 6 lots will be sent with the shipments",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says plating bath pH drifted after the dosing pump failed. They scrapped corroded parts, added a pH alarm that stops the line, and now run salt-spray on every lot instead of monthly. Effectiveness is to be shown by salt-spray results on the next 6 lots.",
+  "containment": {
+   "present": true,
+   "quote": "all 3380-S at our site (8,000 pcs, 300 corroded) and in transit (1,500 pcs, 40 corroded) were inspected and the corroded parts scrapped",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "all 3380-S at our site (8,000 pcs, 300 corroded)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "in transit (1,500 pcs, 40 corroded) were inspected and the corroded parts scrapped"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "lot S26-210 at your site was replaced"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "8,000 pcs, 300 corroded) and in transit (1,500 pcs, 40 corroded)"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot S26-225 is the first good lot."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Plating bath pH drifted outside the window because the automatic dosing pump failed.",
+    "quote": "the plating bath pH drifted outside the window because the automatic dosing pump failed",
+    "category": "machine_equipment",
+    "verification": "verified_with_evidence",
+    "verification_quote": "Confirmed by the bath log and by salt-spray testing parts from before and after the pump repair.",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "Salt-spray test was done only monthly, so a bad bath between tests was not found.",
+    "quote": "the salt-spray test was done monthly, so a bad bath between tests was not found",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "error_proofing",
+    "statement": "pH alarm stops the line when pH leaves the window.",
+    "quote": "a pH alarm now stops the line when the pH leaves the window",
+    "owner_quote": "Owner: Plating Engineer",
+    "due_date": "2026-12-06",
+    "due_quote": "done 6 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Salt-spray test now done on every lot before release instead of monthly.",
+    "quote": "It is now done on every lot before release.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "containment",
+    "type": "inspection_sorting",
+    "statement": "Inspected stock at supplier and in transit, scrapped corroded parts, replaced lot at customer.",
+    "quote": "were inspected and the corroded parts scrapped",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "salt-spray tests on the next 6 lots will be sent with the shipments",
+   "method": "monitoring_plan"
+  },
+  "document_updates": [
+   {
+    "document": "control_plan",
+    "quote": "Control plan rev J updated."
+   }
+  ],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "effectiveness",
+    "date": "",
+    "quote": "salt-spray tests on the next 6 lots will be sent with the shipments"
+   }
+  ],
+  "previous_questions": [
+   {
+    "id": "Q1",
+    "status": "answered",
+    "quote": "the salt-spray test was done monthly, so a bad bath between tests was not found. It is now done on every lot before release."
+   },
+   {
+    "id": "Q2",
+    "status": "not_answered",
+    "quote": ""
+   }
+  ],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5223,
+  "output_tokens": 1795,
+  "total_tokens": 7018
+ },
+ "ms": 8736,
+ "attempts": 1,
+ "caseId": "V15-follow-up-round",
+ "wallSeconds": 9.4
+}

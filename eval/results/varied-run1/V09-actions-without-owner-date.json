@@ -1,0 +1,142 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C7"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C7",
+   "title": "Actions without owner or date",
+   "quote": "we will install racks with fixed separators",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says covers touched on a drying rack with reduced spacing and the final check was done in poor light; they inspected stock, will install racks with fixed separators and a light box, and will track the scratch rate for 3 months.",
+  "containment": {
+   "present": true,
+   "quote": "all 1150-C in our warehouse (1,800 pcs) and in transit (300 pcs) were inspected; 46 scratched covers were scrapped.",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "all 1150-C in our warehouse (1,800 pcs)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "and in transit (300 pcs) were inspected"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "Our staff inspected the 600 covers at your site on 4 December and removed 15."
+   },
+   "quantities": {
+    "present": true,
+    "quote": "Our staff inspected the 600 covers at your site on 4 December and removed 15."
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot C26-790 is the first lot after the change and is clean."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Covers touched each other on the drying rack because rack spacing was reduced to fit more parts.",
+    "quote": "covers touched each other on the drying rack because the rack spacing was reduced to fit more parts",
+    "category": "method_process",
+    "verification": "verified_with_evidence",
+    "verification_quote": "Verified by running both spacings: scratches appeared only with the reduced spacing.",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "Final visual check was done under poor light at the packing table, so fine scratches were hard to see.",
+    "quote": "the final visual check was done under poor light at the packing table, where fine scratches are hard to see.",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "error_proofing",
+    "statement": "Install racks with fixed separators; no owner or date given.",
+    "quote": "we will install racks with fixed separators",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "corrective",
+    "type": "process_change",
+    "statement": "Add a light box at the packing table; no owner or date given.",
+    "quote": "we will add a light box at the packing table",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "preventive",
+    "type": "document_update",
+    "statement": "Update work instruction and PFMEA; no owner or date given.",
+    "quote": "We will update the work instruction and PFMEA.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   },
+   {
+    "kind": "preventive",
+    "type": "error_proofing",
+    "statement": "Apply new racks to cover 1160-C, which uses the same rack spacing.",
+    "quote": "it will get the new racks too",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "planned"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "scratch rate will be tracked for 3 months after the new racks; the target is zero customer rejects.",
+   "method": "monitoring_plan"
+  },
+  "document_updates": [
+   {
+    "document": "work_instruction",
+    "quote": "We will update the work instruction and PFMEA."
+   },
+   {
+    "document": "pfmea",
+    "quote": "We will update the work instruction and PFMEA."
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "The same rack spacing is used for cover 1160-C; it will get the new racks too."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5163,
+  "output_tokens": 1740,
+  "total_tokens": 6903
+ },
+ "ms": 8305,
+ "attempts": 1,
+ "caseId": "V09-actions-without-owner-date",
+ "wallSeconds": 9.1
+}

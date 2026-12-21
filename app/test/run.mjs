@@ -20,7 +20,7 @@ fs.writeFileSync(path.join(tmp, 'stub-api.mjs'), 'export const route = (s, ...v)
 
 const imp = (m) => import(pathToFileURL(path.join(tmp, `${m}.mjs`)).href);
 const { adfToText, textToAdf, quoteFound, norm, forwardedPart } = await imp('text');
-const { unflatten, verifyQuotes } = await imp('extract');
+const { unflatten, verifyQuotes, normalizeArgs } = await imp('extract');
 const { applyRules } = await imp('rules');
 const { questionsDraft } = await imp('draft');
 
@@ -91,6 +91,17 @@ const pu = applyRules({ ...pi, promised: [{ element: 'full_8d', date: '2027-01-1
 ok(!pu.findings.some((f) => f.rule === 'P2'), 'undated promise covered by a dated full 8D');
 const pu2 = applyRules({ ...pi, promised: [{ element: 'root_cause', date: '', quote: 'y' }] }, { history: [] });
 ok(pu2.findings.some((f) => f.rule === 'P2'), 'undated promise alone asks for a date');
+const pp = applyRules({ ...pi, promised: [{ element: 'effectiveness', date: '', quote: 'peel-test results for the next 10 lots will be sent with each delivery.' }] }, { history: [] });
+ok(!pp.findings.some((f) => f.rule === 'P2'), 'promise paced by lots or deliveries is not undated');
+ok(pp.pending.some((x) => x.when === 'next 10 lots'), 'paced promise keeps its schedule: ' + JSON.stringify(pp.pending.map((x) => x.when)));
+const na = normalizeArgs({ containment_present: true, root_causes: '[{"type":"occurrence","quote":"x"}]', actions: { 0: { kind: 'corrective' } }, promised: null });
+ok(Array.isArray(na.args.root_causes) && na.args.root_causes.length === 1 && na.args.actions.length === 1 && na.args.promised.length === 0 && !na.problems.length, 'normalizeArgs repairs stringified and keyed arrays');
+ok(normalizeArgs({ root_causes: [], '<parameter name="x">': 'y' }).problems.length === 1, 'normalizeArgs flags keys outside the schema');
+ok(normalizeArgs({ is_corrective_action_response: true, effectiveness_present: true, root_causes: [], actions: [] }).problems.length === 1, 'normalizeArgs flags later sections with no causes or actions');
+const du = applyRules({ ...pi, promised: [], actions: [{ kind: 'corrective', type: 'document_update', statement: 'docs', quote: 'We update the control plan (rev K)', owner_quote: '', due_date: '', due_quote: '', status: 'unclear' }] }, { history: [] });
+ok(!du.findings.some((f) => f.rule === 'C7'), 'a document update is not asked for an owner and date (C9 covers documents)');
+const { pacedBy } = await imp('rules');
+ok(pacedBy('we will measure 5 parts per lot and send the results') === 'per lot' && pacedBy('salt-spray tests on the next 6 lots will be sent with the shipments') === 'next 6 lots' && pacedBy('we will send the root cause soon') === '', 'pacedBy matches lots and deliveries only');
 // a model-found match on operator error still reads as a repeat of operator error
 const hm = applyRules({ ...data, history_matches: [{ scar_key: 'SQE-1', kind: 'same_root_cause', current_quote: data.root_causes[0].quote, earlier_quote: 'operator set the sealer temperature too low' }] }, { history });
 ok(/Operator error for the second time/.test(hm.findings.find((f) => f.rule === 'H1').title), 'model match on operator error titled as a repeat');

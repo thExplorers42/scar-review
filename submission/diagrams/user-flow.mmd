@@ -1,0 +1,16 @@
+%%{init: {"flowchart": {"wrappingWidth": 210}}}%%
+flowchart TB
+  A["Engineer raises a SCAR in Jira Service Management"]
+  B["Supplier replies by email or on the portal"]
+  C["App checks the reply against the 8D steps and earlier SCARs"]
+  D{"Anything missing?"}
+  E["Engineer edits the drafted questions and sends them"]
+  F["Engineer accepts and a repeat watch starts"]
+  G["Same part fails again: engineer reopens the SCAR"]
+  H["Watch ends quietly: engineer closes it as effective"]
+  A --> B --> C --> D
+  D -- "yes" --> E
+  E --> B
+  D -- "no" --> F
+  F --> G
+  F --> H

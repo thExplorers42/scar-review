@@ -1,0 +1,153 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "H1",
+  "H2",
+  "P2"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "H1",
+   "title": "Operator error for the second time",
+   "quote": "the operator selected the wrong sealing recipe at the start of the night shift",
+   "include": true
+  },
+  {
+   "rule": "H2",
+   "title": "Same fix again, as in SQE-901, which didn't hold",
+   "quote": "the operator was retrained on recipe selection",
+   "include": true
+  },
+  {
+   "rule": "P2",
+   "title": "No date for what is still to come",
+   "quote": "peel test results for the next 10 lots will be sent with each delivery",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says an operator selected the wrong sealing recipe and the first-article peel test was skipped; stock was held, tested and replaced, the operator was retrained, WI-SL-01 was updated and peel results will be sent for the next 10 lots.",
+  "containment": {
+   "present": true,
+   "quote": "we held and peel-tested all 5120-P at our site (5,500 pouches, 60 failed), recalled 900 in transit (8 failed) and replaced lot P26-480 at your site.",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "we held and peel-tested all 5120-P at our site (5,500 pouches, 60 failed)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "recalled 900 in transit (8 failed)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "replaced lot P26-480 at your site"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "5,500 pouches, 60 failed), recalled 900 in transit (8 failed)"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot P26-490 is the first good lot."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Operator selected the wrong sealing recipe at start of night shift",
+    "quote": "the operator selected the wrong sealing recipe at the start of the night shift",
+    "category": "human_error",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "First-article peel test was skipped on that shift",
+    "quote": "the first-article peel test was skipped on that shift",
+    "category": "human_error",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "training",
+    "statement": "Operator retrained on recipe selection",
+    "quote": "the operator was retrained on recipe selection",
+    "owner_quote": "Owner: Production Supervisor",
+    "due_date": "2026-12-11",
+    "due_quote": "done 11 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Work instruction WI-SL-01 updated to rev F",
+    "quote": "Work instruction WI-SL-01 rev F is updated.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "peel test results for the next 10 lots will be sent with each delivery",
+   "method": "monitoring_plan"
+  },
+  "document_updates": [
+   {
+    "document": "work_instruction",
+    "quote": "Work instruction WI-SL-01 rev F is updated."
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "Sealers 2 and 3 were checked for the same recipe set-up and were correct."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "effectiveness",
+    "date": "",
+    "quote": "peel test results for the next 10 lots will be sent with each delivery"
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": [
+   {
+    "scar_key": "SQE-901",
+    "kind": "same_root_cause",
+    "explanation": "Both causes blame the operator for wrong sealer set-up (temperature vs recipe) on the same part.",
+    "current_quote": "the operator selected the wrong sealing recipe at the start of the night shift",
+    "earlier_quote": "the operator set the wrong sealing temperature"
+   },
+   {
+    "scar_key": "SQE-901",
+    "kind": "same_fix",
+    "explanation": "Both rely on retraining the operator on sealer set-up/recipe selection.",
+    "current_quote": "the operator was retrained on recipe selection",
+    "earlier_quote": "the operator was retrained on the sealer set-up"
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 5223,
+  "output_tokens": 1746,
+  "total_tokens": 6969
+ },
+ "ms": 8364,
+ "attempts": 1,
+ "caseId": "V14-history-repeat",
+ "wallSeconds": 9.2
+}

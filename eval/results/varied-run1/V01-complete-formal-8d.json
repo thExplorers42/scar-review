@@ -1,0 +1,129 @@
+{
+ "verdict": "ready",
+ "asked": [],
+ "pending": [],
+ "findings": [],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says the trim die punch wore past its clearance limit because maintenance was set by calendar and a 5-part visual sample missed the burrs. It sorted stock at all locations, changed the maintenance interval to a stroke count with an interlock, added a burr height gauge, and will send effectiveness data by 31 January 2027.",
+  "containment": {
+   "present": true,
+   "quote": "on 3 December we stopped shipments. We sorted all 4410-C stock in our warehouse (3,200 pcs, 41 rejected)",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "We sorted all 4410-C stock in our warehouse (3,200 pcs, 41 rejected)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "recalled the 800 pcs in transit (sorted, 9 rejected)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "our team sorted the 1,100 pcs at your site on 5 December (6 rejected)"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "3,200 pcs, 41 rejected"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot C26-131 is the first lot made after the fix and was 100% inspected with 0 rejects."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Trim die punch worn beyond clearance limit because die maintenance interval was set by calendar, not strokes.",
+    "quote": "the trim die punch was worn beyond its 0.05 mm clearance limit because the die maintenance interval was set by calendar, not by strokes",
+    "category": "method_process",
+    "verification": "verified_with_evidence",
+    "verification_quote": "burrs appeared on trial parts with the worn punch and disappeared with a new punch, measured on 30 parts each",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "Final check was a visual sample of 5 parts per lot, which cannot detect burr height below 0.1 mm.",
+    "quote": "the final check used a visual sample of 5 parts per lot, which cannot find a burr height below 0.1 mm",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "error_proofing",
+    "statement": "Die maintenance changed to every 50,000 strokes with a stroke counter interlock that stops the press.",
+    "quote": "Die maintenance changed to every 50,000 strokes with a stroke counter interlock that stops the press.",
+    "owner_quote": "Owner: L. Brandt",
+    "due_date": "2026-12-10",
+    "due_quote": "done 10 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "inspection_sorting",
+    "statement": "Burr height gauge added at final inspection, 32 parts per lot.",
+    "quote": "Burr height gauge added at final inspection, 32 parts per lot.",
+    "owner_quote": "Owner: J. Morales",
+    "due_date": "2026-12-11",
+    "due_quote": "done 11 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "process_change",
+    "statement": "Same die maintenance rule applied to the other 6 progressive dies; two punches near limit replaced.",
+    "quote": "The same die maintenance rule was applied to the other 6 progressive dies; two punches were found near the limit and replaced.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "the next 10 lots will be measured for burr height; the first 4 lots all measured below 0.02 mm",
+   "method": "monitoring_plan"
+  },
+  "document_updates": [
+   {
+    "document": "pfmea",
+    "quote": "PFMEA rev G and control plan rev H updated with the stroke limit"
+   },
+   {
+    "document": "control_plan",
+    "quote": "PFMEA rev G and control plan rev H updated with the stroke limit"
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "The same die maintenance rule was applied to the other 6 progressive dies; two punches were found near the limit and replaced."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "effectiveness",
+    "date": "2027-01-31",
+    "quote": "we will send the results of the rest by 31 January 2027"
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5503,
+  "output_tokens": 1972,
+  "total_tokens": 7475
+ },
+ "ms": 9498,
+ "attempts": 1,
+ "caseId": "V01-complete-formal-8d",
+ "wallSeconds": 11.5
+}

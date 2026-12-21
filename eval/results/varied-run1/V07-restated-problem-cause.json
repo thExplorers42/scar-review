@@ -1,0 +1,145 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "Q2",
+  "P2"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "Q2",
+   "title": "Root cause restates the problem",
+   "quote": "the seal was not strong enough.",
+   "include": true
+  },
+  {
+   "rule": "P2",
+   "title": "No date for what is still to come",
+   "quote": "peel-test results for the next 10 lots will be sent with each delivery.",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says stock at its site, in transit and at our site was tested/recalled/replaced, states the seal was not strong enough, and added a pressure sensor that stops the sealer, with documents updated and peel results to follow for 10 lots.",
+  "containment": {
+   "present": true,
+   "quote": "all 5120-P stock at our site (6,000 pouches) was peel-tested, 180 failed and were scrapped",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "all 5120-P stock at our site (6,000 pouches) was peel-tested, 180 failed and were scrapped"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "1,000 pouches in transit were recalled and tested (12 failed)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "lot P26-415 at your site was replaced"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "6,000 pouches) was peel-tested, 180 failed and were scrapped"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot P26-430 is the first lot made after the fix and passed peel testing."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Seal was not strong enough (restates the defect)",
+    "quote": "the seal was not strong enough.",
+    "category": "other",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": true
+   },
+   {
+    "type": "escape",
+    "statement": "Peel testing once per shift missed weak seals occurring between tests",
+    "quote": "peel testing was done once per shift, and the weak seals came between tests.",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "error_proofing",
+    "statement": "Pressure sensor fitted to sealer that stops machine if seal pressure drops below limit",
+    "quote": "the sealer now has a pressure sensor that stops the machine if seal pressure drops below the limit.",
+    "owner_quote": "Owner: Process Engineer",
+    "due_date": "2026-12-12",
+    "due_quote": "done 12 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "error_proofing",
+    "statement": "Same sensor fitted to the two other sealers",
+    "quote": "The two other sealers were fitted with the same sensor.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Work instruction WI-SL-02 rev E and PFMEA updated",
+    "quote": "Work instruction WI-SL-02 rev E and the PFMEA are updated.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "peel-test results for the next 10 lots will be sent with each delivery.",
+   "method": "monitoring_plan"
+  },
+  "document_updates": [
+   {
+    "document": "work_instruction",
+    "quote": "Work instruction WI-SL-02 rev E and the PFMEA are updated."
+   },
+   {
+    "document": "pfmea",
+    "quote": "Work instruction WI-SL-02 rev E and the PFMEA are updated."
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "The two other sealers were fitted with the same sensor."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "effectiveness",
+    "date": "",
+    "quote": "peel-test results for the next 10 lots will be sent with each delivery."
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5145,
+  "output_tokens": 1702,
+  "total_tokens": 6847
+ },
+ "ms": 8149,
+ "attempts": 1,
+ "caseId": "V07-restated-problem-cause",
+ "wallSeconds": 8.8
+}

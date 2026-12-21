@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ForgeReconciler, {
-  Box, Button, ButtonGroup, Checkbox, Heading, Inline, Label, Link, Lozenge, Modal, ModalBody, ModalFooter,
+  Box, Button, Checkbox, Heading, Inline, Label, Link, Lozenge, Modal, ModalBody, ModalFooter,
   ModalHeader, ModalTitle, ModalTransition, SectionMessage, Spinner, Stack, Strong, Text, TextArea, Textfield, Tooltip, xcss,
 } from '@forge/react';
 import { events, invoke } from '@forge/bridge';
@@ -8,6 +8,8 @@ import { acceptDraft, questionsDraft, repeatDraft } from '../lib/draft';
 
 const quoteBox = xcss({ backgroundColor: 'color.background.neutral', borderRadius: 'border.radius', padding: 'space.100' });
 const card = xcss({ borderColor: 'color.border', borderWidth: 'border.width', borderStyle: 'solid', borderRadius: 'border.radius', padding: 'space.150' });
+// Grows to fill the row from a zero base, so a long finding title wraps instead of squeezing the lozenge beside it.
+const fill = xcss({ flexGrow: 1, width: '0px' });
 const KIND = { missing: { label: 'Missing', appearance: 'default' }, weak: { label: 'Weak', appearance: 'moved' }, history: { label: 'Repeat', appearance: 'removed' }, followup: { label: 'Follow-up', appearance: 'new' } };
 const OUTCOME_APPEARANCE = (o) => (o.startsWith('accepted, then came back') ? 'removed' : o === 'closed as effective' ? 'success' : o.startsWith('accepted') ? 'inprogress' : 'default');
 
@@ -38,8 +40,8 @@ function Finding({ f, onToggle, checked }) {
   return (
     <Box xcss={card}>
       <Stack space="space.075">
-        <Inline spread="space-between" alignBlock="start" space="space.100">
-          <Checkbox isChecked={checked} onChange={() => onToggle(f.id)} label={f.title} />
+        <Inline alignBlock="start" space="space.100">
+          <Box xcss={fill}><Checkbox isChecked={checked} onChange={() => onToggle(f.id)} label={f.title} /></Box>
           <Lozenge appearance={kind.appearance}>{kind.label}</Lozenge>
         </Inline>
         {f.earlier ? (
@@ -211,7 +213,7 @@ const App = () => {
   const otherFindings = findings.filter((f) => !f.pending && f.kind !== 'history');
 
   const who = scar.contactName ? `${scar.contactName}, ${scar.supplierName}` : scar.supplierName;
-  const meta = [who, scar.part ? `Part ${scar.part}` : null, scar.lot ? `Lot ${scar.lot}` : null, scar.round > 1 ? `Round ${scar.round}` : null].filter(Boolean).join(' · ');
+  const meta = [scar.part ? `Part ${scar.part}` : null, scar.lot ? `Lot ${scar.lot}` : null, scar.round > 1 ? `Round ${scar.round}` : null].filter(Boolean).join(' · ');
   const summary = String(review?.summary || '').replace(/^(the )?supplier says:?\s*/i, '');
   const repeatKeys = historyFindings.length ? [...new Set(historyFindings.flatMap((f) => [f.earlier?.key, ...(f.earlier?.others || [])]).filter(Boolean))] : [];
   const pasteButton = <Button appearance="subtle" onClick={() => setModal('paste')} isDisabled={busy}>Add a reply received elsewhere</Button>;
@@ -223,7 +225,10 @@ const App = () => {
           <Lozenge appearance={{ success: 'success', moved: 'moved', removed: 'removed', inprogress: 'inprogress', new: 'new' }[view.lozenge?.type] || 'default'} isBold>{view.lozenge?.label}</Lozenge>
         </Inline>
         <Text weight="medium">{view.headline}</Text>
-        {meta ? <Text size="small" color="color.text.subtle">{meta}</Text> : null}
+        <Stack space="space.0">
+          {who ? <Text size="small" color="color.text.subtle">{who}</Text> : null}
+          {meta ? <Text size="small" color="color.text.subtle">{meta}</Text> : null}
+        </Stack>
         {scar.repeatOf ? <Text size="small" color="color.text.danger">Repeat of <Link href={`/browse/${scar.repeatOf}`}>{scar.repeatOf}</Link>: same supplier and part, inside its watch period.</Text> : null}
       </Stack>
 
@@ -258,16 +263,16 @@ const App = () => {
           <Heading size="xxsmall">Questions to send ({asked.length} of {findings.filter((f) => !f.pending).length})</Heading>
           {findings.filter((f) => f.kind === 'history').map((f) => <Finding key={f.id} f={f} checked={Boolean(included[f.id])} onToggle={toggle} />)}
           {otherFindings.map((f) => <Finding key={f.id} f={f} checked={Boolean(included[f.id])} onToggle={toggle} />)}
-          {pending.length ? <Text size="small" color="color.text.subtle">Promised for later, not asked now: {pending.map((p) => `${p.title.toLowerCase()}${p.pending.date ? ` (by ${fmtDate(p.pending.date)})` : ''}`).join('; ')}.</Text> : null}
+          {pending.length ? <Text size="small" color="color.text.subtle">Promised for later, not asked now: {pending.map((p) => `${p.title.toLowerCase()}${p.pending.date ? ` (by ${fmtDate(p.pending.date)})` : p.pending.when ? ` (${p.pending.when})` : ''}`).join('; ')}.</Text> : null}
           <Stack space="space.050">
             <Label labelFor="draft">Message to {scar.contactName || 'the supplier'} (you can edit it)</Label>
             <TextArea id="draft" value={draft} minimumRows={8} resize="vertical" onChange={(e) => { setDraft(e.target.value); setEdited(true); }} />
           </Stack>
-          <ButtonGroup>
+          <Inline space="space.100" shouldWrap>
             <Button appearance="primary" onClick={() => setModal('send')} isDisabled={busy || !asked.length || !draft.trim()}>Send to supplier</Button>
             <Button onClick={() => setModal('accept')} isDisabled={busy}>Accept anyway</Button>
             <Button appearance="subtle" onClick={() => run('reviewAgain')} isDisabled={busy}>Review again</Button>
-          </ButtonGroup>
+          </Inline>
         </Stack>
       ) : null}
 
@@ -318,10 +323,10 @@ const App = () => {
             <Label labelFor="repeat">Message to {scar.contactName || 'the supplier'} (you can edit it)</Label>
             <TextArea id="repeat" value={draft} minimumRows={6} onChange={(e) => { setDraft(e.target.value); setEdited(true); }} />
           </Stack>
-          <ButtonGroup>
+          <Inline space="space.100" shouldWrap>
             <Button appearance="primary" onClick={() => setModal('repeat')} isDisabled={busy || !draft.trim()}>Reopen and send</Button>
             <Button appearance="subtle" onClick={() => run('dismissRepeat')} isDisabled={busy}>Not the same problem</Button>
-          </ButtonGroup>
+          </Inline>
         </Stack>
       ) : null}
 

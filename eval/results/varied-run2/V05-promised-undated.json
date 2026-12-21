@@ -1,0 +1,144 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "P2"
+ ],
+ "pending": [
+  "C4",
+  "C5",
+  "C6",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "findings": [
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": false
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": false
+  },
+  {
+   "rule": "C6",
+   "title": "No permanent action",
+   "quote": "",
+   "include": false
+  },
+  {
+   "rule": "C8",
+   "title": "No effectiveness check",
+   "quote": "",
+   "include": false
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": false
+  },
+  {
+   "rule": "C10",
+   "title": "No check of similar parts",
+   "quote": "",
+   "include": false
+  },
+  {
+   "rule": "P2",
+   "title": "No date for what is still to come",
+   "quote": "We will send the 8D report as soon as possible.",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier reports containment done: held plant stock and in-transit caps, replaced lot M26-311 at customer, inspected held caps and scrapped 64 short shots; root cause and corrective actions not yet provided, 8D report promised without a date.",
+  "containment": {
+   "present": true,
+   "quote": "Containment is done. We put on hold all 6620-M stock at our plant (9,000 caps) and the 2,000 caps in transit, and we replaced lot M26-311 at your site.",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "We put on hold all 6620-M stock at our plant (9,000 caps)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "the 2,000 caps in transit"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "we replaced lot M26-311 at your site"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "Every held cap was inspected: 64 short shots were scrapped."
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot M26-322 is the first lot after the containment and is clean."
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "containment",
+    "type": "inspection_sorting",
+    "statement": "Held all 6620-M stock at plant and in transit, inspected every held cap and scrapped 64 short shots",
+    "quote": "Every held cap was inspected: 64 short shots were scrapped.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "containment",
+    "type": "other",
+    "statement": "Replaced lot M26-311 at customer site",
+    "quote": "we replaced lot M26-311 at your site",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": false,
+   "quote": "",
+   "method": "none"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": false,
+   "quote": ""
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [
+   {
+    "element": "full_8d",
+    "date": "",
+    "quote": "We will send the 8D report as soon as possible."
+   }
+  ],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 4956,
+  "output_tokens": 1241,
+  "total_tokens": 6197
+ },
+ "ms": 5919,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "V05-promised-undated",
+ "wallSeconds": 6.8
+}

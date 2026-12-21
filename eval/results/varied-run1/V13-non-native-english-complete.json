@@ -1,0 +1,94 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C4",
+  "C5",
+  "C6",
+  "C9"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C6",
+   "title": "No permanent action",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C9",
+   "title": "No document updates",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says the torque tool's calibration had expired, giving 18% lower torque. They sorted stock at all three locations, made the calibration software block expired tools, added a torque audit every 2 hours, and are sending monitoring data.",
+  "containment": {
+   "present": true,
+   "quote": "For containment we make the stop of delivery on 2 December.",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "We make the checking of all stock in our factory (7,500 pcs, 95 NG)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "also the parts on the way to you (1,000 pcs, 12 NG)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "our engineer go to your warehouse and check the 2,000 pcs there (21 NG)"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "7,500 pcs, 95 NG), also the parts on the way to you (1,000 pcs, 12 NG)"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "From lot T26-070 all parts are OK, this is first good lot."
+   }
+  },
+  "root_causes": [],
+  "actions": [],
+  "effectiveness": {
+   "present": true,
+   "quote": "we check 10 lots after the action, all torque inside limit, we will send the data with every shipment until end of January",
+   "method": "data_after_change"
+  },
+  "document_updates": [],
+  "read_across": {
+   "present": true,
+   "quote": "We also check all other 14 torque tools in factory"
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5293,
+  "output_tokens": 2540,
+  "total_tokens": 7833
+ },
+ "ms": 11853,
+ "attempts": 1,
+ "caseId": "V13-non-native-english-complete",
+ "wallSeconds": 12.5
+}

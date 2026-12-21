@@ -5,8 +5,8 @@ modules:
       resolver:
         function: resolver
       render: native
-      title: Supplier response review
-      label: Supplier response review
+      title: SCAR review
+      label: Supplier 8D
       dynamicProperties:
         function: panel-status
       displayConditions:
@@ -19,7 +19,7 @@ modules:
       resolver:
         function: admin-resolver
       render: native
-      title: Supplier response review
+      title: SCAR review
   jira:entityProperty:
     - key: scar-index
       entityType: issue
@@ -102,7 +102,7 @@ modules:
           - check-8d-text
   rovo:mcp:
     - key: scar-mcp
-      name: Supplier response review
+      name: SCAR review
       tools:
         - list-scars-needing-attention
         - get-scar-review

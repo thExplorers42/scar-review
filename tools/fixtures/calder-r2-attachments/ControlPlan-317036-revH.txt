@@ -1,0 +1,8 @@
+DEMO DATA - synthetic example, not a real document.
+Calder Packaging (demo) - Control plan, part 317036 - rev H (19 Dec 2026)
+
+Op 40 Heat seal
+  Characteristic: seal integrity (no gaps)   Method: visual, 100%            Frequency: continuous
+  Characteristic: peel strength              Method: peel test, 5 pcs         Frequency: hourly and after every restart (was every 4 h)
+  Characteristic: jaw temperature            Method: interlock + log           Frequency: every cycle
+  Reaction plan: stop, hold since last good check, notify quality

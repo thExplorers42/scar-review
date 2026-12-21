@@ -1,0 +1,108 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "Q5"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "Q5",
+   "title": "Extra inspection is the only fix",
+   "quote": "we added 100% visual inspection for flash at final inspection",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says cavity 3 parting line wear caused flash and that sampling inspection missed it. They sorted stock at their site, in transit and at the customer. They added 100% visual inspection, updated the control plan and checked related molds.",
+  "containment": {
+   "present": true,
+   "quote": "we held and sorted all 3310-G at our site (4,000 pcs, 120 with flash)",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "we held and sorted all 3310-G at our site (4,000 pcs, 120 with flash)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "recalled 500 pcs in transit (sorted, 11 rejected)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "sorted the 700 pcs at your warehouse (9 rejected)"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "4,000 pcs, 120 with flash"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot G26-104 is the first clean lot."
+   }
+  },
+  "root_causes": [
+   {
+    "type": "occurrence",
+    "statement": "Wear on the parting line of cavity 3 lets material escape, causing flash",
+    "quote": "wear on the parting line of cavity 3 lets material escape",
+    "category": "machine_equipment",
+    "verification": "verified_with_evidence",
+    "verification_quote": "Confirmed by measuring the parting line gap (0.04 mm against 0.01 mm on the other cavities) and by flash appearing only on cavity 3 parts.",
+    "restates_problem": false
+   },
+   {
+    "type": "escape",
+    "statement": "Final inspection checked only one part per cavity per shift, and flash started between checks",
+    "quote": "final inspection checked one part per cavity per shift, and the flash on cavity 3 started between checks",
+    "category": "measurement_inspection",
+    "verification": "not_stated",
+    "verification_quote": "",
+    "restates_problem": false
+   }
+  ],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "inspection_sorting",
+    "statement": "Added 100% visual inspection for flash at final inspection, in place since 9 December 2026",
+    "quote": "we added 100% visual inspection for flash at final inspection",
+    "owner_quote": "Owner: Quality Lead",
+    "due_date": "2026-12-09",
+    "due_quote": "in place since 9 December 2026",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "5 lots inspected since then with 0 flash found at your incoming inspection.",
+   "method": "data_after_change"
+  },
+  "document_updates": [
+   {
+    "document": "control_plan",
+    "quote": "Control plan updated (rev D)."
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "The same mold family (3310-H, 3310-J) was checked and shows no parting line wear."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5188,
+  "output_tokens": 1477,
+  "total_tokens": 6665
+ },
+ "ms": 7108,
+ "attempts": 1,
+ "caseId": "V06-inspection-only-fix",
+ "wallSeconds": 7.9
+}

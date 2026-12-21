@@ -68,7 +68,7 @@ const ATTENTION = {
 
 export const listScarsNeedingAttention = action('list-scars-needing-attention', async (payload, context, asUser) => {
   const settings = await getSettings();
-  if (!settings.projectKey) return { error: 'Supplier response review is not set up yet. A Jira admin can set it up in Apps, then Supplier response review.' };
+  if (!settings.projectKey) return { error: 'SCAR review is not set up yet. A Jira admin can set it up in Apps, then SCAR review.' };
   const limit = Math.max(1, Math.min(25, Number(payload.limit) || 10));
   const supplierFilter = String(payload.supplier || '').trim().toLowerCase();
   const issues = await search(`project = "${settings.projectKey}" AND scarState in ("${Object.keys(ATTENTION).join('", "')}") ORDER BY updated DESC`, {
@@ -158,10 +158,10 @@ export const getScarReview = action('get-scar-review', async (payload, context, 
     reviewedAt: review.createdAt || scar.lastReviewAt,
     replySummary: review.summary ? `(model summary) ${review.summary}` : undefined,
     findings: asked.map(findingOut),
-    stillToCome: pending.map((f) => ({ title: f.title, promisedBy: f.pending.date || 'no date given', supplierQuote: f.pending.quote })),
+    stillToCome: pending.map((f) => ({ title: f.title, promisedBy: f.pending.date || f.pending.when || 'no date given', supplierQuote: f.pending.quote })),
     draftMessage: asked.length ? draft : undefined,
     howItWasChecked: 'The model only extracted quotes from the supplier text; each quote was found in the reply, and fixed rules turned them into findings and questions.',
-    whereToAct: 'Open the request and use the Supplier response review panel to edit and send the questions, or to accept the response.',
+    whereToAct: 'Open the request and use the SCAR review panel to edit and send the questions, or to accept the response.',
   };
 });
 
@@ -189,7 +189,7 @@ export const getSupplierHistory = action('get-supplier-history', async (payload,
   let orgName;
   const issueKey = issueKeyFrom(payload);
   if (payload.supplier) {
-    if (!settings.serviceDeskId) return { error: 'Supplier response review is not set up yet.' };
+    if (!settings.serviceDeskId) return { error: 'SCAR review is not set up yet. A Jira admin can set it up in Apps, then SCAR review.' };
     const found = await findSupplier(payload.supplier, settings.serviceDeskId);
     if (!found.org) return { error: `No single supplier matches "${clip(payload.supplier, 60)}".`, suppliers: found.choices };
     orgId = String(found.org.id);
@@ -258,7 +258,7 @@ export const check8dText = action('check-8d-text', async (payload) => {
   return {
     verdict: { ready: 'Covers every 8D step', needs_more: 'Missing or weak steps', waiting_for_rest: 'Partial: the rest is promised', acknowledged: 'Not an 8D or corrective action reply' }[r.verdict],
     findings: asked.map(findingOut),
-    stillToCome: r.findings.filter((f) => f.pending).map((f) => ({ title: f.title, promisedBy: f.pending.date || 'no date given' })),
+    stillToCome: r.findings.filter((f) => f.pending).map((f) => ({ title: f.title, promisedBy: f.pending.date || f.pending.when || 'no date given' })),
     quotesDropped: dropped.length,
     note: 'Nothing was saved. Attachments and supplier history are not checked here; raise or open a SCAR for the full review.',
   };

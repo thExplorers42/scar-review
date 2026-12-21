@@ -1,0 +1,7 @@
+DEMO DATA - synthetic example, not a real document.
+Calder Packaging (demo) - Work instruction WI-SEAL-04 - rev 6 (19 Dec 2026)
+
+1. Scan the recipe barcode on the job card. The sealer loads the recipe; manual selection is disabled.
+2. Wait for the green READY light. The start button is locked until both jaws are at 180 C +/- 5 C for 2 minutes.
+3. After any stop or breakdown, seal 5 first-off pouches, check visually and peel test before packing.
+4. Record the first-off result on the job card.

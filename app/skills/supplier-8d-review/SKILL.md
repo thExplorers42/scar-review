@@ -4,13 +4,13 @@ description: Review supplier corrective action requests (SCARs) in Jira Service 
 license: MIT
 allowed-tools: list-scars-needing-attention get-scar-review get-supplier-history check-8d-text
 metadata:
-  app: Supplier response review
+  app: SCAR review
   domain: supplier quality, 8D, CAPA
 ---
 
 # Supplier 8D review
 
-A SCAR is a Jira Service Management request that asks a supplier to contain a quality problem, find its root cause and fix it. The supplier usually answers with an 8D report. Supplier response review checks each reply against the 8D steps, quotes the supplier's own words and drafts follow-up questions for the supplier quality engineer. These tools read that work; they never change a request.
+A SCAR is a Jira Service Management request that asks a supplier to contain a quality problem, find its root cause and fix it. The supplier usually answers with an 8D report. SCAR review checks each reply against the 8D steps, quotes the supplier's own words and drafts follow-up questions for the supplier quality engineer. These tools read that work; they never change a request.
 
 ## Pick the tool
 
@@ -21,7 +21,7 @@ A SCAR is a Jira Service Management request that asks a supplier to contain a qu
 | Whether a supplier has given the same root cause or fix before | `get-supplier-history` | `supplier` name, or `issueKey` of one of their SCARs |
 | A check of 8D text that isn't in Jira yet | `check-8d-text` | `replyText`: the full text, unchanged. `problem` if known. |
 
-In an MCP client, use the tools of the "Supplier response review" server whose names contain these keys.
+In an MCP client, use the tools of the "SCAR review" server whose names contain these keys.
 
 ## Read the results
 
@@ -40,13 +40,13 @@ In an MCP client, use the tools of the "Supplier response review" server whose n
 2. Quote the supplier exactly, in quotation marks, with the SCAR key.
 3. Put repeats first. "Operator error for the third time" matters more than a missing document. Show both quotes: this reply and the earlier SCAR.
 4. Keep it short: one line that answers the question, then a short list of findings by title, each with its quote and question.
-5. The engineer decides. Sending questions, accepting a response and closing a SCAR happen in the "Supplier response review" panel on the request. Point there with the request link (`url`); never say a reply was accepted or rejected.
+5. The engineer decides. Sending questions, accepting a response and closing a SCAR happen in the "SCAR review" panel on the request. Point there with the request link (`url`); never say a reply was accepted or rejected.
 6. Never rewrite the supplier's 8D for them. The questions ask the supplier to show their own evidence.
 
 ## When something goes wrong
 
 - `error` with "not found, or you do not have access": the key may be wrong, or the user can't see that request. Ask for the key.
 - `error` with `suppliers`: the name matched none or several. Show the choices and ask which one.
-- "not set up yet": a Jira admin sets the app up in Apps, then Supplier response review.
+- "not set up yet": a Jira admin sets the app up in Apps, then SCAR review.
 - `state` says the review didn't finish and `problem` gives the reason. Tell the user to open the request and use Review again. If the reason is the AI usage limit, it resets at the start of the next hour.
 - "No supplier reply has been reviewed yet": the SCAR is waiting for the supplier.

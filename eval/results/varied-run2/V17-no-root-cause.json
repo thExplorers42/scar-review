@@ -1,0 +1,121 @@
+{
+ "verdict": "needs_more",
+ "asked": [
+  "C4",
+  "C5"
+ ],
+ "pending": [],
+ "findings": [
+  {
+   "rule": "C4",
+   "title": "No root cause",
+   "quote": "",
+   "include": true
+  },
+  {
+   "rule": "C5",
+   "title": "No escape cause",
+   "quote": "",
+   "include": true
+  }
+ ],
+ "dropped": [],
+ "extraction": {
+  "is_corrective_action_response": true,
+  "summary": "Supplier says stock at its site, in transit and at the customer was checked, replaced the cutting blade and fitted a sensor length stop on the cutter, and is measuring 32 cables per lot for 8 lots. No root cause is stated.",
+  "containment": {
+   "present": true,
+   "quote": "all 6610-K at our site (3,000 pcs, 66 short), in transit (500 pcs, 9 short) and at your site (lot K26-099, 800 pcs, replaced) were checked",
+   "supplier_stock": {
+    "covered": true,
+    "quote": "all 6610-K at our site (3,000 pcs, 66 short)"
+   },
+   "in_transit": {
+    "covered": true,
+    "quote": "in transit (500 pcs, 9 short)"
+   },
+   "customer_stock": {
+    "covered": true,
+    "quote": "at your site (lot K26-099, 800 pcs, replaced)"
+   },
+   "quantities": {
+    "present": true,
+    "quote": "3,000 pcs, 66 short), in transit (500 pcs, 9 short)"
+   },
+   "clean_point": {
+    "present": true,
+    "quote": "Lot K26-110 is the first good lot."
+   }
+  },
+  "root_causes": [],
+  "actions": [
+   {
+    "kind": "corrective",
+    "type": "error_proofing",
+    "statement": "Cutting blade replaced and a sensor length stop fitted so the cutter cannot cycle unless the cable touches the stop.",
+    "quote": "the cutting blade was replaced and a length stop with a sensor was fitted, so the cutter cannot cycle unless the cable touches the stop",
+    "owner_quote": "Owner: Maintenance",
+    "due_date": "2026-12-09",
+    "due_quote": "done 9 December 2026",
+    "status": "done"
+   },
+   {
+    "kind": "preventive",
+    "type": "error_proofing",
+    "statement": "The other two cutters were fitted with the same stop.",
+    "quote": "The other two cutters were fitted with the same stop.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   },
+   {
+    "kind": "corrective",
+    "type": "document_update",
+    "statement": "Work instruction and control plan updated to rev B.",
+    "quote": "Work instruction and control plan rev B updated.",
+    "owner_quote": "",
+    "due_date": "",
+    "due_quote": "",
+    "status": "done"
+   }
+  ],
+  "effectiveness": {
+   "present": true,
+   "quote": "lengths of 32 cables per lot measured for the next 8 lots, all in tolerance so far",
+   "method": "monitoring_plan"
+  },
+  "document_updates": [
+   {
+    "document": "work_instruction",
+    "quote": "Work instruction and control plan rev B updated."
+   },
+   {
+    "document": "control_plan",
+    "quote": "Work instruction and control plan rev B updated."
+   }
+  ],
+  "read_across": {
+   "present": true,
+   "quote": "The other two cutters were fitted with the same stop."
+  },
+  "evidence_mentioned": [],
+  "isolated_claim": {
+   "present": false,
+   "quote": ""
+  },
+  "promised": [],
+  "previous_questions": [],
+  "history_matches": []
+ },
+ "usage": {
+  "input_tokens": 5068,
+  "output_tokens": 1474,
+  "total_tokens": 6542
+ },
+ "ms": 7173,
+ "attempts": 1,
+ "problems": [],
+ "caseId": "V17-no-root-cause",
+ "wallSeconds": 13.1
+}

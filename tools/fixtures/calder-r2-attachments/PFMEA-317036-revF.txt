@@ -1,0 +1,10 @@
+DEMO DATA - synthetic example, not a real document.
+Calder Packaging (demo) - Process FMEA, pouch sealing, sealer S2 - rev F (19 Dec 2026)
+Part 317036 (5 x 6.5 sterile barrier pouch), also 317034 and 317038
+
+Step 40 Heat seal | Failure mode: incomplete seal / seal gap | Effect: sterile barrier broken
+  Cause: run started before jaws reach set temperature  | S 9 | O 3 -> 1 | D 6 -> 2 | RPN 162 -> 18
+  Prevention control (new): temperature interlock, start locked until both jaws at 180 C +/- 5 C for 2 min
+  Cause: wrong recipe selected by hand                    | S 9 | O 3 -> 1 | D 5 -> 2 | RPN 135 -> 18
+  Prevention control (new): recipe selected by barcode scan
+  Detection control (new): first-off seal check and peel test after every restart

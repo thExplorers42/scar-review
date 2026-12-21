@@ -114,7 +114,7 @@ export async function dailyWatch() {
     const s = i.properties?.scar || {};
     await patchScar(i.key, { state: 'watch_ended', watchEndedAt: new Date().toISOString() });
     try {
-      await addComment(i.key, `Effectiveness watch ended: no repeat from this supplier for this part in ${s.watchDays || 90} days. You can close this SCAR as effective from the Supplier response review panel.`, { internal: true });
+      await addComment(i.key, `Effectiveness watch ended: no repeat from this supplier for this part in ${s.watchDays || 90} days. You can close this SCAR as effective from the SCAR review panel.`, { internal: true });
     } catch (e) {
       console.warn('watch note failed', i.key, e.message);
     }

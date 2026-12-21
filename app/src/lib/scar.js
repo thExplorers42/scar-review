@@ -159,6 +159,9 @@ export async function supplierHistory(scar, issueKey, projectKey, max = 8) {
   const earlier = issues.filter((i) => Date.parse(when(i.properties?.scar, i.fields.created)) < Date.parse(mine)).slice(0, max);
   return earlier.map((i) => {
     const s = i.properties?.scar || {};
+    // An engineer who marked this SCAR as "not the same problem" as the earlier one has ruled out a repeat.
+    const ruledOut = (s.dismissedRepeats || []).some((r) => r?.key === issueKey);
+    const failedAgain = !ruledOut && Boolean(s.acceptedAt && samePart(s.part, scar.part));
     return {
       key: i.key,
       created: s.raisedOn || (i.fields.created || '').slice(0, 10),
@@ -168,8 +171,8 @@ export async function supplierHistory(scar, issueKey, projectKey, max = 8) {
       state: s.state || '',
       part: s.part || '',
       // The earlier fix didn't hold if a repeat was flagged, or if an accepted SCAR's part is failing again now.
-      cameBack: Boolean(s.repeat?.key) || Boolean(s.acceptedAt && samePart(s.part, scar.part)),
-      outcome: !s.repeat?.key && s.acceptedAt && samePart(s.part, scar.part) ? `${outcomeOf(s)}, then the part failed again` : outcomeOf(s),
+      cameBack: Boolean(s.repeat?.key) || failedAgain,
+      outcome: !s.repeat?.key && failedAgain ? `${outcomeOf(s)}, then the part failed again` : outcomeOf(s),
       rootCauses: s.digest?.rootCauses || [],
       actions: s.digest?.actions || [],
     };

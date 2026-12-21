@@ -63,6 +63,11 @@ const fmtDate = (iso) => {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 };
 
+// A promise paced by production has its own schedule even without a calendar date: "peel-test results for the next
+// 10 lots will be sent with each delivery". Asking for a date there would be pedantic, so it is not an undated promise.
+const PACED = /\b(?:next|following|coming|first|each|every)\s+(?:\d+\s+|few\s+|several\s+)?(?:production\s+)?(?:lots?|batch(?:es)?|deliver(?:y|ies)|shipments?|consignments?|orders?|runs?)\b|\bwith\s+(?:each|every|the|our|all|future)\s+(?:\w+\s+)?(?:deliver(?:y|ies)|shipments?|lots?|batch(?:es)?|consignments?)\b|\bper\s+(?:lot|batch|delivery|shipment)\b/i;
+export const pacedBy = (quote) => (String(quote || '').match(PACED) || [])[0] || '';
+
 /**
  * @param data verified extraction (see extract.js verifyQuotes)
  * @param ctx { attachments: [{filename, created}], attachmentsUnknown, firstReplyAt, previousQuestions: [{id, rule, question}], history: [...] }
@@ -91,7 +96,7 @@ export function applyRules(data, ctx = {}) {
   const promisedFor = (...elements) => (data.promised || []).find((p) => elements.includes(p.element) || p.element === 'full_8d');
   const pendingOr = (rule, elements, fields) => {
     const p = promisedFor(...elements);
-    if (p) add(rule, { ...fields, include: false, pending: { date: p.date, quote: p.quote } });
+    if (p) add(rule, { ...fields, include: false, pending: { date: p.date, when: p.date ? '' : pacedBy(p.quote), quote: p.quote } });
     else add(rule, fields);
   };
 
@@ -168,7 +173,9 @@ export function applyRules(data, ctx = {}) {
       const a = perm.find((x) => x.type === 'inspection_sorting');
       pendingOr('Q5', ['corrective_action'], { quote: a.quote, question: `The permanent action is added inspection (“${short(a.quote, 100)}”). What will remove the cause itself, so inspection isn't the only safeguard?` });
     }
-    const loose = perm.filter((a) => a.status !== 'done' && (!a.owner_quote || !a.due_date));
+    // Document updates are checked by C9 (which documents, which revision), not here: "we update the control plan
+    // (rev K)" names its result, and asking who owns it would be pedantic.
+    const loose = perm.filter((a) => a.type !== 'document_update' && a.status !== 'done' && (!a.owner_quote || !a.due_date));
     if (loose.length) {
       add('C7', {
         quote: loose[0].quote,
@@ -285,7 +292,7 @@ export function applyRules(data, ctx = {}) {
   }
   // An undated promise is covered when the supplier dated the full 8D (everything comes with it).
   const full8dDated = (data.promised || []).some((p) => p.element === 'full_8d' && p.date);
-  const undated = full8dDated ? [] : (data.promised || []).filter((p) => !p.date);
+  const undated = full8dDated ? [] : (data.promised || []).filter((p) => !p.date && !pacedBy(p.quote));
   if (undated.length) {
     add('P2', { quote: undated[0].quote, question: `When will you send the ${listText([...new Set(undated.map((p) => ELEMENT_WORDS[p.element] || 'rest'))])}? Please give a date.` });
   }
@@ -300,7 +307,7 @@ export function applyRules(data, ctx = {}) {
   return {
     findings,
     verdict,
-    pending: pending.map((f) => ({ rule: f.rule, date: f.pending.date, quote: f.pending.quote })),
+    pending: pending.map((f) => ({ rule: f.rule, date: f.pending.date, when: f.pending.when || '', quote: f.pending.quote })),
     counts: { asked: asked.length, weak: asked.filter((f) => f.kind === 'weak').length, missing: asked.filter((f) => f.kind === 'missing').length, history: asked.filter((f) => f.kind === 'history').length },
   };
 }
