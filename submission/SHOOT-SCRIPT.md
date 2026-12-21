@@ -122,9 +122,10 @@ tested it. Every step is covered. I accept, and for ninety days it watches for t
 words."
 
 **Client:** Claude Code in a terminal, signed in beforehand (checklist, step 4).
-**Do:** type exactly `Summarise Calder Packaging's SCAR history for our quarterly supplier review.`
-**Appears:** a call to `get-supplier-history`, then the answer: two operator-error causes, then the interlock. The wording differs
-every time; retake if it misses the repeat.
+**Do:** type exactly `I meet Calder Packaging tomorrow for the quarterly supplier review. Write me a one-page brief from our SCARs.`
+**Appears:** the `same-fault` skill loads, then calls to `get-supplier-history`, `list-scars-needing-attention` and `get-scar-review`,
+then a one-page brief with Calder's answers quoted by SCAR. Cut the wait (a test run took about 2 minutes). Hold on the tool calls, then on
+the table of root causes. The wording differs every time; retake if it misses the repeat. A real run: `submission/proof/mcp-agent-supplier-review.txt`.
 
 ### Shot 11 · Ninety days (2:34–2:43)
 **Say:** "Brightwater changed a resin without telling us. Ninety days on, no repeat. *Now* I close it."
@@ -157,7 +158,7 @@ every time; retake if it misses the repeat.
 4. [ ] **MCP:** switch on with `../tools/mcp-enable "Same Fault"`, or admin.atlassian.com → Apps → Sites → your site → Connected
    apps → Same Fault → View app details → **Expose tools to MCP-compatible apps** → Enable. Then
    `claude mcp add --transport http same-fault https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`,
-   `claude`, `/mcp`, sign in, `/clear`. The sign-in page shows your email: never record it.
+   copy `skills/same-fault` to `.claude/skills/` in the folder you film from, `claude`, `/mcp`, sign in, `/clear`. The sign-in page shows your email: never record it.
 5. [ ] **Tour:** open the list and one panel once and click **Skip**, so the tour doesn't appear mid-shot.
 6. [ ] **Props:** print `8d.html`; open `email.html` and the CSV once. Widen the CSV's columns.
 7. [ ] **Screen:** 1920 × 1080, full screen, zoom 110%, light theme, left sidebar collapsed, one tab, Do Not Disturb on. Terminal at 20 pt.

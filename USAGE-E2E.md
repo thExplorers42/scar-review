@@ -169,7 +169,7 @@ claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c395
 | `get-supplier-history` | A supplier's root causes and fixes in their words, grouped by category (`rootCausesByCategory`), with repeats and training-only fixes |
 | `check-8d-text` | A check of pasted 8D text. It saves nothing and cannot see attachments or history. |
 
-All four were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method.
+All four were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method. [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) adds whole jobs for outside agents; Claude Code used it on production 2.8.0 to write a supplier review brief (`submission/proof/mcp-agent-supplier-review.txt`).
 
 Example prompt: "Summarise Calder Packaging's SCAR history for our quarterly supplier review."
 

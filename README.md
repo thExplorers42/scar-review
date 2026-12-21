@@ -173,6 +173,14 @@ stateDiagram-v2
 | `get-supplier-history` | A supplier's root causes and fixes in their own words, repeats, training-only fixes, failures after acceptance |
 | `check-8d-text` | A check of pasted 8D text against the same rules; saves nothing |
 
+### Bonus: Best app with Atlassian MCP
+
+Before a supplier review, an engineer asks their own assistant: *"I meet Calder Packaging tomorrow for the quarterly supplier review. Write me a one-page brief from our SCARs."* The assistant pulls the record through Atlassian's MCP server and shows that Calder blamed the operator twice and retrained people both times, in Calder's own words.
+
+- **Four read-only tools** (above), served by `rovo:mcp` and run as the signed-in person.
+- **An open skill for any agent:** [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) teaches three jobs: a supplier review brief, morning triage, and checking a reply before it goes into Jira. For Claude Code, copy the folder to `.claude/skills/`.
+- **Proof:** [a full run by Claude Code](submission/proof/mcp-agent-supplier-review.txt) on the production app, with every tool call and the finished brief. Repeat it with `tools/mcp/agent-run.sh`.
+
 The actions only read. Sending, accepting and closing stay in the panel, behind the engineer's click. [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) is both the Rovo skill module and an open Agent Skills file that third-party agents using the MCP tools can load.
 
 ## Review quality

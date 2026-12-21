@@ -231,7 +231,9 @@ The MCP server signs a person in with OAuth, and the tools read Jira as that per
 
 **Judges:** MCP tools are off by default on each site. An organisation admin turns them on at admin.atlassian.com → Apps → Sites → your site → Connected apps → Same Fault → View app details → **Expose tools to MCP-compatible apps** → Enable. The endpoint is `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
 
-*(Proof: `submission/proof/mcp-logs.txt`, a real MCP client's calls and the matching `forge logs` lines.)*
+A second open skill, [`skills/same-fault/SKILL.md`](https://github.com/thexplorers42/scar-review/blob/main/skills/same-fault/SKILL.md), teaches outside agents three whole jobs: a supplier review brief, morning triage, and checking a reply before it goes into Jira. We gave it to Claude Code with only the MCP tools and asked for a brief before a supplier meeting. It made five tool calls on production and wrote the brief, quoting both earlier "operator error" answers. The full run is in `submission/proof/mcp-agent-supplier-review.txt`.
+
+*(Proof of each tool: `submission/proof/mcp-logs.txt`, a real MCP client's calls and the matching `forge logs` lines.)*
 
 ## Bonus: Best Agents
 

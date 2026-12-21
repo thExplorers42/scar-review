@@ -1,0 +1,73 @@
+# Outside agent run: Claude Code (headless) with skills/same-fault/SKILL.md and the Same Fault MCP tools
+# Production build 2.8.0, 21 Dec 2026 (UTC). Run with tools/mcp/agent-run.sh. The skill text is cut from this transcript, results are cut at 500 characters.
+# Site host replaced with <site>. The companies are fictional example data.
+
+> I meet Calder Packaging tomorrow for the quarterly supplier review. Write me a one-page brief from our SCARs.
+
+MCP servers: [('same-fault', 'connected')] 
+
+TOOL CALL  Skill {"skill": "same-fault", "args": "Write a one-page brief for tomorrow's quarterly supplier review with Calder Packaging"}
+  RESULT Launching skill: same-fault 
+
+  (the agent now has the text of SKILL.md)
+
+TOOL CALL  ToolSearch {"query": "select:mcp__same-fault__get-supplier-history,mcp__same-fault__get-scar-review,mcp__same-fault__list-scars-needing-attention,mcp__same-fault__check-8d-text"}
+  RESULT     
+
+TOOL CALL  mcp__same-fault__get-supplier-history {"supplier": "Calder Packaging"}
+TOOL CALL  mcp__same-fault__list-scars-needing-attention {"supplier": "Calder Packaging", "limit": 25}
+  RESULT {"supplier":"Calder Packaging","scarCount":3,"openCount":1,"rootCauseCounts":{"human_error":2},"rootCausesByCategory":{"human_error":[{"key":"SQE-52","quote":"operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch."},{"key":"SQE-51","quote":"the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size."}]},"fixedByTrainingOnly":["SQE-52","SQE-51"],"acceptedButFailedAgain":["SQE-52","SQE-51"],"scars":[{"key":"SQE-56","ra 
+
+  RESULT {"count":0,"scars":[],"message":"Nothing needs you right now: every open SCAR is with the supplier or being watched."} 
+
+
+AGENT: The history shows one open SCAR that isn't on the attention list, so I'm checking the individual records before writing. 
+
+TOOL CALL  mcp__same-fault__get-scar-review {"issueKey": "SQE-56"}
+TOOL CALL  mcp__same-fault__get-scar-review {"issueKey": "SQE-52"}
+TOOL CALL  mcp__same-fault__get-scar-review {"issueKey": "SQE-51"}
+  RESULT {"issueKey":"SQE-56","summary":"Seal gap on sterile barrier pouch, part 317036, lot L26-1042","status":"Waiting for support","url":"https://<site>/browse/SQE-56","supplier":"Calder Packaging","contact":"Dana Whitfield","part":"317036","lot":"L26-1042","round":1,"state":"Waiting for a reply from Calder Packaging.","message":"No supplier reply has been reviewed yet."} 
+
+  RESULT {"issueKey":"SQE-52","summary":"Seal width below specification on sterile barrier pouch, part 317036, lot L26-0311","status":"Resolved","url":"https://<site>/browse/SQE-52","supplier":"Calder Packaging","contact":"Dana Whitfield","part":"317036","lot":"L26-0311","round":1,"state":"Closed as effective.","reviewedAt":"2026-12-21T23:37:05.354Z","replySummary":"(model summary) Supplier says the setter chose the wrong sealing recipe, sorted and scrapped 210 narrow-seal pouches from warehouse stock, a 
+
+  RESULT {"issueKey":"SQE-51","summary":"Low peel strength on sterile barrier pouch, part 317036, lot L25-0877","status":"Resolved","url":"https://<site>/browse/SQE-51","supplier":"Calder Packaging","contact":"Dana Whitfield","part":"317036","lot":"L25-0877","round":1,"state":"Closed as effective.","reviewedAt":"2026-12-21T23:37:01.621Z","replySummary":"(model summary) Supplier says lot L25-0877 was quarantined at its site and replaced with lot L25-0902. It blames the operator for not following the seali 
+
+
+AGENT: # Calder Packaging: quarterly supplier review, 23 December 2026
+**Contact on the SCARs:** Dana Whitfield | **Record:** 3 SCARs, all on sterile barrier pouch 317036; 1 open
+
+**Main point:** Part 317036 has had three seal-related SCARs in about 13 months. Calder blamed the operator for the first two and fixed both with retraining or a reminder. The goal tomorrow is a process change, not another retraining.
+
+### The pattern
+| SCAR | Raised | Problem | Calder's root cause | Calder's fix |
+|---|---|---|---|---|
+| [SQE-51](https://<site>/browse/SQE-51) | 4 Nov 2025 | Low peel strength, lot L25-0877 | "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size." | "the operator was retrained on the work instruction on 10 November 2025." |
+| [SQE-52](https://<site>/browse/SQE-52) | 14 Mar 2026 | Seal width below spec, lot L26-0311 | "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch." | "the setter has been retrained"; "a reminder was posted at the sealer" |
+| [SQE-56](https://<site>/browse/SQE-56) | 21 Dec 2026 | Seal gap, lot L26-1042 | No reviewed reply yet | None yet |
+
+The defects differ, and SQE-56 has no stated cause, so a shared cause is a question to raise, not a finding.
+
+### Gaps in both earlier replies
+- No explanation of why inspection missed the defect.
+- No PFMEA, control plan or work instruction update.
+- No check of similar parts or lines.
+- Containment didn't mention stock in transit or at our site.
+
+### Questions to ask
+1. **SQE-56 (my suggestion):** What is contained so far for L26-1042, at your site, in transit and at ours? When will we have your 8D?
+2. **Cause (SQE-52 draft):** "This is the second time operator error has been given as the root cause for your parts: SQE-51 (4 Nov 2025). What in the process keeps allowing it, and what will change there?"
+3. **Escape (both drafts):** "Why did your inspection or testing not catch this before shipping? Where in your control plan should it have been detected?"
+4. **Proof (SQE-52 draft):** "How will you show that the actions work? For example, inspection results for the first lots after the change, or a defined monitoring period with a target."
+5. **Read-across (both drafts):** "Have you checked other part numbers or lines that use the same process? What did you find?"
+
+### Aim to leave with (my suggestion)
+Confirmed containment for L26-1042, an 8D due date, and a named owner and date for a process control, such as locking the sealing recipe to the pouch size.
+
+---
+
+**Before you go in (not for Calder):**
+- **We closed both earlier SCARs as effective.** Calder may point that out. The reviews listing these gaps are dated 21 December 2026, and I can't tell whether the questions were ever sent.
+- **Check SQE-56 in Jira.** Its status is "Waiting for support", but Same Fault says it is waiting for Calder's reply. Make sure nothing has come in unreviewed.
+- **This covers SCARs only.** I had no delivery, volume or PPM data. 
+
+(success, 9 turns, 125 s)
