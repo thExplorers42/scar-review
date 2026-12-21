@@ -1,6 +1,6 @@
-# SPEC.md: SCAR review for Jira Service Management
+# SPEC.md: Same Fault for Jira Service Management
 
-The UI name is "SCAR review" (panel label "Supplier 8D"; see DECISIONS #14). The registered Forge app name is also "SCAR review" (renamed from `scar-probe` on 21 Dec; DECISIONS #17). The video and pitch use the metaphors; the product uses plain Atlassian words.
+The UI name is "Same Fault" (panel label "Supplier 8D"; see DECISIONS #14). The registered Forge app name is also "Same Fault" (renamed from `scar-probe` on 21 Dec; DECISIONS #17). The video and pitch use the metaphors; the product uses plain Atlassian words.
 
 ## Golden journey
 
@@ -30,8 +30,9 @@ The UI name is "SCAR review" (panel label "Supplier 8D"; see DECISIONS #14). The
 | Screen | Module | Content |
 |---|---|---|
 | Request side panel (agent view) | `jira:issueContext`, with `dynamicProperties` for the collapsed lozenge | Verdict line; findings (title, quoted supplier sentence, question, source link, include toggle); history card; editable draft; one primary button; secondary actions (Accept, Review again, Add a reply received elsewhere). States: not a SCAR, waiting for reply, reviewing, needs more, waiting for rest, ready, watching, repeat found, watch ended, closed, error, quota exceeded |
-| Setup page (admin) | `jira:adminPage` | Pick the service project; create the SCAR request type; settings (watch window, reply checklist on create, model); optional demo data (suppliers, contacts, imported history); health checks |
-| Rovo agent | `rovo:agent` and `action` modules | "SCAR reviewer" with conversation starters |
+| SCAR list (Queues → Same Fault) | `jiraServiceManagement:queuePage` | Every SCAR the user can see: state, root cause, next step; count tiles that filter; root causes by supplier |
+| Setup page (admin) | `jira:adminPage` | Pick the service project; create the SCAR request type; settings (watch window, reply checklist on create, model); optional example data (suppliers, contacts, imported history); health checks |
+| Rovo agent | `rovo:agent` and `action` modules | "Same Fault" with conversation starters |
 | MCP | `rovo:mcp` | The same actions as tools |
 
 ## Atlassian pieces used

@@ -1,4 +1,4 @@
-# SCAR review: Forge app
+# Same Fault: Forge app
 
 The app's source. See the [repository README](../README.md) for what it does, how to install it and how it works.
 

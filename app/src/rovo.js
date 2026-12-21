@@ -1,4 +1,4 @@
-// Rovo actions for the "SCAR reviewer" agent, also exposed as MCP tools (manifest: rovo:mcp).
+// Rovo actions for the "Same Fault" agent, also exposed as MCP tools (manifest: rovo:mcp).
 //
 // Every action only reads, and reads Jira as the person asking (api.asUser), so it returns only requests they
 // can see. "check-8d-text" runs the same extraction and rules as the panel on text pasted into the chat and
@@ -10,13 +10,13 @@ import { extract, verifyQuotes } from './lib/extract';
 import { applyRules } from './lib/rules';
 import { questionsDraft } from './lib/draft';
 import { headline } from './lib/view';
+import { LATE_AFTER_DAYS } from './lib/overview';
 import { clip } from './lib/text';
 import { samePart } from './lib/scar';
 
 const KEY_RE = /^[A-Z][A-Z0-9_]+-\d+$/;
 const DAY = 86400000;
 // A supplier that hasn't answered our last message after this many days is listed as late.
-const LATE_AFTER_DAYS = 10;
 
 /** Picks the issue key from the input, or from the issue the person is viewing when Rovo passes it. */
 function issueKeyFrom(payload) {
@@ -68,7 +68,7 @@ const ATTENTION = {
 
 export const listScarsNeedingAttention = action('list-scars-needing-attention', async (payload, context, asUser) => {
   const settings = await getSettings();
-  if (!settings.projectKey) return { error: 'SCAR review is not set up yet. A Jira admin can set it up in Apps, then SCAR review.' };
+  if (!settings.projectKey) return { error: 'Same Fault is not set up yet. A Jira admin can set it up in Jira settings, under Apps.' };
   const limit = Math.max(1, Math.min(25, Number(payload.limit) || 10));
   const supplierFilter = String(payload.supplier || '').trim().toLowerCase();
   const issues = await search(`project = "${settings.projectKey}" AND scarState in ("${Object.keys(ATTENTION).join('", "')}") ORDER BY updated DESC`, {
@@ -166,13 +166,13 @@ export const getScarReview = action('get-scar-review', async (payload, context, 
     stillToCome: pending.map((f) => ({ title: f.title, promisedBy: f.pending.date || f.pending.when || 'no date given', supplierQuote: f.pending.quote })),
     draftMessage: asked.length ? draft : undefined,
     howItWasChecked: 'The model only extracted quotes from the supplier text; each quote was found in the reply, and fixed rules turned them into findings and questions.',
-    whereToAct: 'Open the request and use the SCAR review panel to edit and send the questions, or to accept the response.',
+    whereToAct: 'Open the request and use the Same Fault panel to edit and send the questions, or to accept the response.',
   };
 });
 
 // ---------------------------------------------------------------- get-supplier-history
 
-const normName = (s) => String(s || '').toLowerCase().replace(/\(demo\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const normName = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /**
  * Finds a supplier (a JSM organization of the configured service project) by name.
@@ -194,7 +194,7 @@ export const getSupplierHistory = action('get-supplier-history', async (payload,
   let orgName;
   const issueKey = issueKeyFrom(payload);
   if (payload.supplier) {
-    if (!settings.serviceDeskId) return { error: 'SCAR review is not set up yet. A Jira admin can set it up in Apps, then SCAR review.' };
+    if (!settings.serviceDeskId) return { error: 'Same Fault is not set up yet. A Jira admin can set it up in Jira settings, under Apps.' };
     const found = await findSupplier(payload.supplier, settings.serviceDeskId);
     if (!found.org) return { error: `No single supplier matches "${clip(payload.supplier, 60)}".`, suppliers: found.choices };
     orgId = String(found.org.id);

@@ -1,7 +1,10 @@
 // Resolver for the setup page (jira:adminPage).
 import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
-import { getSettings, saveSettings } from './lib/store';
+import { getScar, getSettings, saveSettings } from './lib/store';
+import { search } from './lib/jira';
+import { ALL_STATES } from './lib/overview';
+import { openTour } from './lib/tour';
 import { seedSuppliers } from './lib/seed';
 import { pushJob } from './backend';
 
@@ -27,8 +30,24 @@ async function requireAdmin() {
   if (!p?.permissions?.ADMINISTER?.havePermission) throw new Error('Only Jira admins can change this setup.');
 }
 
+// The SCAR list shows under Queues only in the project that has this property (see the queuePage display condition).
+const PROJECT_FLAG = 'scar-review-project';
+async function flagProject(settings, projectKey) {
+  await j(true, route`/rest/api/3/project/${projectKey}/properties/${PROJECT_FLAG}`, 'PUT', { enabled: true });
+  if (settings.flaggedProject && settings.flaggedProject !== projectKey) {
+    await j(true, route`/rest/api/3/project/${settings.flaggedProject}/properties/${PROJECT_FLAG}`, 'DELETE').catch((e) => console.warn('could not clear the old project', e.message));
+  }
+  await saveSettings({ flaggedProject: projectKey });
+}
+
+resolver.define('openTour', ({ payload, context }) => openTour(context.accountId, payload?.screen));
+
 resolver.define('getSetup', async () => {
   const settings = await getSettings();
+  // Sites set up before the SCAR list existed: turn it on the next time an admin opens this page.
+  if (settings.projectKey && settings.flaggedProject !== settings.projectKey) {
+    await flagProject(settings, settings.projectKey).catch((e) => console.warn('could not turn on the SCAR list', e.message));
+  }
   const desks = await j(true, route`/rest/servicedeskapi/servicedesk?limit=100`).catch(() => ({ values: [] }));
   let requestType = null;
   if (settings.serviceDeskId && settings.requestTypeId) {
@@ -63,6 +82,8 @@ resolver.define('runSetup', async ({ payload }) => {
     }, { 'X-ExperimentalApi': 'opt-in' });
   }
   const settings = await saveSettings({ projectKey: desk.projectKey, serviceDeskId, requestTypeId: String(rt.id) });
+  // The list is an extra: setup still counts as done if Jira refuses the project property.
+  await flagProject(settings, desk.projectKey).catch((e) => console.warn('could not turn on the SCAR list', e.message));
   return { ok: true, settings };
 });
 
@@ -78,8 +99,8 @@ resolver.define('loadDemo', async ({ payload }) => {
   if (!settings.requestTypeId) return { ok: false, error: 'Run setup first.' };
   const busySince = Date.parse(settings.demo?.at || 0);
   const stillRunning = (settings.demo?.status === 'running' || settings.demo?.status === 'queued') && Date.now() - busySince < 10 * 60 * 1000;
-  if (stillRunning) return { ok: false, error: 'Demo data is already loading.' };
-  if (settings.demo?.status === 'done') return { ok: false, error: 'Demo data was already added.' };
+  if (stillRunning) return { ok: false, error: 'Example data is already being added.' };
+  if (settings.demo?.status === 'done') return { ok: false, error: 'Example data was already added.' };
   const me = await j(true, route`/rest/api/3/myself`);
   const adminEmail = me.emailAddress || String(payload?.email || '').trim();
   const suppliers = await seedSuppliers({ serviceDeskId: settings.serviceDeskId, adminEmail });
@@ -88,19 +109,21 @@ resolver.define('loadDemo', async ({ payload }) => {
   return { ok: true };
 });
 
-// Deletes the demo requests (this project's issues labelled demo-data), so the demo can be added again from the start.
-// The demo customers and organisations stay; adding the demo again reuses them.
+// Deletes the example SCARs, so they can be added again from the start. The suppliers and contacts stay and are reused.
+// A SCAR counts as an example only if the loader marked it (its `scar` property) or listed it when creating it.
 resolver.define('removeDemo', async () => {
   await requireAdmin();
   const settings = await getSettings();
   if (!settings.projectKey) return { ok: false, error: 'Run setup first.' };
-  const jql = `project = "${settings.projectKey}" AND labels = "demo-data"`;
-  const found = await j(false, route`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=100`);
-  const keys = (found?.issues || []).map((i) => i.key);
+  const found = await search(`project = "${settings.projectKey}" AND scarState in ("${ALL_STATES.join('", "')}")`, { fields: ['labels'], properties: ['scar'], max: 300 });
+  // `demo-data` is the label used by versions before 2.7.
+  const keys = new Set(found.filter((i) => i.properties?.scar?.example || (i.fields?.labels || []).includes('demo-data')).map((i) => i.key));
+  // Search can lag a few seconds behind; the loader's own list covers requests it created moments ago.
+  for (const key of settings.demo?.created || []) if (!keys.has(key) && (await getScar(key).catch(() => null))?.example) keys.add(key);
   for (const key of keys) await j(false, route`/rest/api/3/issue/${key}`, 'DELETE');
   await saveSettings({ demo: null });
-  console.log('demo removed', JSON.stringify({ count: keys.length }));
-  return { ok: true, deleted: keys };
+  console.log('example data removed', JSON.stringify({ count: keys.size }));
+  return { ok: true, deleted: [...keys] };
 });
 
 export const adminHandler = resolver.getDefinitions();

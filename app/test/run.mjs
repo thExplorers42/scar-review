@@ -15,7 +15,7 @@ for (const f of fs.readdirSync(lib)) {
   fs.writeFileSync(path.join(tmp, f.replace(/\.js$/, '.mjs')), src);
 }
 fs.writeFileSync(path.join(tmp, 'stub-llm.mjs'), 'export const chat = async () => { throw new Error("no llm in tests"); };');
-fs.writeFileSync(path.join(tmp, 'stub-kvs.mjs'), 'export const kvs = { get: async () => null, set: async () => null };');
+fs.writeFileSync(path.join(tmp, 'stub-kvs.mjs'), 'const m = new Map(); export const kvs = { get: async (k) => m.get(k) ?? null, set: async (k, v) => { m.set(k, v); } };');
 fs.writeFileSync(path.join(tmp, 'stub-api.mjs'), 'export const route = (s, ...v) => s.raw.map((x, i) => x + (v[i] ?? "")).join(""); export default { asApp: () => ({}), asUser: () => ({}) };');
 
 const imp = (m) => import(pathToFileURL(path.join(tmp, `${m}.mjs`)).href);
@@ -165,7 +165,7 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
 
 // Demo replies are dated from the day they are used, never from when the demo was written.
 {
-  const { dayText, goldenReply, goldenDocuments, LIVE, describe } = await imp('demo');
+  const { dayText, goldenReply, goldenDocuments, LIVE, IMPORTED, SUPPLIERS, describe } = await imp('demo');
   const jan = Date.UTC(2027, 0, 15, 10);
   ok(dayText(0, jan) === '15 January 2027' && dayText(-15, jan) === '31 December 2026', 'dayText writes dates as a supplier would');
   const r1 = goldenReply(1, { now: jan });
@@ -173,6 +173,7 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
   ok(r1.includes('14 January 2027') && r1.includes('Forwarded message'), 'golden round 1 is a forwarded email dated from today');
   ok(r2.includes('behind ABC-3, ABC-4 and this case') && r2.includes('validated on 15 January 2027'), 'golden round 2 names the real earlier keys and today');
   const all = [r1, r2, ...goldenDocuments(jan).map((f) => f.content), ...LIVE.map((s) => describe(s, jan) + (s.reply ? s.reply((o) => dayText(o, jan)) : '') + (s.attachments ? s.attachments((o) => dayText(o, jan)).map((a) => a.content).join('') : ''))].join('\n');
+  ok(!/demo|fictional|synthetic|sample data|openFDA/i.test(all + IMPORTED.map((x) => describe(x) + x.reply).join('') + SUPPLIERS.map((x) => x.name).join('')), 'example records read like ordinary records');
   ok(!/December 2026|2026 at|\$\{/.test(all.replace('31 December 2026', '')) && /by 9 February 2027/.test(all), 'no demo text keeps a fixed 2026 date; the promise stays ahead');
 }
 
@@ -193,6 +194,35 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
   const d = (o) => dayText(o, jan);
   check('live-kestrel', k.reply(d), k.attachments(d).map((a) => ({ filename: a.filename, created: at, mimeType: a.type })), 'ready');
   check('live-brightwater', b.reply(d), [], 'waiting_for_rest');
+}
+
+// The SCAR list: groups, next steps, urgency order and the root-cause counts behind the chart.
+{
+  const { buildOverview, nextStep } = await imp('overview');
+  const { journey } = await imp('view');
+  const now = Date.UTC(2027, 0, 20, 9);
+  const mk = (key, scar) => ({ key, fields: { summary: key, created: '2027-01-01T00:00:00Z' }, properties: { scar } });
+  const cause = (category) => ({ rootCauses: [{ type: 'escape', category: 'measurement_inspection' }, { type: 'occurrence', category }] });
+  const o = buildOverview([
+    mk('A-1', { state: 'closed', supplierName: 'Calder', digest: cause('human_error'), closedAt: '2026-06-30T00:00:00Z' }),
+    mk('A-2', { state: 'needs_more', questions: 1, supplierName: 'Calder', digest: cause('human_error') }),
+    mk('A-3', { state: 'repeat_found', repeat: { key: 'A-9' }, supplierName: 'Kestrel', digest: cause('machine_equipment') }),
+    mk('A-4', { state: 'awaiting_reply', raisedAt: '2027-01-18T09:00:00Z' }),
+    { key: 'B-1', fields: {}, properties: {} },
+  ], now);
+  ok(o.rows.map((r) => r.key).join() === 'A-3,A-2,A-4,A-1', 'overview: most urgent first, issues without a SCAR left out');
+  ok(o.counts.you === 2 && o.counts.supplier === 1 && o.counts.closed === 1, 'overview: counts by group');
+  ok(JSON.stringify(o.causes[0]) === JSON.stringify({ supplier: 'Calder', cause: 'Operator error', count: 2 }) && o.causes.length === 2, 'overview: counts the occurrence cause per supplier');
+  ok(o.rows[1].next === 'Send 1 question' && o.rows[2].next === 'Waiting 2 days', 'overview: next step in plain words');
+  ok(nextStep({ state: 'awaiting_reply', lastSentAt: '2027-01-02T09:00:00Z' }, now).group === 'you' && nextStep({ state: 'waiting_for_rest', promisedBy: '2027-01-19' }, now).group === 'you' && nextStep({ state: 'waiting_for_rest', promisedBy: '2027-01-20' }, now).group === 'supplier', 'overview: a silent supplier or a missed date needs the engineer');
+  ok(journey('ready').map((x) => x.status).join() === 'visited,visited,current,unvisited,unvisited' && journey('closed').every((x) => x.status === 'visited'), 'progress steps follow the state');
+}
+
+// The tour opens once per person and screen.
+{
+  const { openTour } = await imp('tour');
+  ok((await openTour('acc', 'panel')).show && !(await openTour('acc', 'panel')).show && (await openTour('acc', 'overview')).show, 'tour: shown once per screen');
+  ok(!(await openTour('acc', 'nope')).show && !(await openTour('', 'panel')).show, 'tour: unknown screen or person shows nothing');
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });

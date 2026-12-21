@@ -1,6 +1,6 @@
-# SCAR review: architecture
+# Same Fault: architecture
 
-SCAR review is a Forge app with no backend of its own and no external services. Jira Service Management carries the conversation with the supplier, Forge runs the review, Forge LLM does the reading, and the results live on the request.
+Same Fault is a Forge app with no backend of its own and no external services. Jira Service Management carries the conversation with the supplier, Forge runs the review, Forge LLM does the reading, and the results live on the request.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 200}}}%%
@@ -12,7 +12,7 @@ flowchart TB
     REVIEW["Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide"]
     DAILY["Daily trigger ends repeat watches"]
     REC[("Review records: issue property for JQL, Forge storage")]
-    PANEL["SCAR review panel on the request"]
+    PANEL["Same Fault panel on the request"]
     ACT["Rovo agent and MCP tools, read only"]
   end
   SQE["Supplier quality engineer"]
@@ -37,7 +37,7 @@ sequenceDiagram
     participant Q as Review queue
     participant LLM as Forge LLM
     participant Rules as Quote check and 8D rules
-    participant Panel as SCAR review panel
+    participant Panel as Same Fault panel
     actor Eng as Engineer
     Sup->>JSM: replies to the request email
     JSM->>Trig: avi:jira:commented:issue
@@ -65,8 +65,8 @@ The comment trigger reviews a comment only when it is one of these:
 |---|---|
 | A comment by a JSM customer (email channel or portal) | email or portal |
 | An engineer's comment that contains a forwarded email | forwarded email |
-| Text the engineer added with **Add a reply received elsewhere** | pasted by engineer |
-| The app's own import of earlier SCARs (demo history) | imported SCAR log |
+| Text the engineer added with **Add a reply** | pasted by engineer |
+| The app's own import of earlier SCARs (example history) | imported SCAR log |
 
 The app's other comments, and engineers' ordinary comments, are never reviewed. Each comment ID is reviewed once (`seen:<commentId>` in Forge storage), so a retried trigger doesn't produce a second review.
 
@@ -87,7 +87,7 @@ The app's other comments, and engineers' ordinary comments, are never reviewed. 
 | `read:jira-user` | Show who wrote each reply |
 | `read:servicedesk-request`, `write:servicedesk-request` | Requests, request types and customers in the service project |
 | `read:requesttype:jira-service-management`, `write:requesttype:jira-service-management` | Create the "Supplier corrective action (SCAR)" request type at setup |
-| `manage:servicedesk-customer` | Demo data only: create the fictional suppliers' organisations and contacts |
+| `manage:servicedesk-customer` | Example data only: create the fictional suppliers' organisations and contacts |
 | `storage:app` | Review records and settings |
 
 Triggers and the queue act as the app. The panel's buttons post as the engineer. Rovo actions and MCP tools read as the person asking (`api.asUser()`), so they only return requests that person can see.

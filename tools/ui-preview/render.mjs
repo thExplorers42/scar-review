@@ -61,6 +61,10 @@ async function capture() {
 /** Cases built locally: a request that isn't a SCAR, and setup-page states. */
 function derived(f) {
   const out = {};
+  // The SCAR list, built by the app's own code from the captured panels.
+  const { buildOverview } = libs();
+  const issues = Object.values(f).filter((x) => x.getPanel?.scar).map(({ getPanel: v }) => ({ key: v.issueKey, fields: { summary: v.review?.summary || v.issueKey }, properties: { scar: { ...v.scar, raisedOn: '2026-12-01', digest: { rootCauses: [{ type: 'occurrence', category: 'human_error' }] } } } }));
+  out.overview = { getOverview: { configured: true, projectKey: 'SQE', ...buildOverview(issues) } };
   out['panel-not-scar'] = { getPanel: { issueKey: 'SQE-99', isScar: false, couldBeScar: true, configured: true } };
   const admin = f.admin?.getSetup;
   if (admin) {
@@ -72,6 +76,28 @@ function derived(f) {
 }
 
 // ---------- render ----------
+
+/** The app's pure modules, bundled for Node, so preview data is shaped by the same code as production. */
+function libs() {
+  const load = (m) => {
+    const outfile = path.join(OUT, `lib-${m}.cjs`);
+    execFileSync(path.join(HERE, 'node_modules/.bin/esbuild'), [path.join(APP, `src/lib/${m}.js`), '--bundle', '--platform=node', '--format=cjs', `--outfile=${outfile}`, '--log-level=warning'], { cwd: APP });
+    return createRequire(import.meta.url)(outfile);
+  };
+  return { ...load('view'), ...load('overview') };
+}
+/** Fixtures captured by an older version get the fields the panel view model has gained since. */
+function upgrade(f) {
+  const { journey } = libs();
+  const text = JSON.stringify(f).replace(/ \(demo\)/g, '');
+  const out = JSON.parse(text);
+  for (const x of Object.values(out)) {
+    if (!x.getPanel?.scar) continue;
+    x.getPanel.journey = journey(x.getPanel.scar.state);
+    x.getPanel.history.forEach((h) => { h.cause = h.cause ?? 'Operator error'; });
+  }
+  return out;
+}
 
 function bundle(screen) {
   const outfile = path.join(OUT, `${screen}.cjs`);
@@ -103,7 +129,7 @@ const textOf = (n) => findAll(n, (x) => x.type === 'String').map((x) => x.props.
 const settle = async () => { for (let i = 0; i < 40; i += 1) await new Promise((r) => setTimeout(r, 10)); };
 
 async function render(name, fixture, clicks) {
-  const screen = name.startsWith('admin') ? 'admin' : 'panel';
+  const screen = name.startsWith('admin') ? 'admin' : name.startsWith('overview') ? 'overview' : 'panel';
   const docs = [];
   const errors = [];
   let latest = null;
@@ -114,6 +140,7 @@ async function render(name, fixture, clicks) {
       if (cmd === 'reconcile') { latest = data.forgeDoc; docs.push(clone(data.forgeDoc)); return undefined; }
       if (cmd === 'onError') { errors.push(String(data?.error?.message || data?.error)); return undefined; }
       if (cmd === 'invoke') {
+        if (data.functionKey === 'openTour') return { show: Boolean(process.env.TOUR) };
         if (!(data.functionKey in fixture)) return { ok: true };
         return clone(fixture[data.functionKey]);
       }
@@ -158,7 +185,7 @@ if (args[0] === 'capture') {
     if (args[i] === '--click') clicks.push(args[(i += 1)]);
     else names.push(args[i]);
   }
-  const captured = JSON.parse(fs.readFileSync(path.join(OUT, 'fixtures.json'), 'utf8'));
+  const captured = upgrade(JSON.parse(fs.readFileSync(path.join(OUT, 'fixtures.json'), 'utf8')));
   const all = { ...captured, ...derived(captured) };
   const list = names.length ? names : Object.keys(all);
   if (process.env.UI_CHILD) {
@@ -169,6 +196,7 @@ if (args[0] === 'capture') {
   }
   bundle('panel');
   bundle('admin');
+  bundle('overview');
   for (const name of list) {
     if (!all[name]) { console.log(`✘ no case ${name}`); continue; }
     const clickArgs = clicks.flatMap((c) => ['--click', c]);

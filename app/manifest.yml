@@ -5,7 +5,7 @@ modules:
       resolver:
         function: resolver
       render: native
-      title: SCAR review
+      title: Same Fault
       label: Supplier 8D
       dynamicProperties:
         function: panel-status
@@ -13,13 +13,24 @@ modules:
         entityPropertyExists:
           entity: issue
           propertyKey: scar
+  jiraServiceManagement:queuePage:
+    - key: scar-overview
+      resource: overview
+      resolver:
+        function: resolver
+      render: native
+      title: Same Fault
+      displayConditions:
+        entityPropertyExists:
+          entity: project
+          propertyKey: scar-review-project
   jira:adminPage:
     - key: scar-setup
       resource: admin
       resolver:
         function: admin-resolver
       render: native
-      title: SCAR review
+      title: Same Fault
   jira:entityProperty:
     - key: scar-index
       entityType: issue
@@ -72,7 +83,7 @@ modules:
       interval: day
   rovo:agent:
     - key: scar-reviewer
-      name: SCAR reviewer
+      name: Same Fault
       description: Lists the supplier corrective action requests that need you, explains what a supplier's 8D reply is missing, and shows each supplier's history.
       prompt: resource:rovo-prompts;scar-reviewer-prompt.txt
       conversationStarters:
@@ -99,7 +110,7 @@ modules:
           - check-8d-text
   rovo:mcp:
     - key: scar-mcp
-      name: SCAR review
+      name: Same Fault
       tools:
         - list-scars-needing-attention
         - get-scar-review
@@ -198,6 +209,8 @@ resources:
     path: src/frontend/panel.jsx
   - key: admin
     path: src/frontend/admin.jsx
+  - key: overview
+    path: src/frontend/overview.jsx
   - key: rovo-prompts
     path: rovo
 permissions:

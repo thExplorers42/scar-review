@@ -1,6 +1,6 @@
 #!/bin/bash
 # flow-setup.sh <out-prefix> [setup|demo|both] : fresh-install setup through the real admin page. "setup" picks the
-# SQE service project and clicks "Set up"; "demo" clicks "Add demo data". Screenshots after each step.
+# SQE service project and clicks "Set up"; "demo" clicks "Add example data". Screenshots after each step.
 # Run inside apps/tools/with-browser.
 T=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/tools
 D=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/tools/browser
@@ -20,9 +20,6 @@ $T/shot "$out-2.png" >/dev/null
 $D/step.sh 'return [...document.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span")].filter(e=>/Set up|reviewed\.|Choose a service|No service/.test(e.innerText||"")).map(e=>e.innerText.trim()).filter((v,i,a)=>v.length<240&&a.indexOf(v)===i).slice(0,6).join(" | ");'
 fi
 [ "$what" = "setup" ] && exit 0
-$D/step.sh 'return sqClick("Add demo data");'
-sleep 8
-$D/step.sh 'const b=[...document.querySelectorAll("h5,h4")].find(h=>/Demo data/.test(h.innerText)); if(b) sqScrollTo(b); return "ok";' >/dev/null
-sleep 1
-$T/shot "$out-3.png" >/dev/null
-$D/step.sh 'return [...document.querySelectorAll("span,p")].map(e=>e.innerText.trim()).filter(t=>/requests\)|Demo data|Creating|stopped/.test(t)&&t.length<300).filter((v,i,a)=>a.indexOf(v)===i).slice(0,5).join(" | ");'
+$D/step.sh 'const t=[...document.querySelectorAll("[role=tab]")].find(x=>x.innerText.trim()==="Example data"); if(t) t.click(); return t?"tab":"no tab";'
+sleep 1; $D/step.sh 'return sqClick("Add example data");'
+sleep 8; $T/shot "$out-3.png" >/dev/null

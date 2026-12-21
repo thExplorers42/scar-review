@@ -1,6 +1,6 @@
-# SCAR review: end-to-end usage
+# Same Fault: end-to-end usage
 
-This guide covers everything SCAR review does, from install to reset, with what each screen shows and each action does. It is written from the project's docs, the proof logs in `submission/proof/` and the production install on the demo site (app version 2.6.0, 21 December 2026).
+This guide covers everything Same Fault does, from install to reset, with what each screen shows and each action does. It is written from the project's docs, the proof logs in `submission/proof/` and the production install on the demo site (app version 2.7.0, 21 December 2026).
 
 **How to read the marks:**
 - **✅ Verified:** run on the production install, in the real browser or through the MCP server, with matching `forge logs`.
@@ -18,10 +18,10 @@ For a shorter, judge-only path, see [`submission/JUDGE-INSTALL.md`](submission/J
 
 ## 2. Install ✅
 
-1. Open the install link, [Install SCAR review (production)](https://developer.atlassian.com/console/install/c3956479-c6c4-4cde-bc7a-624dabeb1a02?signature=AYABeLWj1HgV3bsg4vh30j5rW60AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALR0BOX7oozeQhVeh7hkjHH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI8Gmbyt3es1RYiojyX0qI8%2BJWzkP1CG7aRQzjRnSduTIHtUpuQTa5jBEE4Y24Y%2Fj7EIj0Hs30EomqfyjZRsSaz7Ks%3D&product=jira), and choose your site.
+1. Open the install link, [Install Same Fault (production)](https://developer.atlassian.com/console/install/c3956479-c6c4-4cde-bc7a-624dabeb1a02?signature=AYABeLWj1HgV3bsg4vh30j5rW60AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALR0BOX7oozeQhVeh7hkjHH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI8Gmbyt3es1RYiojyX0qI8%2BJWzkP1CG7aRQzjRnSduTIHtUpuQTa5jBEE4Y24Y%2Fj7EIj0Hs30EomqfyjZRsSaz7Ks%3D&product=jira), and choose your site.
 2. Approve the permissions. The app:
    - reads and writes Jira work items and JSM requests;
-   - creates one request type and the demo customers;
+   - creates one request type and the example customers;
    - keeps its review records in Forge storage.
 
    It sends no data outside Atlassian. Its only AI is Forge LLM. The production build has no web triggers and no external egress, and Forge reports it **eligible for Runs on Atlassian**.
@@ -30,34 +30,45 @@ For a shorter, judge-only path, see [`submission/JUDGE-INSTALL.md`](submission/J
 
 MCP tools are off by default on every site, and **a reinstall switches them off again**. An organisation admin switches them on:
 
-**admin.atlassian.com** → **Apps** → **Sites** → your site → **Connected apps** → **SCAR review** → **View app details** → **Expose tools to MCP-compatible apps** → **Enable**.
+**admin.atlassian.com** → **Apps** → **Sites** → your site → **Connected apps** → **Same Fault** → **View app details** → **Expose tools to MCP-compatible apps** → **Enable**.
 
-(On the demo site this was done with `apps/tools/mcp-enable "SCAR review"`.)
+(On the demo site this was done with `apps/tools/mcp-enable "Same Fault"`.)
 
 ## 4. Setup page
 
-**Jira settings** (gear) → **Apps** → **SCAR review**.
+**Jira settings** (gear) → **Apps** → **Same Fault**.
 
-| Section | What you do | What happens |
+| Tab | What you do | What happens |
 |---|---|---|
-| **1. Service project** ✅ | Choose a service project, click **Set up** | The app adds the request type **Supplier corrective action (SCAR)** and shows "Requests of type Supplier corrective action (SCAR) in *your project* are reviewed." |
-| **2. Options** ⚠️ | Review options for the project | The settings are saved for the app. Not walked through on production. |
-| **3. Queues** ⚠️ | Queue suggestions | The `scar` issue property is indexed for JQL, so queues can filter on SCAR states. Not walked through on production. |
-| **4. Demo data (optional)** ✅ | **Add demo data**. If your profile hides your email from apps, type it first. | About 1 minute. Adds:<br>• three fictional suppliers, each with one contact (plus-addresses of your email, so JSM mail reaches only you)<br>• three SCARs imported as supplier history: two Calder SCARs closed, and Brightwater's resin change with its watch over, at **Close as effective?**<br>• three open SCARs: **Kestrel** (Ready to decide), **Brightwater** (Rest promised) and **Calder**, the golden one, waiting for the supplier<br>The seeded replies are reviewed from stored results, at **no AI cost** (`submission/proof/demo-seed-logs.txt`). |
-| **4. Demo data** → **Remove demo data** ✅ | Confirm the warning | Deletes only the project's requests labelled `demo-data`. Then **Add demo data** works again. |
-| **5. Rovo** | Information | Points to the **SCAR reviewer** agent in Rovo chat. |
+| **Settings**: service project ✅ | Choose a service project, click **Set up** | The app adds the request type **Supplier corrective action (SCAR)** and the page shows **Active**. |
+| **Settings**: options ⚠️ | Review options for the project | The settings are saved for the app. Not walked through on production. |
+| **Queues** ⚠️ | Queue suggestions | The `scar` issue property is indexed for JQL, so queues can filter on SCAR states. Not walked through on production. |
+| **Example data** ✅ | **Add example data**. If your profile hides your email from apps, type it first. | About 1 minute. Adds:<br>• three fictional suppliers, each with one contact (plus-addresses of your email, so JSM mail reaches only you)<br>• three SCARs imported as supplier history: two Calder SCARs closed, and Brightwater's resin change with its watch over, at **Close as effective?**<br>• three open SCARs: **Kestrel** (Ready to decide), **Brightwater** (Rest promised) and **Calder**, the golden one, waiting for the supplier<br>The seeded replies are reviewed from stored results, at **no AI cost** (`submission/proof/demo-seed-logs.txt`). |
+| **Example data** → **Remove example data** ✅ | Click **Remove** to confirm | Deletes only the six example requests. Then **Add example data** works again. |
+| **Rovo and MCP** | Information | Points to the **Same Fault** agent in Rovo chat and explains the MCP switch. |
 
-Every demo supplier name ends in "(demo)" and every demo request has the label `demo-data`. The golden SCAR also has `demo-golden`.
+The example companies, people and replies are fictional; [DATA.md](DATA.md) section 5 lists them with the FDA recall behind each. The app remembers which requests it added, so **Remove example data** never touches your own.
+
+### The SCAR list
+
+In the service project, **Queues → Same Fault** lists every SCAR you can see, with its supplier, state, root cause and next step.
+- Four tiles count and filter the list: what needs you, what is with suppliers, what is being watched and what is closed.
+- **Root causes by supplier** charts how often each supplier gave the same kind of cause.
+- Click a SCAR to open it.
+
+### The tour
+
+The first time you open the panel, the list or the setup page, a short tour points out what matters. It shows once per person and screen; **Take the tour** shows it again.
 
 ## 5. The SCAR panel (issue sidebar)
 
-The panel **SCAR review** shows in the right sidebar of SCARs in the configured project only. ✅ It is absent on other projects' issues (display condition `entityPropertyExists: scar`). When collapsed, it shows the current status as a lozenge.
+The panel **Same Fault** shows in the right sidebar of SCARs in the configured project only. ✅ It is absent on other projects' issues (display condition `entityPropertyExists: scar`). When collapsed, it shows the current status as a lozenge.
 
 ### States you will see
 
 | Status | Meaning | Actions in the panel |
 |---|---|---|
-| **Waiting for supplier** | The SCAR is waiting for the supplier's reply | **Add a reply received elsewhere** |
+| **Waiting for supplier** | The SCAR is waiting for the supplier's reply | **Add a reply** |
 | **Reviewing reply** | A review is running (usually 10–40 s) | The note clears when the review ends ✅ |
 | **N questions to send** | The reply is incomplete | Tick or untick questions, edit the draft, **Send to supplier** → **Send** |
 | **Rest promised** | Containment is in; the full 8D is promised by a date | Wait. The panel shows what is still to come. |
@@ -71,15 +82,15 @@ The panel **SCAR review** shows in the right sidebar of SCARs in the configured 
 
 | Action | What it does | Verified |
 |---|---|---|
-| **Add a reply received elsewhere** | Paste a supplier reply that came by phone, another mailbox or a meeting. The app adds it as an internal comment and reviews it. | ✅ |
-| **Fill in the demo supplier's reply** | Inside the paste dialog, **on the golden demo SCAR only**. Round 1 fills Calder's forwarded email. Round 2 fills the updated 8D and attaches its 3 documents (PFMEA, control plan, work instruction). The text is dated today. | ✅ |
+| **Add a reply** | Paste a supplier reply that came by phone, another mailbox or a meeting. The app adds it as an internal comment and reviews it. | ✅ |
+| **Insert example reply** | Inside the paste dialog, **on the golden example SCAR only**. Round 1 fills Calder's forwarded email. Round 2 fills the updated 8D and attaches its 3 documents (PFMEA, control plan, work instruction). The text is dated today. | ✅ |
 | **Send to supplier** → **Send** | Posts the ticked questions as a public comment in your name. JSM emails them to the contact. The request moves to **Waiting for customer**. | ✅ |
 | **Accept response** → **Accept and start watch** | Sends the acceptance note and starts the 90-day watch | ✅ |
 | **Reopen and send** | On **Repeat found**: reopens the SCAR and sends the drafted message to the supplier | ⚠️ |
 | **Not the same problem** | On **Repeat found**: dismisses the repeat | ⚠️ |
 | **Close as effective** | On **Close as effective?**: closes the SCAR | ⚠️ |
 | **Review again** / **Try again** | Re-runs a review, for example after the AI usage limit | ⚠️ |
-| Part number edit ("Part number saved.") | Corrects the part number the app read from the problem statement | ⚠️ |
+| **Edit part number** ("Part number saved.") | Corrects the part number the app read from the problem statement | ⚠️ |
 
 ### What a review shows ✅
 - **The headline first.** For example "Not complete yet. Check the 9 questions and send them to Dana Whitfield."
@@ -93,8 +104,8 @@ Quotes that are not word-for-word in the supplier's text are dropped before anyt
 
 ## 6. The golden journey (about 5 minutes) ✅
 
-1. Search the project for `labels = demo-golden`: "Seal gap on sterile barrier pouch, part 317036, lot L26-1042". Open the **SCAR review** panel (**Waiting for supplier**).
-2. Click **Add a reply received elsewhere** → **Fill in the demo supplier's reply** → **Add and review**.
+1. In the project, open **Queues → Same Fault → With suppliers** and open the Calder SCAR: "Seal gap on sterile barrier pouch, part 317036, lot L26-1042". Open the **Same Fault** panel (**Waiting for supplier**).
+2. Click **Add a reply** → **Insert example reply** → **Add and review**.
 3. After about 15–40 s, the panel shows **9 questions to send** and "Operator error for the third time".
 4. Click **Send to supplier** → **Send**. The request moves to **Waiting for customer**, round 2.
 5. Fill the second reply the same way. The 3 documents are attached, and the panel shows **Ready to decide** with "error-proofed this time".
@@ -110,14 +121,14 @@ Quotes that are not word-for-word in the supplier's text are dropped before anyt
 |---|---|---|---|
 | `avi:jira:commented:issue` (`ignoreSelf`) | A comment lands on a SCAR | A customer comment (supplier email reply or portal reply), or a supplier email forwarded by the engineer, queues a review. | ✅ for a forwarded email added as a comment: review queued, then 9 questions in about 11 s (`submission/proof/auto-review-logs.txt`). ⚠️ for a reply from a real supplier mailbox or a portal login, which wasn't used. Both arrive as the same comment event. |
 | `avi:jira:created:issue` (`ignoreSelf`) | A request is created | Reads the problem statement (supplier, part, lot), and checks watched SCARs for a repeat of the same supplier and part. | ✅ for the Kestrel repeat. |
-| Queue `scar-review` (300 s timeout) | Each review and the demo seed | Runs reviews outside triggers and resolvers | ✅ |
+| Queue `scar-review` (300 s timeout) | Each review and the example-data load | Runs reviews outside triggers and resolvers | ✅ |
 | `scheduledTrigger` daily | Once a day | Ends watches that ran their 90 days (they move to **Close as effective?**) and flags promised dates that have passed. | ⚠️ Production has no fast-forward. The watch-ended state on the demo is seeded, so the daily run itself was not observed. |
 
 Because of `ignoreSelf`, the triggers never see the app's own comments or transitions. So every app-made path starts its own review directly: the seeding, the paste and fill dialog, **Review again** and **Treat as SCAR**. Nothing waits for a trigger.
 
-## 8. Rovo agent: SCAR reviewer
+## 8. Rovo agent: Same Fault
 
-Open **Rovo chat** (top bar) and choose **SCAR reviewer**. The agent only reads; sending, accepting and closing stay in the panel.
+Open **Rovo chat** (top bar) and choose **Same Fault**. The agent only reads; sending, accepting and closing stay in the panel.
 
 | Prompt | Tool it uses | Verified |
 |---|---|---|
@@ -149,9 +160,9 @@ All four were listed and called on production, and none returned `isError` (`sub
 Example prompt: "Summarise Calder Packaging's SCAR history for our quarterly supplier review."
 
 ## 10. Reset ✅
-Setup page → **4. Demo data** → **Remove demo data** → confirm, then **Add demo data**.
+Setup page → **Example data** tab → **Remove example data** → confirm, then **Add example data**.
 - A reset costs no AI.
-- Delete any request you raised yourself, such as the Kestrel repeat, by hand: it has no `demo-data` label.
+- Delete any request you raised yourself, such as the Kestrel repeat, by hand: it isn't example data.
 - Ticket keys change after a reset.
 
 ## 11. Limits
@@ -159,7 +170,7 @@ Setup page → **4. Demo data** → **Remove demo data** → confirm, then **Add
 - **Forge LLM quota:**
   - Apps that aren't paid Marketplace apps get **$1 of AI per hour**, shared by every site and environment that has the app. It resets on the UTC hour.
   - That is about 30 reviews; a review costs about $0.03 with Claude Sonnet 5.5.
-  - Demo data uses none, and the golden journey uses 2.
+  - Example data uses none, and the golden journey uses 2.
   - No developer setting lifts the cap.
 - **Request type fields:** request types created by an app have only a Summary field. To let suppliers raise SCARs on the portal with details, add Description and Attachment in Project settings → Request types.
 - **No time fast-forward** in production. Watches run on real days.
@@ -173,9 +184,9 @@ Setup page → **4. Demo data** → **Remove demo data** → confirm, then **Add
 | Symptom | Cause and fix |
 |---|---|
 | "The review didn't finish" with the AI usage limit | The hourly Forge LLM quota is used up. Wait for the next UTC hour, then click **Review again** ⚠️. |
-| The panel doesn't appear | By design, it shows only on SCARs in the configured project. Check **1. Service project** on the setup page. |
-| **Fill in the demo supplier's reply** is missing | It appears only on the golden demo SCAR (`labels = demo-golden`), in rounds 1 and 2. |
-| A supplier's reply wasn't reviewed | Only customer comments and supplier emails forwarded by the engineer start a review. An agent's own comment doesn't. Use **Add a reply received elsewhere**. |
+| The panel doesn't appear | By design, it shows only on SCARs in the configured project. Check the project on the setup page. |
+| **Insert example reply** is missing | It appears only on the golden example SCAR (Calder's seal gap), in rounds 1 and 2. |
+| A supplier's reply wasn't reviewed | Only customer comments and supplier emails forwarded by the engineer start a review. An agent's own comment doesn't. Use **Add a reply**. |
 | MCP client sees no tools | The org admin switch is off: see section 3. A reinstall switches it off. |
-| **Add demo data** asks for an email | Your profile hides your email from apps. Type it, so the demo contacts are plus-addresses of it. |
+| **Add example data** asks for an email | Your profile hides your email from apps. Type it, so the example contacts are plus-addresses of it. |
 | A supplier can't add a description or files on the portal | Add the fields to the request type, as in section 11. |

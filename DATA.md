@@ -36,7 +36,7 @@ All sources below are US government works or CC0. Every number in the README, De
   - Selected 9,194 records in supplier-related root-cause categories (`supplier_related_recalls.jsonl`).
   - Picked 7 recalls whose text describes a supplier defect in physical terms (`supplier_narratives_sample.jsonl`, with each record's API URL).
   - One contact e-mail address in a recall's action text is replaced with `<email removed>` in our copy. The record's API URL gives the original.
-- **Used for:** the defect scenarios in the demo. Each demo SCAR's problem description is adapted from one recall and names its recall number. For example, the golden-journey SCAR uses Z-0317-2018: a gap in the supplier's manufacturing seal on a sterile-barrier pouch, with 701 of 3,195 units rejected at post-sterilisation inspection.
+- **Used for:** the defect scenarios in the demo. Each example SCAR's problem description is adapted from one recall (the table in section 5 lists them). For example, the golden-journey SCAR uses Z-0317-2018: a gap in the supplier's manufacturing seal on a sterile-barrier pouch, with 701 of 3,195 units rejected at post-sterilisation inspection.
 
 ## 4. Practitioner evidence (not data in the app)
 
@@ -44,15 +44,28 @@ All sources below are US government works or CC0. Every number in the README, De
 - Used to design the rule catalogue (`research/voices-and-rules.md` §4).
 - The OEM manuals are copyrighted. We quote short phrases with attribution and never republish them. The rule wording inside the app is our own.
 
-## 5. What is synthetic, and how the product labels it
+## 5. What is synthetic, and where we say so
 
-| Item | Why synthetic | How it's labelled |
+| Item | Why synthetic | Where we say so |
 |---|---|---|
-| Our medical-device company and the supplier companies (all fictional names) | Real firms named in recalls must not be shown as our suppliers | Each supplier organisation's name ends with "(demo)"; the README says they are fictional |
+| Our medical-device company and the supplier companies (all fictional names) | Real firms named in recalls must not be shown as our suppliers | Here, in the README and in the Devpost text. They exist only after an admin clicks **Add example data** |
 | Supplier contacts | Email rule: only plus-addressed variants of the demo account or addresses on the demo site | Contact names are fictional; addresses are never shown in docs |
-| Supplier 8D replies | No public corpus of real supplier replies exists | Written by us after the patterns in `research/voices-and-rules.md` (operator error, retraining, missing escape cause and so on); every imported request carries the label `demo-data` |
-| Past SCARs (the "imported SCAR log") | History is needed for the repeat-cause checks | Closed requests labelled `demo-data` and `imported-history`; each description says "Scenario adapted from FDA recall Z-…; companies and people are fictional." |
+| Supplier 8D replies | No public corpus of real supplier replies exists | Written by us after the patterns in `research/voices-and-rules.md` (operator error, retraining, missing escape cause and so on) |
+| Past SCARs (the "imported SCAR log") | History is needed for the repeat-cause checks | Requests labelled `imported-history`; the recall behind each is in the table below |
 | Dates of past SCARs | Relative to the demo date | Stated in the description |
+
+The example records and the openFDA recall each defect is adapted from:
+
+| Example SCAR | Supplier (fictional) | Recall |
+|---|---|---|
+| Seal gap on sterile barrier pouch, part 317036, lot L26-1042 | Calder Packaging | Z-0317-2018 |
+| Weld defects on forceps jaw sub-assembly, part KP-3005-J, lot K26-0907 | Kestrel Precision | Z-1638-2026 |
+| Leak at bonded junction of extension tubing set, part ET-150, lot B26-388 | Brightwater | Z-0449-2027 |
+| Resin composition change without notice, part 2271-RES, lot B26-114 | Brightwater | Z-0699-2019 |
+| Low peel strength on sterile barrier pouch, lot L25-0877 | Calder Packaging | None: written by us as earlier history |
+| Seal width below specification, lot L26-0311 | Calder Packaging | None: written by us as earlier history |
+
+The records themselves carry no "demo" label in Jira, so the app looks the way it does in daily use.
 
 Nothing synthetic is presented as a measurement. The only statistics shown come from §1 to §3.
 

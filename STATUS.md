@@ -1,4 +1,4 @@
-# STATUS: supplier-quality (SCAR review on JSM)
+# STATUS: supplier-quality (Same Fault on JSM)
 
 **Phase:** DONE (see `DONE.md`). The final review's P0 and P1 items are fixed. Only the human steps remain.
 **Updated:** 2026-12-21 12:10 UTC, account yog. The **production** build (app version 2.6.0) is the only install on the demo site.

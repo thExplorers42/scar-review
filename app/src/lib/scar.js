@@ -1,5 +1,5 @@
 // SCAR lifecycle: intake on creation, supplier-reply detection, the review itself, and supplier history.
-import { adfToText, forwardedPart, PASTE_HEADER, IMPORT_HEADER, DEMO_REPLY_HEADER, afterFirstLine, norm, clip } from './text';
+import { adfToText, forwardedPart, PASTE_HEADER, IMPORT_HEADER, EXAMPLE_REPLY_HEADER, afterFirstLine, norm, clip } from './text';
 import { addComment, getComments, getIssue, getRequest, linkIssues, organizationsOf, requestTypeHasField, search } from './jira';
 import { extract, verifyQuotes, REVIEW_MODEL } from './extract';
 import { applyRules } from './rules';
@@ -14,9 +14,9 @@ export function classifyComment(c) {
   if (!c) return null;
   const text = adfToText(c.body);
   if (type === 'app') {
-    // The app's own comments are never replies, except supplier text it imported or added for the demo.
+    // The app's own comments are never replies, except supplier text it imported or added with the example data.
     if (text.startsWith(IMPORT_HEADER)) return { source: 'imported SCAR log', text: afterFirstLine(text) };
-    if (text.startsWith(DEMO_REPLY_HEADER)) return { source: 'demo setup', text: afterFirstLine(text) };
+    if (text.startsWith(EXAMPLE_REPLY_HEADER)) return { source: 'example data', text: afterFirstLine(text) };
     return null;
   }
   if (type === 'customer') return { source: 'email or portal', text };
@@ -212,7 +212,7 @@ export async function runReview(issueKey, { reason = 'reply', force = false, sto
   const supplierText = replies.map((r) => r.text).join('\n\n');
   const problem = adfToText(f.description);
 
-  // Demo seeding passes a stored extraction (see demo-reviews.js), so it costs no AI calls; the quote check and the
+  // The example data passes a stored extraction (see demo-reviews.js), so it costs no AI calls; the quote check and the
   // rules below still run on it exactly as on a live one.
   const llm = stored
     ? { data: stored.data, model: stored.model, usage: null, ms: 0, raw: null }
@@ -271,7 +271,7 @@ export async function runReview(issueKey, { reason = 'reply', force = false, sto
     reviewingSince: null,
     error: null,
   });
-  console.log('review done', JSON.stringify({ issueKey, seq, verdict: result.verdict, asked: result.counts.asked, dropped: dropped.length, llmMs: llm.ms, totalMs: record.totalMs, model: stored ? 'stored demo review' : REVIEW_MODEL, usage: llm.usage }));
+  console.log('review done', JSON.stringify({ issueKey, seq, verdict: result.verdict, asked: result.counts.asked, dropped: dropped.length, llmMs: llm.ms, totalMs: record.totalMs, model: stored ? 'stored example review' : REVIEW_MODEL, usage: llm.usage }));
   return scar;
 }
 

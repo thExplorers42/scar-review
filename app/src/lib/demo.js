@@ -1,10 +1,9 @@
-// Demo data. Companies and people are fictional; defect scenarios marked with a recall number are adapted from
-// public FDA recall records (openFDA, CC0). Supplier replies are written for the demo after common patterns
-// described by practitioners (see research/voices-and-rules.md). Everything carries the label `demo-data`.
+// Example data. Companies, people, replies and documents are invented; defect scenarios with a recall number in
+// `source` are adapted from public FDA recall records (openFDA, CC0). Supplier replies follow common patterns described
+// by practitioners (see research/voices-and-rules.md). Provenance is documented in DATA.md; the records themselves read
+// like ordinary requests. The loader marks each SCAR with `example: true` in its `scar` property.
 
 import { STORED } from './demo-reviews';
-
-export const DEMO_LABELS = ['demo-data'];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /**
@@ -28,12 +27,10 @@ export function storedReview(id, now = Date.now()) {
   return { data: JSON.parse(json), model: 'stored demo review (the app\'s own extraction, captured 21 Dec 2026)' };
 }
 
-const footer = (source) => `\n\n${source ? `Scenario adapted from FDA recall ${source} (openFDA, CC0). ` : 'Fictional demo scenario. '}Companies and people are fictional.`;
-
 export const SUPPLIERS = [
-  { key: 'calder', name: 'Calder Packaging (demo)', contact: 'Dana Whitfield', tag: 'sq-calder' },
-  { key: 'brightwater', name: 'Brightwater Polymers (demo)', contact: 'Marco Ruiz', tag: 'sq-brightwater' },
-  { key: 'kestrel', name: 'Kestrel Precision (demo)', contact: 'Priya Natarajan', tag: 'sq-kestrel' },
+  { key: 'calder', name: 'Calder Packaging', contact: 'Dana Whitfield', tag: 'sq-calder' },
+  { key: 'brightwater', name: 'Brightwater Polymers', contact: 'Marco Ruiz', tag: 'sq-brightwater' },
+  { key: 'kestrel', name: 'Kestrel Precision', contact: 'Priya Natarajan', tag: 'sq-kestrel' },
 ];
 
 /** Closed SCARs from before the app was installed, with their original dates. */
@@ -140,7 +137,7 @@ Marco Ruiz`,
 ];
 
 /**
- * The golden SCAR's two supplier replies, for the "Fill in the demo supplier's reply" link in the panel. Round 1 blames
+ * The golden SCAR's two supplier replies, for the "Insert example reply" link in the panel. Round 1 blames
  * the operator a third time; round 2 answers the questions with an interlock and attaches the documents it mentions.
  * `earlierKeys` are the supplier's earlier SCARs on this site, so the reply names the real keys.
  */
@@ -197,12 +194,11 @@ Dana Whitfield
 Quality Manager, Calder Packaging`;
 }
 
-/** The three documents the round-2 reply says are attached (synthetic, marked as demo data). */
+/** The three documents the round-2 reply says are attached (invented; see DATA.md). */
 export function goldenDocuments(now = Date.now()) {
   const d = dayText(0, now);
   return [
-    { filename: 'PFMEA-317036-revF.txt', type: 'text/plain', content: `DEMO DATA - synthetic example, not a real document.
-Calder Packaging (demo) - Process FMEA, pouch sealing, sealer S2 - rev F (${d})
+    { filename: 'PFMEA-317036-revF.txt', type: 'text/plain', content: `Calder Packaging - Process FMEA, pouch sealing, sealer S2 - rev F (${d})
 Part 317036 (5 x 6.5 sterile barrier pouch), also 317034 and 317038
 
 Step 40 Heat seal | Failure mode: incomplete seal / seal gap | Effect: sterile barrier broken
@@ -212,8 +208,7 @@ Step 40 Heat seal | Failure mode: incomplete seal / seal gap | Effect: sterile b
   Prevention control (new): recipe selected by barcode scan
   Detection control (new): first-off seal check and peel test after every restart
 ` },
-    { filename: 'ControlPlan-317036-revH.txt', type: 'text/plain', content: `DEMO DATA - synthetic example, not a real document.
-Calder Packaging (demo) - Control plan, part 317036 - rev H (${d})
+    { filename: 'ControlPlan-317036-revH.txt', type: 'text/plain', content: `Calder Packaging - Control plan, part 317036 - rev H (${d})
 
 Op 40 Heat seal
   Characteristic: seal integrity (no gaps)   Method: visual, 100%            Frequency: continuous
@@ -221,8 +216,7 @@ Op 40 Heat seal
   Characteristic: jaw temperature            Method: interlock + log           Frequency: every cycle
   Reaction plan: stop, hold since last good check, notify quality
 ` },
-    { filename: 'WI-SEAL-04-rev6.txt', type: 'text/plain', content: `DEMO DATA - synthetic example, not a real document.
-Calder Packaging (demo) - Work instruction WI-SEAL-04 - rev 6 (${d})
+    { filename: 'WI-SEAL-04-rev6.txt', type: 'text/plain', content: `Calder Packaging - Work instruction WI-SEAL-04 - rev 6 (${d})
 
 1. Scan the recipe barcode on the job card. The sealer loads the recipe; manual selection is disabled.
 2. Wait for the green READY light. The start button is locked until both jaws are at 180 C +/- 5 C for 2 minutes.
@@ -232,14 +226,13 @@ Calder Packaging (demo) - Work instruction WI-SEAL-04 - rev 6 (${d})
   ];
 }
 
-export const describe = (s, now = Date.now()) => `${typeof s.problem === 'function' ? s.problem((o) => dayText(o, now)) : s.problem}${footer(s.source)}`;
+export const describe = (s, now = Date.now()) => (typeof s.problem === 'function' ? s.problem((o) => dayText(o, now)) : s.problem);
 
 export const forwarded = (from, summary, reply) =>
   `Forwarding the supplier's reply, which came to me directly.\n\n---------- Forwarded message ---------\nFrom: ${from}\nDate: ${new Date().toUTCString()}\nSubject: RE: ${summary}\n\n${reply}`;
 
-// --- Synthetic evidence files for the Kestrel reply (demo data, not real measurements).
-const revalidationSummary = (d) => `DEMO DATA - synthetic example, not a real report.
-Kestrel Precision (demo) - Weld process revalidation, cell 3, electrode type E-40
+// --- Synthetic evidence files for the Kestrel reply (invented, not real measurements; see DATA.md).
+const revalidationSummary = (d) => `Kestrel Precision - Weld process revalidation, cell 3, electrode type E-40
 Part KP-3005-J forceps jaw sub-assembly
 
 IQ: welder, electrode holder and recipe lock installed and verified - pass (${d(-4)})
@@ -257,5 +250,5 @@ function pullTestCsv() {
     const force = (47 + (x % 1000) / 100).toFixed(1);
     rows.push(`${i},K26-0921,${force},40,pass`);
   }
-  return `# DEMO DATA - synthetic example\n${rows.join('\n')}\n`;
+  return `${rows.join('\n')}\n`;
 }

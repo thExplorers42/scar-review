@@ -1,6 +1,6 @@
-# DONE: supplier-quality (SCAR review)
+# DONE: supplier-quality (Same Fault)
 
-SCAR review is a Forge app for Jira Service Management. It reviews a supplier's corrective-action (8D) reply against published 8D rules and against the supplier's own SCAR history, and it quotes the supplier's own sentences. It drafts the follow-up questions and watches for repeats after the engineer accepts a reply. It also runs as a Rovo agent and as MCP tools.
+Same Fault is a Forge app for Jira Service Management. It reviews a supplier's corrective-action (8D) reply against published 8D rules and against the supplier's own SCAR history, and it quotes the supplier's own sentences. It drafts the follow-up questions and watches for repeats after the engineer accepts a reply. It also runs as a Rovo agent and as MCP tools.
 
 **State on 2026-12-21, 12:10 UTC:**
 - The **production** build (Forge app version 2.6.0) is the only install on the demo site.
@@ -15,7 +15,7 @@ Every step ran in the real, signed-in browser, through the same UI a judge uses.
 
 | Step | How | Result |
 |---|---|---|
-| Deploy | `tools/prod-deploy.sh --deploy`: it deploys `app/manifest.yml` as it is and refuses if a web trigger appears, then lints and deploys | "Deployed SCAR review to the production environment", version 2.6.0. Forge reports it **eligible for Runs on Atlassian**. |
+| Deploy | `tools/prod-deploy.sh --deploy`: it deploys `app/manifest.yml` as it is and refuses if a web trigger appears, then lints and deploys | "Deployed Same Fault to the production environment", version 2.6.0. Forge reports it **eligible for Runs on Atlassian**. |
 | Install | `forge install -e production` | `forge install list` shows production only. |
 | Setup | `tools/browser/flow-setup.sh … setup` | "Requests of type Supplier corrective action (SCAR) in Supplier Quality (SQE) are reviewed." |
 | Demo data | **Remove demo data**, then **Add demo data** | Requests SQE-45 to SQE-50:<br>• 2 closed Calder history SCARs<br>• the Brightwater history SCAR at **Close as effective?**<br>• Kestrel at **Ready to decide**<br>• Brightwater at **Rest promised**<br>• the golden SCAR, waiting for the supplier<br>The 5 seeded reviews ran from stored results: `llmMs` 0, no AI cost (`submission/proof/demo-seed-logs.txt`). |
@@ -40,12 +40,12 @@ The seed log above shows every seeded review finished in the seed job (DECISIONS
 
 ### 3. Bonus targets, invoked on production, with `forge logs`
 - **MCP tools** (Best app with Atlassian MCP, the lead bonus):
-  - switched on with `apps/tools/mcp-enable "SCAR review"`;
+  - switched on with `apps/tools/mcp-enable "Same Fault"`;
   - all 4 tools were listed and called through `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02` with OAuth;
   - none returned `isError`.
 
   Proof: `submission/proof/mcp-logs.txt`.
-- **Rovo agent "SCAR reviewer"** (Best Agents): asked 3 questions in Rovo chat after the demo reset, from 11:56 to 11:57 UTC. The answers:
+- **Rovo agent "Same Fault"** (Best Agents): asked 3 questions in Rovo chat after the demo reset, from 11:56 to 11:57 UTC. The answers:
   - list the repeat and the SCAR to close;
   - group Calder's root causes exactly as `get-supplier-history` returns them ("Human Error (2 repeats)"), and note the interlock that changed the process;
   - list Brightwater's promised items.
@@ -65,7 +65,7 @@ The seed log above shows every seeded review finished in the seed job (DECISIONS
   - category: Specialized Industries;
   - bonus order: Best MCP first, then Agents;
   - the gallery list with captions;
-  - how SCAR review differs from other 8D/CAPA tools.
+  - how Same Fault differs from other 8D/CAPA tools.
 - **`submission/DEMO-SCRIPT.md`**, **`submission/ARCHITECTURE.md`** and `submission/diagrams/*.png`.
 - **`submission/gallery/00–06`** and **`submission/proof/`**: MCP, Rovo, the automatic review and the demo seed.
 
@@ -93,7 +93,7 @@ The seed log above shows every seeded review finished in the seed job (DECISIONS
    - delete the inert portal customer "Probe Supplier Contact" (`BLOCKERS.md` 5).
 
 ## Notes for whoever touches the site next
-- **MCP after a reinstall:** a reinstall turns the MCP switch off. Run `apps/tools/mcp-enable "SCAR review"` again.
+- **MCP after a reinstall:** a reinstall turns the MCP switch off. Run `apps/tools/mcp-enable "Same Fault"` again.
 - **Reset:** setup page → **4. Demo data** → **Remove demo data**, then **Add demo data**. Delete any request you raised yourself by hand.
 - **AI cost:** a reset costs no AI. Each golden journey costs 2 live reviews, about $0.03 each, under Forge LLM's $1 per hour for unpaid apps, which every install shares.
 - **Development tooling** (`tools/dev`, `eval/run.py`, the ui-preview capture) needs three things:

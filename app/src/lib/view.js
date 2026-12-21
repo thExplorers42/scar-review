@@ -1,5 +1,6 @@
 // View models shared by the panel, the collapsed-panel lozenge and the Rovo/MCP actions.
 import { checklistStatus } from './rules';
+import { mainCause } from './causes';
 
 const DAY = 86400000;
 // Whole calendar days from today to the watch's last day (UTC), so a 90-day watch accepted today shows 90.
@@ -50,6 +51,13 @@ export function headline(scar, review) {
   }
 }
 
+/** The SCAR's journey for the panel's progress tracker: one current step, the ones before it done. */
+export function journey(state) {
+  const steps = ['Reply', 'Review', 'Accept', 'Watch', 'Closed'];
+  const at = { awaiting_reply: 0, waiting_for_rest: 0, reviewing: 1, needs_more: 1, error: 1, ready: 2, watching: 3, repeat_found: 3, watch_ended: 3, closed: 5 }[state] ?? 0;
+  return steps.map((label, i) => ({ id: label.toLowerCase(), label, percentageComplete: i < at ? 100 : 0, status: i < at ? 'visited' : i === at ? 'current' : 'unvisited' }));
+}
+
 export function panelView({ issueKey, scar, review, history, me, status, settings }) {
   const findings = review?.findings || [];
   return {
@@ -58,8 +66,8 @@ export function panelView({ issueKey, scar, review, history, me, status, setting
     status,
     me,
     watchDaysDefault: settings.watchDays,
-    // Demo data: the golden SCAR can fill in its supplier's reply for rounds 1 and 2.
-    demoReply: Boolean(scar.demoGolden) && ['awaiting_reply', 'waiting_for_rest'].includes(scar.state) && (scar.round || 1) <= 2 ? scar.round || 1 : 0,
+    // Example data: one SCAR can insert its supplier's reply for rounds 1 and 2.
+    exampleReply: Boolean(scar.exampleReply) && ['awaiting_reply', 'waiting_for_rest'].includes(scar.state) && (scar.round || 1) <= 2 ? scar.round || 1 : 0,
     scar: {
       state: scar.state,
       supplierName: scar.supplierName || '',
@@ -85,6 +93,7 @@ export function panelView({ issueKey, scar, review, history, me, status, setting
       promisedBy: scar.promisedBy || null,
     },
     headline: headline(scar, review),
+    journey: journey(scar.state),
     lozenge: lozenge(scar),
     review: review
       ? {
@@ -105,6 +114,6 @@ export function panelView({ issueKey, scar, review, history, me, status, setting
         }
       : null,
     checklist: checklistStatus(findings).map((c) => ({ ...c, done: review ? c.done : false })),
-    history: (history || []).map((h) => ({ key: h.key, created: h.created, summary: h.summary, outcome: h.outcome, cameBack: h.cameBack, part: h.part })),
+    history: (history || []).map((h) => ({ key: h.key, created: h.created, summary: h.summary, outcome: h.outcome, cameBack: h.cameBack, part: h.part, cause: mainCause(h.rootCauses) })),
   };
 }

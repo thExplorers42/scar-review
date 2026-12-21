@@ -1,7 +1,7 @@
 #!/bin/bash
 # rovo-ask.sh <out-prefix> <page-path> "<question>" ["<question>" ...]
 # In one locked browser session: open <page-path>, open Rovo chat (top bar), start a new chat, pick the
-# "SCAR reviewer" agent, then ask each question, wait for the answer to finish ("Good response" appears),
+# "Same Fault" agent, then ask each question, wait for the answer to finish ("Good response" appears),
 # print the answer and save a screenshot. Run inside apps/tools/with-browser. Masks email addresses.
 T=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/tools
 B=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/tools/browser
@@ -13,13 +13,13 @@ echo "open: $("$T/js" "(() => { if ($CHAT) return 'already open'; const b=docume
 sleep 6
 echo "new chat: $("$T/js" "(() => { const b=document.querySelector('[data-testid=\"rovo-chat-header-new-chat-button\"]'); if(!b) return 'none'; if(b.disabled) return 'disabled (already new)'; b.click(); return 'clicked'; })()")"
 sleep 3
-echo "agent menu: $("$T/js" "(() => { const b=document.querySelector('[data-testid=\"agent-title-pressable\"]'); if(!b) return 'no picker'; if(/SCAR reviewer/.test(b.getAttribute('aria-label')||'')) return 'already SCAR reviewer'; b.click(); return 'opened'; })()")"
+echo "agent menu: $("$T/js" "(() => { const b=document.querySelector('[data-testid=\"agent-title-pressable\"]'); if(!b) return 'no picker'; if(/Same Fault/.test(b.getAttribute('aria-label')||'')) return 'already Same Fault'; b.click(); return 'opened'; })()")"
 sleep 3
-echo "search: $("$T/js" "(() => { const i=[...document.querySelectorAll('input')].find(x=>x.getAttribute('placeholder')==='Search agents'); if(!i) return 'no search'; i.focus(); const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; set.call(i,'SCAR'); i.dispatchEvent(new Event('input',{bubbles:true})); return 'typed'; })()")"
+echo "search: $("$T/js" "(() => { const i=[...document.querySelectorAll('input')].find(x=>x.getAttribute('placeholder')==='Search agents'); if(!i) return 'no search'; i.focus(); const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; set.call(i,'Same Fault'); i.dispatchEvent(new Event('input',{bubbles:true})); return 'typed'; })()")"
 sleep 4
 echo "pick: $("$T/js" "(() => {
-  const leaves = [...document.querySelectorAll('span,div,p,button,a')].filter((e) => (e.innerText || '').trim() === 'SCAR reviewer' && ![...e.children].some((c) => (c.innerText || '').trim() === 'SCAR reviewer'));
-  if (!leaves.length) return 'no SCAR reviewer item';
+  const leaves = [...document.querySelectorAll('span,div,p,button,a')].filter((e) => (e.innerText || '').trim() === 'Same Fault' && ![...e.children].some((c) => (c.innerText || '').trim() === 'Same Fault'));
+  if (!leaves.length) return 'no Same Fault item';
   const t = leaves[0].closest('button,[role=option],[role=menuitem],[role=button],a,[tabindex]') || leaves[0];
   t.click(); return 'clicked ' + t.tagName + ' ' + (t.getAttribute('role') || '');
 })()")"
@@ -27,7 +27,7 @@ sleep 3
 agent=$("$T/js" "(() => { const b=document.querySelector('[data-testid=\"agent-title-pressable\"]'); return b ? b.getAttribute('aria-label') : 'none'; })()")
 echo "agent: $agent"
 "$T/shot" "$out-1.png" >/dev/null 2>&1
-case "$agent" in *"SCAR reviewer"*) ;; *) echo "agent not selected; stopping"; exit 5;; esac
+case "$agent" in *"Same Fault"*) ;; *) echo "agent not selected; stopping"; exit 5;; esac
 n=1
 for q in "$@"; do
   n=$((n + 1))

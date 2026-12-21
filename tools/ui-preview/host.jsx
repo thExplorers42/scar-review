@@ -17,6 +17,18 @@ import Spinner from '@atlaskit/spinner';
 import TextArea from '@atlaskit/textarea';
 import Textfield from '@atlaskit/textfield';
 import Tooltip from '@atlaskit/tooltip';
+import { ProgressTracker } from '@atlaskit/progress-tracker';
+import ProgressBar, { SuccessProgressBar } from '@atlaskit/progress-bar';
+import Tabs, { Tab, TabList, TabPanel } from '@atlaskit/tabs';
+import EmptyState from '@atlaskit/empty-state';
+import { DynamicTableStateless } from '@atlaskit/dynamic-table';
+import { Pressable } from '@atlaskit/primitives';
+import CheckCircle from '@atlaskit/icon/core/check-circle';
+import Warning from '@atlaskit/icon/core/warning';
+import ErrorIcon from '@atlaskit/icon/core/error';
+import Clock from '@atlaskit/icon/core/clock';
+import ChevronDown from '@atlaskit/icon/core/chevron-down';
+import ChevronRight from '@atlaskit/icon/core/chevron-right';
 import light from '@atlaskit/tokens/dist/esm/artifacts/themes/atlassian-light.js';
 import spacing from '@atlaskit/tokens/dist/esm/artifacts/themes/atlassian-spacing.js';
 import typography from '@atlaskit/tokens/dist/esm/artifacts/themes/atlassian-typography.js';
@@ -29,6 +41,9 @@ style.textContent = [light, spacing, typography, shape].join('\n') + `
 document.head.appendChild(style);
 
 const noop = () => {};
+const ICONS = { 'check-circle': CheckCircle, warning: Warning, error: ErrorIcon, clock: Clock, 'chevron-down': ChevronDown, 'chevron-right': ChevronRight };
+// The host draws UI Kit icons with tokens as CSS variables: color.icon.success -> --ds-icon-success.
+const tokenVar = (t) => (t ? `var(--ds-${t.replace(/^color\./, '').replace(/\./g, '-')})` : undefined);
 const pick = (p, keys) => Object.fromEntries(keys.filter((k) => p[k] !== undefined).map((k) => [k, p[k]]));
 const xs = (v) => (v ? xcss(typeof v === 'string' ? JSON.parse(v) : v) : undefined);
 function textOf(node) {
@@ -71,6 +86,16 @@ function draw(node, key) {
     case 'ModalTitle': return <ModalTitle key={key}>{kids}</ModalTitle>;
     case 'ModalBody': return <ModalBody key={key}>{kids}</ModalBody>;
     case 'ModalFooter': return <ModalFooter key={key}>{kids}</ModalFooter>;
+    case 'Pressable': return <Pressable key={key} xcss={xs(p.xcss)}>{kids}</Pressable>;
+    case 'Icon': { const I = ICONS[p.glyph]; return I ? <I key={key} label={p.label} color={tokenVar(p.color)} size={p.size === 'small' ? 'small' : 'medium'} /> : `[icon ${p.glyph}]`; }
+    case 'ProgressTracker': return <ProgressTracker key={key} items={p.items} spacing={p.spacing} animated={false} />;
+    case 'ProgressBar': return p.appearance === 'success' ? <SuccessProgressBar key={key} value={p.value} /> : <ProgressBar key={key} value={p.value} />;
+    case 'Tabs': return <Tabs key={key} id="t" selected={p.selected} onChange={noop}>{kids}</Tabs>;
+    case 'TabList': return <TabList key={key}>{kids}</TabList>;
+    case 'Tab': return <Tab key={key}>{kids}</Tab>;
+    case 'TabPanel': return <TabPanel key={key}>{kids}</TabPanel>;
+    case 'EmptyState': return <EmptyState key={key} header={p.header} description={typeof p.description === 'string' ? p.description : undefined} />;
+    case 'HorizontalStackBarChart': return <pre key={key}>{`[chart] ${JSON.stringify(p.data)}`}</pre>;
     default:
       return <span key={key} style={{ outline: '2px dashed red' }} title={`unmapped ${node.type}`}>{`[${node.type}] ${textOf(node)}`}</span>;
   }

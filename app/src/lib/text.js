@@ -145,7 +145,7 @@ export function forwardedPart(text) {
 
 export const PASTE_HEADER = 'Supplier reply received outside Jira';
 export const IMPORT_HEADER = 'Supplier reply imported from the SCAR log';
-export const DEMO_REPLY_HEADER = 'Supplier reply added by the demo setup';
+export const EXAMPLE_REPLY_HEADER = 'Supplier reply received by email';
 
 /** Text after the first line (used for comments that start with one of the headers above). */
 export const afterFirstLine = (text) => {

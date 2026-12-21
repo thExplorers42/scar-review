@@ -1,15 +1,15 @@
-# Devpost submission text: SCAR review
+# Devpost submission text: Same Fault
 
 Paste these fields into the Devpost form. Items marked *(human)* are filled in at submission time.
 
 Devpost does not render Mermaid. Where a diagram appears below, insert the matching PNG from `submission/diagrams/` (`user-flow.png`, `architecture.png`, `lifecycle.png`) with the editor's image button. The image gallery is listed below.
 
-- **Project name:** SCAR review
+- **Project name:** Same Fault
 - **Tagline:** Supplier 8D replies, checked the moment they land in Jira Service Management. Every gap quoted in the supplier's own words, and a repeated root cause caught.
 - **Category:** Apps for Specialized Industries (manufacturing: medical-device makers and their suppliers)
 - **Bonus prizes:** Best app with Atlassian MCP (lead), and Best Agents (write-ups for both below)
 - **Video:** *(human: YouTube link)*
-- **Install link:** [Install SCAR review (production)](https://developer.atlassian.com/console/install/c3956479-c6c4-4cde-bc7a-624dabeb1a02?signature=AYABeLWj1HgV3bsg4vh30j5rW60AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALR0BOX7oozeQhVeh7hkjHH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI8Gmbyt3es1RYiojyX0qI8%2BJWzkP1CG7aRQzjRnSduTIHtUpuQTa5jBEE4Y24Y%2Fj7EIj0Hs30EomqfyjZRsSaz7Ks%3D&product=jira)
+- **Install link:** [Install Same Fault (production)](https://developer.atlassian.com/console/install/c3956479-c6c4-4cde-bc7a-624dabeb1a02?signature=AYABeLWj1HgV3bsg4vh30j5rW60AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALR0BOX7oozeQhVeh7hkjHH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI8Gmbyt3es1RYiojyX0qI8%2BJWzkP1CG7aRQzjRnSduTIHtUpuQTa5jBEE4Y24Y%2Fj7EIj0Hs30EomqfyjZRsSaz7Ks%3D&product=jira)
 - **Repository:** *(human: link, if published)*
 
 ## Image gallery (upload in this order, with these captions)
@@ -23,7 +23,7 @@ All screenshots are from the production install on the shared demo site, 21 Dece
 | 2 | `02-repeat-quoted-side-by-side.png` | The repeat in the supplier's own words: this reply next to the two earlier SCARs that gave the same cause. |
 | 3 | `03-ready-to-decide.png` | Round 2: a temperature interlock answers the repeat, every 8D step is covered, and the engineer can accept. |
 | 4 | `04-accepted-watching.png` | Accepted: the app watches the part for 90 days. |
-| 5 | `05-rovo-scar-reviewer.png` | The SCAR reviewer agent in Rovo chat groups a supplier's root causes exactly as its tool returns them, with quotes and SCAR keys. |
+| 5 | `05-rovo-scar-reviewer.png` | The Same Fault agent in Rovo chat groups a supplier's root causes exactly as its tool returns them, with quotes and SCAR keys. |
 | 6 | `06-kestrel-repeat-found.png` | A new SCAR for the same part during the watch: the accepted SCAR shows Repeat found, with a draft to the supplier. |
 
 ---
@@ -43,7 +43,7 @@ At a medical-device maker, the regulator checks this exact loop. Since FDA's new
 
 Jira Service Management already has what the back-and-forth needs: an email channel and a portal for the supplier, customers and organisations, statuses and SLAs. What it can't do is read the reply. So we built that missing piece, and nothing else.
 
-**How it differs from 8D and CAPA tools.** Most 8D software is a form for the supplier to fill in, or a quality-system record the customer files afterwards. SCAR review works on the customer's side at the moment a reply arrives in JSM, whatever its form (email, portal or a forwarded message). It checks the reply against published 8D rules and the supplier's own history, quotes only sentences the supplier actually wrote, and is benchmarked against FDA's written reasons in 39 real warning letters.
+**How it differs from 8D and CAPA tools.** Most 8D software is a form for the supplier to fill in, or a quality-system record the customer files afterwards. Same Fault works on the customer's side at the moment a reply arrives in JSM, whatever its form (email, portal or a forwarded message). It checks the reply against published 8D rules and the supplier's own history, quotes only sentences the supplier actually wrote, and is benchmarked against FDA's written reasons in 39 real warning letters.
 
 ## What it does
 
@@ -66,7 +66,7 @@ flowchart TB
   F --> H
 ```
 
-SCAR review is a Forge app for JSM. Suppliers keep replying by email or in the portal, and engineers keep working in the request.
+Same Fault is a Forge app for JSM. Suppliers keep replying by email or in the portal, and engineers keep working in the request.
 
 - **It reviews every supplier reply when it lands.** Replies by email, on the portal, or forwarded or pasted by the engineer are all reviewed. Within seconds, the request's sidebar panel goes from "Reviewing reply" to "9 questions to send", "Rest promised" or "Ready to decide". On production, a forwarded supplier email added as a comment started a review by itself and finished in 11 seconds (`submission/proof/auto-review-logs.txt`). Replies from a real supplier mailbox or the portal arrive as the same kind of comment, but we haven't tested them with a real mailbox.
 - **It quotes the supplier.** Every finding shows the supplier's own sentence next to the question it raises. For example, "Containment doesn't cover all stock" quotes "in our warehouse (2,400 pcs)" and asks about parts in transit and parts already at the customer. Code checks every quote word for word against the reply, so the panel never shows a sentence the supplier didn't write.
@@ -75,7 +75,7 @@ SCAR review is a Forge app for JSM. Suppliers keep replying by email or in the p
 - **It follows the conversation.** Round 2 is checked against the questions sent in round 1, so an unanswered question is raised again. Promised items ("full 8D by 30 June") are tracked as promised rather than missing, and a promise without a date is flagged.
 - **It watches the fix.** Accepting a reply starts a repeat watch, 90 days by default. A new SCAR for the same supplier and part during the watch turns the accepted one into **Repeat found**, with **Reopen and send** or **Not the same problem**. If the watch ends quietly, the panel suggests **Close as effective**.
 - **It works in Jira's own tools.** The review state is an indexed issue property, so `scarState = "needs_more"` works in JSM queues, filters and dashboards. The supplier is the reporter's JSM organisation.
-- **It answers in Rovo and over MCP.** The **SCAR reviewer** Rovo agent, and any MCP client signed in to the site, can list the SCARs that need attention, explain a review, summarise a supplier's history in the supplier's own words, or check pasted 8D text.
+- **It answers in Rovo and over MCP.** The **Same Fault** Rovo agent, and any MCP client signed in to the site, can list the SCARs that need attention, explain a review, summarise a supplier's history in the supplier's own words, or check pasted 8D text.
 
 **One example, start to finish (the demo film):**
 1. A pouch supplier's seal gap puts 701 sterile tubing sets on hold. The defect is adapted from FDA recall Z-0317-2018; the companies are fictional.
@@ -87,7 +87,7 @@ SCAR review is a Forge app for JSM. Suppliers keep replying by email or in the p
 
 ## How we built it (technology requirement)
 
-SCAR review is built entirely on **Atlassian Forge** and runs inside **Jira Service Management**, **Jira** and **Rovo**. It calls no external services: the only AI is Forge LLM, and all data stays in Jira properties and Forge storage. On deploy, the Forge CLI reports the production build eligible for the **Runs on Atlassian** program.
+Same Fault is built entirely on **Atlassian Forge** and runs inside **Jira Service Management**, **Jira** and **Rovo**. It calls no external services: the only AI is Forge LLM, and all data stays in Jira properties and Forge storage. On deploy, the Forge CLI reports the production build eligible for the **Runs on Atlassian** program.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 200}}}%%
@@ -99,7 +99,7 @@ flowchart TB
     REVIEW["Review in an async queue: Forge LLM quotes the reply, code checks every quote, 8D rules decide"]
     DAILY["Daily trigger ends repeat watches"]
     REC[("Review records: issue property for JQL, Forge storage")]
-    PANEL["SCAR review panel on the request"]
+    PANEL["Same Fault panel on the request"]
     ACT["Rovo agent and MCP tools, read only"]
   end
   SQE["Supplier quality engineer"]
@@ -138,19 +138,20 @@ flowchart TB
 | Module | Used for |
 |---|---|
 | `jira:issueContext` (UI Kit), with `dynamicProperties` and a display condition | The panel. Its collapsed status shows "9 questions to send", "Ready to decide", "Watching, 90 days left" or "Repeat found". It shows only on SCARs, never on other projects' work items |
-| `jira:adminPage` | Setup: pick the service project (the app adds the SCAR request type), options, and the demo data |
+| `jiraServiceManagement:queuePage` (UI Kit) | **Queues → Same Fault**: every SCAR with its state, root cause and next step, count tiles that filter, and a chart of root causes by supplier |
+| `jira:adminPage` | Setup: pick the service project (the app adds the SCAR request type), options, and the example data |
 | `jira:entityProperty` | The indexed `scar` property for JQL |
 | `trigger` (`avi:jira:created:issue`, `avi:jira:commented:issue`) | Intake of new SCARs and replies |
 | `consumer` with `@forge/events` | The review queue, so a slow model call never holds up the trigger |
 | `scheduledTrigger` | The daily check that ends repeat watches |
 | `llm` (`@forge/llm`) | One extraction call per review |
-| `rovo:agent`, `action`, `rovo:skill` | The SCAR reviewer agent, four read-only actions, and the reusable `supplier-8d-review` skill |
+| `rovo:agent`, `action`, `rovo:skill` | The Same Fault agent, four read-only actions, and the reusable `supplier-8d-review` skill |
 | `rovo:mcp`, `app.rovo` | The same four actions as MCP tools, with tag and keywords for discovery |
 | `@forge/kvs` | Review records, settings, idempotency keys |
 
 **JSM does the rest:** the email channel, the portal, customers and organisations, public and internal comments, Waiting for customer and Waiting for support, and SLAs. The app moves a request's status only when the engineer acts.
 
-**Tested, not just demoed.** 68 unit tests cover the rules, the quote check and the drafts. The evaluation runs real cases through the deployed pipeline (the same model, prompt, quote check and rules as the panel):
+**Tested, not just demoed.** 77 unit tests cover the rules, the quote check and the drafts. The evaluation runs real cases through the deployed pipeline (the same model, prompt, quote check and rules as the panel):
 - **18 varied replies**, with expected results written before each case's first run: a formal 8D, a terse email, non-native English, promises with and without dates, follow-up rounds, repeats from history, missing attachments, and a prompt-injection attempt. **18 of 18 are fully right** on build 4.22.0: 31 of 31 expected questions asked, and no unexpected ones.
 - **39 real FDA warning-letter cases**, where FDA quotes a firm's corrective-action response and says why it falls short. The reviewer raised **52 of FDA's 56 in-scope gaps (93%)**, or 54 (96%) counting items it listed as promised, with 0 invented quotes.
 - **0 invented quotes** in either set. Median model time is 8.1 s on the varied set and 5.6 s on the FDA set.
@@ -203,13 +204,13 @@ The MCP server signs a person in with OAuth, and the tools read Jira as that per
 - that `check-8d-text` cannot see attachments or history, so a SCAR in Jira gets the full review;
 - to leave every decision to the engineer in the panel.
 
-**Judges:** MCP tools are off by default on each site. An organisation admin turns them on at admin.atlassian.com → Apps → Sites → your site → Connected apps → SCAR review → View app details → **Expose tools to MCP-compatible apps** → Enable. The endpoint is `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
+**Judges:** MCP tools are off by default on each site. An organisation admin turns them on at admin.atlassian.com → Apps → Sites → your site → Connected apps → Same Fault → View app details → **Expose tools to MCP-compatible apps** → Enable. The endpoint is `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
 
 *(Proof: `submission/proof/mcp-logs.txt`, a real MCP client's calls and the matching `forge logs` lines.)*
 
 ## Bonus: Best Agents
 
-The **SCAR reviewer** (`rovo:agent`) is the engineer's memory of every supplier. It has four reusable `action` modules that other agents can use as tools:
+The **Same Fault** agent (`rovo:agent`) is the engineer's memory of every supplier. It has four reusable `action` modules that other agents can use as tools:
 
 | Action | Returns |
 |---|---|
@@ -234,7 +235,7 @@ The agent's **`rovo:skill`**, *supplier-8d-review*, holds the method. It tells t
 - **Trusting a model's reading of an 8D.** A reviewer that invents a quote is worse than none. We split the work: the model only extracts, with a verbatim quote for every item, then code drops any quote that isn't in the text and fixed rules decide. The questions come from templates, which also makes prompt injection pointless.
 - **History is subtle.** A supplier that adds an interlock and also keeps retraining has answered "what will change this time?". Our own evaluation case caught us still asking it. The fix: an earlier "same fix" match is dropped when the reply adds a process change (error-proofing, or a process, design or supplier change) that the earlier SCAR didn't have.
 - **Follow-up rounds.** A good second reply answers the questions, not the whole 8D again. So each review reads every supplier reply so far together with the questions already sent, and promised items with a date count as promised, not missing.
-- **Forge LLM's quota for apps that aren't paid Marketplace apps** is $1 an hour, shared by every site that has the app installed. So the demo data is seeded from stored reviews: the app's own extractions, captured once, still run through the quote check and the rules. A judge's run then costs only the golden journey's 2 live reviews, about $0.03 each. Our evaluation runs are paced by the clock hour.
+- **Forge LLM's quota for apps that aren't paid Marketplace apps** is $1 an hour, shared by every site that has the app installed. So the example data is seeded from stored reviews: the app's own extractions, captured once, still run through the quote check and the rules. A judge's run then costs only the golden journey's 2 live reviews, about $0.03 each. Our evaluation runs are paced by the clock hour.
 - **JSM details found on a live site:**
   - Request types created by an app have only a Summary field. Adding Description and Attachment is one manual step, documented for teams whose suppliers raise SCARs on the portal.
   - Issue panels show on every project unless limited. Ours shows only on SCARs, through a display condition on the indexed property.
@@ -267,12 +268,12 @@ atlassian-forge, jira-service-management, jira, rovo, forge-llm, mcp, ui-kit, ja
 
 Full steps: `submission/JUDGE-INSTALL.md`.
 1. Install with the install link on a site with Jira Service Management. **Rovo needs a site where Rovo is on** (for example a Forge demo site from `forge site provision`); Cloud developer sites have no Rovo.
-2. In Jira settings → Apps → **SCAR review**, choose a service project and click **Set up**. Then click **Add demo data**, which takes about a minute.
-3. Open the SCAR labelled `demo-golden`, open **SCAR review** in the right sidebar, click **Add a reply received elsewhere** → **Fill in the demo supplier's reply** → **Add and review**. Round 2 works the same way after you send the questions.
-4. Ask Rovo: open Rovo chat, choose **SCAR reviewer**, and ask "Which SCARs need my attention?".
+2. In Jira settings → Apps → **Same Fault**, choose a service project and click **Set up**. Then click **Add example data**, which takes about a minute.
+3. Open the Calder SCAR (Queues → Same Fault → With suppliers), open **Same Fault** in the right sidebar, click **Add a reply** → **Insert example reply** → **Add and review**. Round 2 works the same way after you send the questions.
+4. Ask Rovo: open Rovo chat, choose **Same Fault**, and ask "Which SCARs need my attention?".
 5. MCP: switch the app's MCP tools on in admin.atlassian.com (see the bonus section above), then connect an MCP client to the endpoint.
 
-**About the demo data:** the companies, people and supplier replies are fictional and labelled so: supplier names end in "(demo)", and requests carry the `demo-data` label. Each defect is adapted from a real openFDA device recall (CC0), named in the request. The FDA citation counts come from the FDA Data Dashboard.
+**About the example data:** the companies, people and supplier replies are fictional. Each defect is adapted from a real openFDA device recall (CC0); `DATA.md` lists which. The FDA citation counts come from the FDA Data Dashboard.
 
 ## AI assistance
 

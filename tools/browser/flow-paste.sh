@@ -7,10 +7,10 @@ D=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-qua
 key="$1"; reply="$2"; out="$3"
 [ "$reply" = demo ] || txt=$(/usr/bin/python3 -c 'import json,sys; print(json.dumps(open(sys.argv[1]).read()))' "$reply")
 $D/panel.sh "$key" "$out-before" expand 0 >/dev/null
-$D/step.sh 'return sqClick("Add a reply received elsewhere");'
+$D/step.sh 'return sqClick("Add a reply");'
 sleep 3
 if [ "$reply" = demo ]; then
-  $D/step.sh 'const d=sqDialog(); if(!d) return "no dialog"; const b=[...d.querySelectorAll("button")].find(x=>x.innerText.includes("demo supplier")); if(!b) return "no demo button"; b.click(); return "filled";'
+  $D/step.sh 'const d=sqDialog(); if(!d) return "no dialog"; const b=[...d.querySelectorAll("button")].find(x=>x.innerText.trim()==="Insert example reply"); if(!b) return "no demo button"; b.click(); return "filled";'
   sleep 6
   $D/step.sh 'const d=sqDialog(); const ta=d&&d.querySelector("textarea"); return ta ? "textarea chars: "+ta.value.length : "no textarea";'
 else

@@ -1,12 +1,14 @@
 import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
-import { addComment, addLabels, attachFile, getIssue, transitionTo, getStatusName } from '../lib/jira';
+import { addComment, addLabels, attachFile, getIssue, search, transitionTo, getStatusName } from '../lib/jira';
 import { goldenDocuments, goldenReply } from '../lib/demo';
 import { getReview, getScar, getSettings, patchScar, saveReview, firstTimeSeen } from '../lib/store';
 import { intake, isScarIssue, supplierHistory } from '../lib/scar';
 import { enqueueReview } from '../backend';
 import { PASTE_HEADER, clip } from '../lib/text';
 import { panelView } from '../lib/view';
+import { ALL_STATES, buildOverview } from '../lib/overview';
+import { openTour } from '../lib/tour';
 
 const resolver = new Resolver();
 
@@ -58,6 +60,19 @@ resolver.define('getPanel', async ({ context }) => {
   return panelView({ issueKey, scar, review, history, me, status, settings });
 });
 
+// The SCAR list under Queues. The search runs as the person, so they only see requests Jira lets them see.
+resolver.define('getOverview', async () => {
+  const settings = await getSettings();
+  if (!settings.projectKey) return { configured: false };
+  const issues = await search(`project = "${settings.projectKey}" AND scarState in ("${ALL_STATES.join('", "')}") ORDER BY created DESC`, {
+    fields: ['summary', 'created'], properties: ['scar'], max: 300, asUser: true,
+  });
+  return { configured: true, projectKey: settings.projectKey, ...buildOverview(issues) };
+});
+
+/** First-run tour: true once per person and screen. */
+resolver.define('openTour', ({ payload, context }) => openTour(context.accountId, payload?.screen));
+
 action('treatAsScar', async ({ context }) => {
   const issueKey = issueKeyOf(context);
   const settings = await getSettings();
@@ -81,12 +96,12 @@ action('addExternalReply', async ({ payload, context }) => {
   return { ok: true };
 });
 
-// Demo data only: the golden SCAR's supplier reply for the current round, dated today, for the paste dialog. Round 2
+// Example data only: the example SCAR's supplier reply for the current round, dated today, for the paste dialog. Round 2
 // also attaches the three documents that reply says are attached (once).
-action('demoReply', async ({ context }) => {
+action('exampleReply', async ({ context }) => {
   const issueKey = issueKeyOf(context);
   const scar = await getScar(issueKey);
-  if (!scar?.demoGolden) return { ok: false, error: 'Only the demo SCAR has a demo reply.' };
+  if (!scar?.exampleReply) return { ok: false, error: 'This SCAR has no example reply.' };
   const round = scar.round || 1;
   const now = Date.now();
   let earlierKeys = [];
