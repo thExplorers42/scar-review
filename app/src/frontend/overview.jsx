@@ -1,10 +1,10 @@
 // The SCAR list under Queues: what needs the engineer, what is with suppliers, and why parts keep failing.
 import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconciler, {
-  Box, Button, DynamicTable, EmptyState, Heading, HorizontalStackBarChart, Inline, Link, Pressable, SectionMessage, Spinner, Stack, Text, xcss,
+  Box, Button, DynamicTable, EmptyState, Heading, HorizontalStackBarChart, Inline, Link, Pressable, SectionMessage, Spinner, Stack, xcss,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
-import { Spot, StateLozenge, TourCard, fmtDate, useTour } from './common';
+import { Spot, Text, StateLozenge, TourCard, fmtDate, useTour } from './common';
 
 const TILES = [
   { id: 'you', label: 'Needs you', empty: 'Nothing needs you right now', hint: 'Replies to decide on, repeats and overdue suppliers appear here.' },

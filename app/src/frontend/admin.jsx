@@ -1,29 +1,22 @@
-// Setup page (Jira settings > Apps): choose the service project, options, queues, example data, Rovo and MCP.
+// Setup page (Jira settings > Apps): choose the service project, options, example data, Rovo and MCP.
 import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconciler, {
-  Box, Button, Checkbox, Code, Heading, HelperMessage, Inline, Label, Link, Lozenge, ProgressBar, Select, SectionMessage, Spinner, Stack, Strong,
-  Tab, TabList, TabPanel, Tabs, Text, Textfield, xcss,
+  Box, Button, Checkbox, Heading, HelperMessage, Inline, Label, Link, Lozenge, Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition, ProgressBar, Select, SectionMessage, Spinner, Stack, Strong,
+  Tab, TabList, TabPanel, Tabs, Textfield, xcss,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
-import { Spot, TourCard, useTour } from './common';
+import { Spot, Text, TourCard, useTour } from './common';
 
 const page = xcss({ maxWidth: '840px' });
 const tabBody = xcss({ paddingBlock: 'space.300', width: '100%' });
 const field = xcss({ maxWidth: '420px' });
 const EXAMPLES = 6;
 
-const QUEUES = [
-  ['Replies to review', 'scarState in ("needs_more", "ready", "waiting_for_rest", "error")'],
-  ['Waiting for the supplier', 'scarState = "awaiting_reply"'],
-  ['Watching after acceptance', 'scarState = "watching"'],
-  ['Came back or watch ended', 'scarState in ("repeat_found", "watch_ended")'],
-];
-
 // Each step opens the tab it describes.
 const TOUR = [
   { id: 'settings', tab: 0, title: 'Set how long to watch', text: 'After you accept a fix, a new SCAR for the same part in this period is flagged as a repeat.' },
-  { id: 'queues', tab: 1, title: 'Work from Queues', text: 'The Same Fault list is already in the project under Queues. Add filtered queues here if you want them.' },
-  { id: 'examples', tab: 2, title: 'Explore with example data', text: 'Six SCARs at different stages. Remove them at any time.' },
+  { id: 'examples', tab: 1, title: 'Explore with example data', text: 'Add six SCARs at different stages. Remove them at any time.' },
+  { id: 'list', tab: 0, title: 'Work from the SCAR list', text: 'It shows every SCAR and its next step. Find it in your project under Queues.' },
 ];
 
 const App = () => {
@@ -135,10 +128,13 @@ const App = () => {
     <Box xcss={page}>
       <Stack space="space.200">
         <Inline spread="space-between" alignBlock="center" space="space.200">
-          <Inline space="space.100" alignBlock="center" shouldWrap>
-            <Lozenge appearance="success" isBold>Active</Lozenge>
-            <Text>Reviewing <Strong>{data.requestType.name}</Strong> requests in <Strong>{desk ? `${desk.projectName} (${desk.projectKey})` : s.projectKey}</Strong></Text>
-          </Inline>
+          <Spot tour={tour} id="list">
+            <Inline space="space.150" alignBlock="center" shouldWrap>
+              <Lozenge appearance="success" isBold>Active</Lozenge>
+              <Text>Reviewing SCARs in <Strong>{desk ? `${desk.projectName} (${desk.projectKey})` : s.projectKey}</Strong></Text>
+              {data.listUrl ? <Link href={data.listUrl}>Open the SCAR list</Link> : null}
+            </Inline>
+          </Spot>
           <Button appearance="subtle" onClick={tour.start}>Take the tour</Button>
         </Inline>
         <TourCard tour={tour} />
@@ -146,7 +142,6 @@ const App = () => {
         <Tabs id="setup-tabs" selected={tab} onChange={(i) => setTab(i)}>
           <TabList>
             <Tab>Settings</Tab>
-            <Tab>Queues</Tab>
             <Tab>Example data</Tab>
             <Tab>Rovo and MCP</Tab>
           </TabList>
@@ -171,9 +166,8 @@ const App = () => {
                 <Stack space="space.200">
                   <Heading size="small">Service project</Heading>
                   {changing ? picker : (
-                    <Stack space="space.150">
-                      <Text>{desk ? `${desk.projectName} (${desk.projectKey})` : s.projectKey}</Text>
-                      <Text color="color.text.subtle">To let suppliers describe a problem on the portal, add Description and Attachment to the request type in Project settings.</Text>
+                    <Stack space="space.200">
+                      <Text>To let suppliers describe a problem on the portal, add Description and Attachment to the {data.requestType.name} request type in Project settings.</Text>
                       <Inline><Button onClick={() => setChanging(true)}>Change project</Button></Inline>
                     </Stack>
                   )}
@@ -184,31 +178,11 @@ const App = () => {
 
           <TabPanel>
             <Box xcss={tabBody}>
-              <Spot tour={tour} id="queues">
-                <Stack space="space.250">
-                  <Stack space="space.075">
-                    <Heading size="small">Filtered queues</Heading>
-                    <Text>In your project, create a queue and paste one of these as JQL.</Text>
-                  </Stack>
-                  {QUEUES.map(([name, jql]) => (
-                    <Stack key={name} space="space.050">
-                      <Text weight="medium">{name}</Text>
-                      <Code>{`project = ${s.projectKey} AND ${jql} ORDER BY updated DESC`}</Code>
-                    </Stack>
-                  ))}
-                  <Text size="small" color="color.text.subtle">Also searchable: scarSupplier, scarPart, scarQuestions, scarWatchUntil, scarPromisedBy, scarLastReply, scarRaised.</Text>
-                </Stack>
-              </Spot>
-            </Box>
-          </TabPanel>
-
-          <TabPanel>
-            <Box xcss={tabBody}>
               <Spot tour={tour} id="examples">
                 <Stack space="space.200">
                   <Stack space="space.075">
-                    <Heading size="small">Example data</Heading>
-                    <Text>Three suppliers and six SCARs at different stages. Contacts use your own email address, so notifications come only to you.</Text>
+                    <Heading size="small">Six SCARs from three suppliers</Heading>
+                    <Text>Each one is at a different stage. Contacts use your own email address, so notifications come only to you.</Text>
                   </Stack>
                   {loading ? (
                     <Stack space="space.100">
@@ -222,19 +196,9 @@ const App = () => {
                     <Stack space="space.200">
                       <Inline space="space.100" alignBlock="center" shouldWrap>
                         <Lozenge appearance="success">Added</Lozenge>
-                        {(examples.created || []).map((k) => <Link key={k} href={`/browse/${k}`}>{k}</Link>)}
+                        <Text>They are in the SCAR list.</Text>
                       </Inline>
-                      {confirmRemove ? (
-                        <SectionMessage appearance="warning" title="Remove the example SCARs?">
-                          <Stack space="space.150">
-                            <Text>This deletes the six example requests. Your own SCARs, the suppliers and their contacts stay.</Text>
-                            <Inline space="space.100">
-                              <Button appearance="danger" isDisabled={Boolean(busy)} onClick={() => run('remove', async () => { const r = await invoke('removeDemo'); setConfirmRemove(false); return r; }, 'Example data removed.')}>{busy === 'remove' ? 'Removing…' : 'Remove'}</Button>
-                              <Button appearance="subtle" isDisabled={Boolean(busy)} onClick={() => setConfirmRemove(false)}>Cancel</Button>
-                            </Inline>
-                          </Stack>
-                        </SectionMessage>
-                      ) : <Inline><Button isDisabled={Boolean(busy)} onClick={() => setConfirmRemove(true)}>Remove example data</Button></Inline>}
+                      <Inline><Button isDisabled={Boolean(busy)} onClick={() => setConfirmRemove(true)}>Remove example data</Button></Inline>
                     </Stack>
                   ) : null}
                   {!loading && examples?.status !== 'done' ? (
@@ -274,6 +238,18 @@ const App = () => {
             </Box>
           </TabPanel>
         </Tabs>
+        <ModalTransition>
+          {confirmRemove ? (
+            <Modal onClose={() => setConfirmRemove(false)}>
+              <ModalHeader><ModalTitle>Remove example data?</ModalTitle></ModalHeader>
+              <ModalBody><Text>This deletes the six example SCARs. Your own SCARs, the suppliers and their contacts stay.</Text></ModalBody>
+              <ModalFooter>
+                <Button appearance="subtle" isDisabled={Boolean(busy)} onClick={() => setConfirmRemove(false)}>Cancel</Button>
+                <Button appearance="danger" isDisabled={Boolean(busy)} onClick={() => run('remove', async () => { const r = await invoke('removeDemo'); setConfirmRemove(false); return r; }, 'Example data removed.')}>{busy === 'remove' ? 'Removing…' : 'Remove'}</Button>
+              </ModalFooter>
+            </Modal>
+          ) : null}
+        </ModalTransition>
       </Stack>
     </Box>
   );

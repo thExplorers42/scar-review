@@ -6,6 +6,7 @@ modules:
         function: resolver
       render: native
       title: Same Fault
+      icon: resource:icons;same-fault.svg
       label: Supplier 8D
       dynamicProperties:
         function: panel-status
@@ -20,10 +21,9 @@ modules:
         function: resolver
       render: native
       title: Same Fault
+      icon: resource:icons;same-fault.svg
       displayConditions:
-        entityPropertyExists:
-          entity: project
-          propertyKey: scar-review-project
+        jiraExpression: "app.properties['scar-project'] != null && app.properties['scar-project'].key == project.key"
   jira:adminPage:
     - key: scar-setup
       resource: admin
@@ -31,6 +31,7 @@ modules:
         function: admin-resolver
       render: native
       title: Same Fault
+      icon: resource:icons;same-fault.svg
   jira:entityProperty:
     - key: scar-index
       entityType: issue
@@ -205,6 +206,8 @@ modules:
     - key: rovo-check-8d
       handler: index.check8dText
 resources:
+  - key: icons
+    path: static/icons
   - key: panel
     path: src/frontend/panel.jsx
   - key: admin

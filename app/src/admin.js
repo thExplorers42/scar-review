@@ -30,23 +30,26 @@ async function requireAdmin() {
   if (!p?.permissions?.ADMINISTER?.havePermission) throw new Error('Only Jira admins can change this setup.');
 }
 
-// The SCAR list shows under Queues only in the project that has this property (see the queuePage display condition).
-const PROJECT_FLAG = 'scar-review-project';
-async function flagProject(settings, projectKey) {
-  await j(true, route`/rest/api/3/project/${projectKey}/properties/${PROJECT_FLAG}`, 'PUT', { enabled: true });
-  if (settings.flaggedProject && settings.flaggedProject !== projectKey) {
-    await j(true, route`/rest/api/3/project/${settings.flaggedProject}/properties/${PROJECT_FLAG}`, 'DELETE').catch((e) => console.warn('could not clear the old project', e.message));
-  }
-  await saveSettings({ flaggedProject: projectKey });
+// The SCAR list shows under Queues only in the project named here: the queuePage display condition compares this app
+// property with the project being viewed. (A project property would need the manage:jira-project scope.)
+async function showListIn(projectKey) {
+  await j(false, route`/rest/forge/1/app/properties/scar-project`, 'PUT', { key: projectKey });
+  await saveSettings({ listProject: projectKey });
+}
+
+/** Where the SCAR list lives: /jira/servicedesk/projects/KEY/queues/apps/<app>/<environment>. */
+function listUrl(context, projectKey) {
+  const m = String(context?.localId || '').match(/extension\/([0-9a-f-]{36})\/([0-9a-f-]{36})\//);
+  return m && projectKey ? `/jira/servicedesk/projects/${projectKey}/queues/apps/${m[1]}/${m[2]}` : null;
 }
 
 resolver.define('openTour', ({ payload, context }) => openTour(context.accountId, payload?.screen));
 
-resolver.define('getSetup', async () => {
+resolver.define('getSetup', async ({ context }) => {
   const settings = await getSettings();
   // Sites set up before the SCAR list existed: turn it on the next time an admin opens this page.
-  if (settings.projectKey && settings.flaggedProject !== settings.projectKey) {
-    await flagProject(settings, settings.projectKey).catch((e) => console.warn('could not turn on the SCAR list', e.message));
+  if (settings.projectKey && settings.listProject !== settings.projectKey) {
+    await showListIn(settings.projectKey).catch((e) => console.warn('could not turn on the SCAR list', e.message));
   }
   const desks = await j(true, route`/rest/servicedeskapi/servicedesk?limit=100`).catch(() => ({ values: [] }));
   let requestType = null;
@@ -59,6 +62,7 @@ resolver.define('getSetup', async () => {
     desks: (desks.values || []).map((d) => ({ id: String(d.id), projectKey: d.projectKey, projectName: d.projectName })),
     requestType: requestType ? { id: String(requestType.id), name: requestType.name } : null,
     myEmailVisible: Boolean(me.emailAddress),
+    listUrl: listUrl(context, settings.projectKey),
   };
 });
 
@@ -82,8 +86,8 @@ resolver.define('runSetup', async ({ payload }) => {
     }, { 'X-ExperimentalApi': 'opt-in' });
   }
   const settings = await saveSettings({ projectKey: desk.projectKey, serviceDeskId, requestTypeId: String(rt.id) });
-  // The list is an extra: setup still counts as done if Jira refuses the project property.
-  await flagProject(settings, desk.projectKey).catch((e) => console.warn('could not turn on the SCAR list', e.message));
+  // The list is an extra: setup still counts as done if Jira refuses the app property.
+  await showListIn(desk.projectKey).catch((e) => console.warn('could not turn on the SCAR list', e.message));
   return { ok: true, settings };
 });
 

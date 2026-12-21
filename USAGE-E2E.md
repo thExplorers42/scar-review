@@ -44,10 +44,9 @@ MCP tools are off by default on every site, and **a reinstall switches them off 
 |---|---|---|
 | **Settings**: service project ✅ | Choose a service project, click **Set up** | The app adds the request type **Supplier corrective action (SCAR)** and the page shows **Active**. |
 | **Settings**: options ⚠️ | Review options for the project | The settings are saved for the app. Not walked through on production. |
-| **Queues** ⚠️ | Queue suggestions | The `scar` issue property is indexed for JQL, so queues can filter on SCAR states. Not walked through on production. |
 | **Example data** ✅ | **Add example data**. If your profile hides your email from apps, type it first. | About 1 minute. Adds:<br>• three fictional suppliers, each with one contact (plus-addresses of your email, so JSM mail reaches only you)<br>• three SCARs imported as supplier history: two Calder SCARs closed, and Brightwater's resin change with its watch over, at **Close as effective?**<br>• three open SCARs: **Kestrel** (Ready to decide), **Brightwater** (Rest promised) and **Calder**, the golden one, waiting for the supplier<br>The seeded replies are reviewed from stored results, at **no AI cost** (`submission/proof/demo-seed-logs.txt`). |
-| **Example data** → **Remove example data** ✅ | Click **Remove** to confirm | Deletes only the six example requests. Then **Add example data** works again. |
-| **Rovo and MCP** | Information | Points to the **Same Fault** agent in Rovo chat and explains the MCP switch. |
+| **Example data** → **Remove example data** ✅ | Click **Remove** in the dialog | Deletes only the six example requests. Then **Add example data** works again. |
+| **Rovo and MCP** | Read | Points to the **Same Fault** agent in Rovo chat and explains the MCP switch. |
 
 The example companies, people and replies are fictional; [DATA.md](DATA.md) section 5 lists them with the FDA recall behind each. The app remembers which requests it added, so **Remove example data** never touches your own.
 
@@ -57,6 +56,19 @@ In the service project, **Queues → Same Fault** lists every SCAR you can see, 
 - Four tiles count and filter the list: what needs you, what is with suppliers, what is being watched and what is closed.
 - **Root causes by supplier** charts how often each supplier gave the same kind of cause.
 - Click a SCAR to open it.
+
+If the list is missing from the sidebar, open the setup page once: that turns it on for the chosen project. The setup page also links straight to it (**Open the SCAR list**).
+
+### Your own queues and filters ⚠️
+
+The review state is searchable in JQL, so you can also build a queue or filter. These have not been walked through on production.
+
+| Queue | JQL (add `project = <your project> AND`) |
+|---|---|
+| Replies to review | `scarState in ("needs_more", "ready", "waiting_for_rest", "error")` |
+| Waiting for the supplier | `scarState = "awaiting_reply"` |
+| Watching after acceptance | `scarState = "watching"` |
+| Came back or watch ended | `scarState in ("repeat_found", "watch_ended")` |
 
 ### The tour
 

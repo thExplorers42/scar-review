@@ -1,7 +1,10 @@
 // Shared by the panel, the SCAR list and the setup page: dates, lozenge colours, and the first-run tour.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, Button, ButtonGroup, Inline, Lozenge, Stack, Text, xcss } from '@forge/react';
+import { Box, Button, ButtonGroup, Inline, Lozenge, Stack, Text as ForgeText, xcss } from '@forge/react';
 import { invoke } from '@forge/bridge';
+
+/** Text without a paragraph's own margins, so the space between lines is only what the Stack around it says. */
+export const Text = (props) => <ForgeText as="span" {...props} />;
 
 export const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 export const fmtWhen = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');

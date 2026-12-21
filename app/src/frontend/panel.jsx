@@ -2,11 +2,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ForgeReconciler, {
   Box, Button, Checkbox, EmptyState, Heading, HelperMessage, Icon, Inline, Label, Link, Lozenge, Modal, ModalBody, ModalFooter,
-  ModalHeader, ModalTitle, ModalTransition, Pressable, ProgressBar, ProgressTracker, SectionMessage, Spinner, Stack, Text, TextArea, Textfield, Tooltip, xcss,
+  ModalHeader, ModalTitle, ModalTransition, Pressable, ProgressTracker, SectionMessage, Spinner, Stack, TextArea, Textfield, Tooltip, xcss,
 } from '@forge/react';
 import { events, invoke } from '@forge/bridge';
 import { acceptDraft, questionsDraft, repeatDraft } from '../lib/draft';
-import { Spot, StateLozenge, TourCard, fmtDate, fmtWhen, plural, useTour } from './common';
+import { Spot, Text, StateLozenge, TourCard, fmtDate, fmtWhen, plural, useTour } from './common';
 
 const TOUR = [
   { id: 'status', title: 'See where this SCAR stands', text: 'Supplier replies are checked as they arrive. The bar shows what comes next.' },
@@ -175,21 +175,6 @@ function History({ items, supplier }) {
   );
 }
 
-/** How far the effectiveness watch has run. */
-function Watch({ scar }) {
-  const total = scar.watchDays || 90;
-  const left = Math.max(0, Math.min(total, scar.daysLeft ?? total));
-  return (
-    <Stack space="space.075">
-      <ProgressBar value={scar.state === 'watch_ended' ? 1 : (total - left) / total} appearance={scar.state === 'watch_ended' ? 'success' : 'default'} ariaLabel="Effectiveness watch" />
-      <Inline spread="space-between">
-        <Text size="small" color="color.text.subtle">{fmtDate(scar.acceptedAt)}</Text>
-        <Text size="small" color="color.text.subtle">{fmtDate(scar.watchUntil)}</Text>
-      </Inline>
-    </Stack>
-  );
-}
-
 function Footer({ review }) {
   const replies = review.basedOn?.length || 0;
   return (
@@ -215,7 +200,6 @@ const App = () => {
   const [note, setNote] = useState('');
   const [notice, setNotice] = useState(null);
   const [open, setOpen] = useState({});
-  const [showSummary, setShowSummary] = useState(false);
   const polls = useRef(0);
 
   const lastSeq = useRef(null);
@@ -334,12 +318,7 @@ const App = () => {
   };
 
   const steps = (canAsk) => <Steps view={view} findings={findings} included={included} toggle={toggle} open={open} setOpen={setOpen} canAsk={canAsk} />;
-  const summaryLine = summary ? (
-    <Stack space="space.050" alignInline="start">
-      <Text size="small" color="color.text.subtle" maxLines={showSummary ? undefined : 2}>{summary}</Text>
-      {summary.length > 110 ? <Button appearance="link" spacing="none" onClick={() => setShowSummary(!showSummary)}>{showSummary ? 'Show less' : 'Show more'}</Button> : null}
-    </Stack>
-  ) : null;
+  const summaryLine = summary ? <Text size="small" color="color.text.subtle">{summary}</Text> : null;
 
   /** The part of the panel that changes with the state: what the engineer looks at and the one primary button. */
   const work = () => {
@@ -351,7 +330,7 @@ const App = () => {
           <SectionMessage appearance="error" title={scar.error?.quota ? 'AI usage limit reached' : 'The review stopped'}>
             <Stack space="space.100">
               <Text>{scar.error?.message || 'Something went wrong while reviewing the reply.'}</Text>
-              <Inline><Button onClick={() => run('reviewAgain')} isDisabled={busy}>Review again</Button></Inline>
+              <Inline><Button appearance="primary" onClick={() => run('reviewAgain')} isDisabled={busy}>Review again</Button></Inline>
             </Stack>
           </SectionMessage>
         );
@@ -361,7 +340,6 @@ const App = () => {
             <Inline><Button appearance="primary" onClick={() => setModal('send')} isDisabled={busy || !asked.length}>Send to supplier</Button></Inline>
             {answeredNotes}
             {steps(true)}
-            {summaryLine}
             <Inline space="space.100" shouldWrap rowSpace="space.100">
               <Button appearance="subtle" onClick={() => setModal('accept')} isDisabled={busy}>Accept anyway</Button>
               <Button appearance="subtle" onClick={() => run('reviewAgain')} isDisabled={busy}>Review again</Button>
@@ -380,9 +358,9 @@ const App = () => {
       case 'waiting_for_rest':
         return review ? (
           <Stack space="space.150">
+            <Inline><Button appearance="primary" onClick={() => setModal('paste')} isDisabled={busy}>Add a reply</Button></Inline>
             {steps(false)}
             {summaryLine}
-            <Inline><Button onClick={() => setModal('paste')} isDisabled={busy}>Add a reply</Button></Inline>
           </Stack>
         ) : null;
       case 'awaiting_reply':
@@ -392,13 +370,12 @@ const App = () => {
               ? <Text size="small" color="color.text.subtle">Questions sent {fmtWhen(scar.lastSentAt)}</Text>
               : scar.checklistSentAt ? <Text size="small" color="color.text.subtle">8D checklist sent {fmtDate(scar.checklistSentAt)}</Text> : null}
             <Text size="small">Email and portal replies are reviewed automatically. Add any reply that came to you directly.</Text>
-            <Inline><Button onClick={() => setModal('paste')} isDisabled={busy}>Add a reply</Button></Inline>
+            <Inline><Button appearance="primary" onClick={() => setModal('paste')} isDisabled={busy}>Add a reply</Button></Inline>
           </Stack>
         );
       case 'watching':
         return (
           <Stack space="space.150">
-            <Watch scar={scar} />
             {scar.part
               ? <Text size="small">A new SCAR for part {scar.part} from this supplier is flagged here as a repeat.</Text>
               : <SectionMessage appearance="warning" title="No part number"><Text>Add it so repeats can be matched.</Text></SectionMessage>}
@@ -408,7 +385,6 @@ const App = () => {
       case 'repeat_found':
         return scar.repeat ? (
           <Stack space="space.150">
-            <Watch scar={scar} />
             <Text size="small"><Link href={`/browse/${scar.repeat.key}`}>{scar.repeat.key}</Link> was raised on {fmtDate(scar.repeat.date)} for the same supplier and part. Ask {to} why the fix didn't hold.</Text>
             <Inline space="space.100" shouldWrap rowSpace="space.100">
               <Button appearance="primary" onClick={() => setModal('repeat')} isDisabled={busy}>Reopen and send</Button>
@@ -419,7 +395,6 @@ const App = () => {
       case 'watch_ended':
         return (
           <Stack space="space.150">
-            <Watch scar={scar} />
             <Inline><Button appearance="primary" onClick={() => setModal('close')} isDisabled={busy}>Close as effective</Button></Inline>
           </Stack>
         );
