@@ -1,0 +1,288 @@
+# MCP proof: SCAR review, PRODUCTION install (app version 2.x), 2026-12-21 10:25 UTC
+# Client: apps/tools/mcp-client/client.mjs (OAuth sign-in as the site admin) against the Atlassian MCP server:
+#   https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02
+# Site hostname replaced with <site>. Demo data: fictional suppliers ("(demo)"), label demo-data.
+
+## Matching production logs (tools/fx forge logs -e production)
+INFO    2026-12-21T10:24:52.145Z 673a68b5-0d83-4c0c-bb7b-67e92978caa4 action list-scars-needing-attention: ok {"ms":856,"via":"chat or mcp"}
+INFO    2026-12-21T10:24:55.420Z 3272c99b-266e-4ce9-a9b0-383b82806d81 action get-scar-review: ok {"ms":721,"via":"chat or mcp"}
+INFO    2026-12-21T10:24:58.860Z fdd50044-b86d-4647-bda1-e2ea6e7ae988 action get-supplier-history: ok {"ms":928,"via":"chat or mcp"}
+INFO    2026-12-21T10:25:06.351Z de9e2e93-cd26-40f4-8fa1-bdd500e8fd68 action check-8d-text: ok {"ms":5341,"via":"chat or mcp"}
+
+## Tool list
+- list-scars-needing-attention : List the supplier corrective action requests (SCARs) that need the quality engineer now, most urgent first: a problem that came back, a reply to accept, questions to send, a missed promised date or a late supplier.
+- get-scar-review : Get the latest review of one SCAR: which 8D steps the supplier's reply covers, the missing or weak steps with the supplier's exact quotes, repeats of earlier SCARs, promised items and the drafted follow-up questions.
+- get-supplier-history : Get a supplier's SCAR history: root causes and fixes in the supplier's own words, outcomes, repeated root causes, training-only fixes and problems that came back.
+- check-8d-text : Check a supplier's 8D or corrective action reply, pasted as text, against the 8D rules and return the missing or weak steps with follow-up questions. Saves nothing.
+
+## Calls
+### list-scars-needing-attention {}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"count\":2,\"scars\":[{\"key\":\"SQE-30\",\"summary\":\"Seal gap on sterile barrier pouch, part 317036, lot L26-1042\",\"supplier\":\"Calder Packaging (demo)\",\"part\":\"317036\",\"nextStep\":\"The problem came back during the effectiveness watch: decide whether to reopen it with the supplier.\",\"detail\":\"New SCAR SQE-31 for the same part.\",\"url\":\"https://<site>/browse/SQE-30\"},{\"key\":\"SQE-28\",\"summary\":\"Weld defects on forceps jaw sub-assembly, part KP-3005-J, lot K26-0907\",\"supplier\":\"Kestrel Precision (demo)\",\"part\":\"KP-3005-J\",\"nextStep\":\"The reply covers every 8D step: check it and accept the response.\",\"detail\":\"\",\"url\":\"https://<site>/browse/SQE-28\"}]}"
+    }
+  ],
+  "structuredContent": {
+    "count": 2,
+    "scars": [
+      {
+        "key": "SQE-30",
+        "summary": "Seal gap on sterile barrier pouch, part 317036, lot L26-1042",
+        "supplier": "Calder Packaging (demo)",
+        "part": "317036",
+        "nextStep": "The problem came back during the effectiveness watch: decide whether to reopen it with the supplier.",
+        "detail": "New SCAR SQE-31 for the same part.",
+        "url": "https://<site>/browse/SQE-30"
+      },
+      {
+        "key": "SQE-28",
+        "summary": "Weld defects on forceps jaw sub-assembly, part KP-3005-J, lot K26-0907",
+        "supplier": "Kestrel Precision (demo)",
+        "part": "KP-3005-J",
+        "nextStep": "The reply covers every 8D step: check it and accept the response.",
+        "detail": "",
+        "url": "https://<site>/browse/SQE-28"
+      }
+    ]
+  },
+  "isError": false
+}
+
+### get-scar-review {"issueKey":"SQE-30"}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"issueKey\":\"SQE-30\",\"summary\":\"Seal gap on sterile barrier pouch, part 317036, lot L26-1042\",\"status\":\"Pending\",\"url\":\"https://<site>/browse/SQE-30\",\"supplier\":\"Calder Packaging (demo)\",\"contact\":\"Dana Whitfield\",\"part\":\"317036\",\"lot\":\"L26-1042\",\"round\":2,\"state\":\"The problem came back: SQE-31 was raised on day 1 of the 90-day watch.\",\"reviewedAt\":\"2026-12-21T10:19:41.802Z\",\"replySummary\":\"(model summary) Supplier says the sealer allowed runs to start below temperature and the shift-start-only seal check missed a mid-shift restart. It has installed a temperature interlock and barcode recipe selection, held and inspected stock, recalled in-transit pallets, and will replace our lot with L26-1057.\",\"findings\":[],\"stillToCome\":[],\"howItWasChecked\":\"The model only extracted quotes from the supplier text; each quote was found in the reply, and fixed rules turned them into findings and questions.\",\"whereToAct\":\"Open the request and use the SCAR review panel to edit and send the questions, or to accept the response.\"}"
+    }
+  ],
+  "structuredContent": {
+    "issueKey": "SQE-30",
+    "summary": "Seal gap on sterile barrier pouch, part 317036, lot L26-1042",
+    "status": "Pending",
+    "url": "https://<site>/browse/SQE-30",
+    "supplier": "Calder Packaging (demo)",
+    "contact": "Dana Whitfield",
+    "part": "317036",
+    "lot": "L26-1042",
+    "round": 2,
+    "state": "The problem came back: SQE-31 was raised on day 1 of the 90-day watch.",
+    "reviewedAt": "2026-12-21T10:19:41.802Z",
+    "replySummary": "(model summary) Supplier says the sealer allowed runs to start below temperature and the shift-start-only seal check missed a mid-shift restart. It has installed a temperature interlock and barcode recipe selection, held and inspected stock, recalled in-transit pallets, and will replace our lot with L26-1057.",
+    "findings": [],
+    "stillToCome": [],
+    "howItWasChecked": "The model only extracted quotes from the supplier text; each quote was found in the reply, and fixed rules turned them into findings and questions.",
+    "whereToAct": "Open the request and use the SCAR review panel to edit and send the questions, or to accept the response."
+  },
+  "isError": false
+}
+
+### get-supplier-history {"supplier":"Calder Packaging"}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"supplier\":\"Calder Packaging (demo)\",\"scarCount\":4,\"openCount\":1,\"rootCauseCounts\":{\"machine_equipment\":1,\"measurement_inspection\":1,\"human_error\":2},\"fixedByTrainingOnly\":[\"SQE-26\",\"SQE-25\"],\"acceptedButFailedAgain\":[\"SQE-30\",\"SQE-26\",\"SQE-25\"],\"scars\":[{\"key\":\"SQE-31\",\"raisedOn\":\"2026-12-21\",\"summary\":\"Seal gap again on pouch part 317036, lot L26-1101\",\"part\":\"317036\",\"status\":\"Waiting for support\",\"outcome\":\"open\",\"rootCauses\":[],\"fixes\":[],\"url\":\"https://<site>/browse/SQE-31\"},{\"key\":\"SQE-30\",\"raisedOn\":\"2026-12-21\",\"summary\":\"Seal gap on sterile barrier pouch, part 317036, lot L26-1042\",\"part\":\"317036\",\"status\":\"Pending\",\"outcome\":\"accepted, then came back in SQE-31\",\"rootCauses\":[{\"category\":\"machine_equipment\",\"quote\":\"our sealer lets a run start before the jaws reach temperature, and the warm-up and recipe checks depend on the operator remembering them\"},{\"category\":\"measurement_inspection\",\"quote\":\"the visual seal check was done only at the start of each shift. This run was restarted mid-shift after a breakdown, so no check was done before packing.\"}],\"fixes\":[{\"type\":\"error_proofing\",\"quote\":\"We have now installed a temperature interlock on sealer S2\"},{\"type\":\"error_proofing\",\"quote\":\"the recipe is selected by barcode instead of by hand\"},{\"type\":\"process_change\",\"quote\":\"The control plan now requires a first-off seal check and peel test after every restart.\"},{\"type\":\"training\",\"quote\":\"the operator has been retrained on WI-SEAL-04\"},{\"type\":\"reminder_awareness\",\"quote\":\"all sealing operators were reminded of the warm-up requirement at the shift briefing on 20 December 2026\"}],\"url\":\"https://<site>/browse/SQE-30\"},{\"key\":\"SQE-26\",\"raisedOn\":\"2026-03-14\",\"summary\":\"Seal width below specification on sterile barrier pouch, part 317036, lot L26-0311\",\"part\":\"317036\",\"status\":\"Resolved\",\"outcome\":\"closed as effective\",\"rootCauses\":[{\"category\":\"human_error\",\"quote\":\"operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch.\"}],\"fixes\":[{\"type\":\"training\",\"quote\":\"the setter has been retrained and a reminder was posted at the sealer.\"}],\"url\":\"https://<site>/browse/SQE-26\",\"samePartFailedAgainIn\":[\"SQE-30\",\"SQE-31\"]},{\"key\":\"SQE-25\",\"raisedOn\":\"2025-11-04\",\"summary\":\"Low peel strength on sterile barrier pouch, part 317036, lot L25-0877\",\"part\":\"317036\",\"status\":\"Resolved\",\"outcome\":\"closed as effective\",\"rootCauses\":[{\"category\":\"human_error\",\"quote\":\"the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size.\"}],\"fixes\":[{\"type\":\"training\",\"quote\":\"the operator was retrained on the work instruction on 10 November 2025.\"}],\"url\":\"https://<site>/browse/SQE-25\",\"samePartFailedAgainIn\":[\"SQE-26\",\"SQE-30\",\"SQE-31\"]}],\"note\":\"Root causes and fixes are the supplier's own words, quoted from each SCAR's latest review.\"}"
+    }
+  ],
+  "structuredContent": {
+    "supplier": "Calder Packaging (demo)",
+    "scarCount": 4,
+    "openCount": 1,
+    "rootCauseCounts": {
+      "machine_equipment": 1,
+      "measurement_inspection": 1,
+      "human_error": 2
+    },
+    "fixedByTrainingOnly": [
+      "SQE-26",
+      "SQE-25"
+    ],
+    "acceptedButFailedAgain": [
+      "SQE-30",
+      "SQE-26",
+      "SQE-25"
+    ],
+    "scars": [
+      {
+        "key": "SQE-31",
+        "raisedOn": "2026-12-21",
+        "summary": "Seal gap again on pouch part 317036, lot L26-1101",
+        "part": "317036",
+        "status": "Waiting for support",
+        "outcome": "open",
+        "rootCauses": [],
+        "fixes": [],
+        "url": "https://<site>/browse/SQE-31"
+      },
+      {
+        "key": "SQE-30",
+        "raisedOn": "2026-12-21",
+        "summary": "Seal gap on sterile barrier pouch, part 317036, lot L26-1042",
+        "part": "317036",
+        "status": "Pending",
+        "outcome": "accepted, then came back in SQE-31",
+        "rootCauses": [
+          {
+            "category": "machine_equipment",
+            "quote": "our sealer lets a run start before the jaws reach temperature, and the warm-up and recipe checks depend on the operator remembering them"
+          },
+          {
+            "category": "measurement_inspection",
+            "quote": "the visual seal check was done only at the start of each shift. This run was restarted mid-shift after a breakdown, so no check was done before packing."
+          }
+        ],
+        "fixes": [
+          {
+            "type": "error_proofing",
+            "quote": "We have now installed a temperature interlock on sealer S2"
+          },
+          {
+            "type": "error_proofing",
+            "quote": "the recipe is selected by barcode instead of by hand"
+          },
+          {
+            "type": "process_change",
+            "quote": "The control plan now requires a first-off seal check and peel test after every restart."
+          },
+          {
+            "type": "training",
+            "quote": "the operator has been retrained on WI-SEAL-04"
+          },
+          {
+            "type": "reminder_awareness",
+            "quote": "all sealing operators were reminded of the warm-up requirement at the shift briefing on 20 December 2026"
+          }
+        ],
+        "url": "https://<site>/browse/SQE-30"
+      },
+      {
+        "key": "SQE-26",
+        "raisedOn": "2026-03-14",
+        "summary": "Seal width below specification on sterile barrier pouch, part 317036, lot L26-0311",
+        "part": "317036",
+        "status": "Resolved",
+        "outcome": "closed as effective",
+        "rootCauses": [
+          {
+            "category": "human_error",
+            "quote": "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch."
+          }
+        ],
+        "fixes": [
+          {
+            "type": "training",
+            "quote": "the setter has been retrained and a reminder was posted at the sealer."
+          }
+        ],
+        "url": "https://<site>/browse/SQE-26",
+        "samePartFailedAgainIn": [
+          "SQE-30",
+          "SQE-31"
+        ]
+      },
+      {
+        "key": "SQE-25",
+        "raisedOn": "2025-11-04",
+        "summary": "Low peel strength on sterile barrier pouch, part 317036, lot L25-0877",
+        "part": "317036",
+        "status": "Resolved",
+        "outcome": "closed as effective",
+        "rootCauses": [
+          {
+            "category": "human_error",
+            "quote": "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size."
+          }
+        ],
+        "fixes": [
+          {
+            "type": "training",
+            "quote": "the operator was retrained on the work instruction on 10 November 2025."
+          }
+        ],
+        "url": "https://<site>/browse/SQE-25",
+        "samePartFailedAgainIn": [
+          "SQE-26",
+          "SQE-30",
+          "SQE-31"
+        ]
+      }
+    ],
+    "note": "Root causes and fixes are the supplier's own words, quoted from each SCAR's latest review."
+  },
+  "isError": false
+}
+
+### check-8d-text {"problem":"Burr on machined housing, part H-220, lot 7731: 14 of 200 parts rejected at incoming inspection.","replyText":"Containment: we sorted all stock at our site. Root cause: the operator did not deburr the parts. Corrective action: operator retrained. We consider the issue closed."}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"verdict\":\"Missing or weak steps\",\"findings\":[{\"title\":\"Containment doesn't cover all stock\",\"step\":\"containment\",\"supplierQuote\":\"we sorted all stock at our site\",\"question\":\"Your containment (“we sorted all stock at our site”) doesn't mention parts in transit to us and parts already at our site. Please confirm what was checked at each of these locations and what you found.\",\"basis\":\"EOS Supplier 8D Requirements §3.3: containment scope, quantities and clean point\"},{\"title\":\"No containment results\",\"step\":\"containment\",\"supplierQuote\":\"we sorted all stock at our site\",\"question\":\"Please give the containment results: how many parts were checked and how many were rejected and the first certified-good lot or date (the clean point).\",\"basis\":\"EOS Supplier 8D Requirements §3.3: containment scope, quantities and clean point\"},{\"title\":\"Root cause is operator error\",\"step\":\"cause\",\"supplierQuote\":\"the operator did not deburr the parts\",\"question\":\"You state “the operator did not deburr the parts”. Which step in the process allowed this to happen without being noticed, and what will change in that step so it can't happen again?\",\"basis\":\"Oshkosh 8D training: operator error is not an acceptable root cause; do not restate the problem\"},{\"title\":\"No escape cause\",\"step\":\"cause\",\"question\":\"Why did your inspection or testing not catch this before shipping? Where in your control plan should it have been detected?\",\"basis\":\"EOS Supplier 8D Requirements §3.4: occurrence and escape causes, confirmed with evidence\"},{\"title\":\"Training is the only fix\",\"step\":\"action\",\"supplierQuote\":\"operator retrained\",\"question\":\"The permanent action relies on training or reminders (“operator retrained”). What will change in the process itself, such as error-proofing, a fixture or a changed setting, so that a new operator can't repeat this?\",\"basis\":\"MAHLE 8D process manual: owner and date for every action; training is not a process fix\"},{\"title\":\"No effectiveness check\",\"step\":\"proof\",\"question\":\"How will you show that the actions work? For example, inspection results for the first lots after the change, or a defined monitoring period with a target.\",\"basis\":\"EOS Supplier 8D Requirements §3.8: effectiveness needs data, not \\\"no further complaints\\\"\"},{\"title\":\"No document updates\",\"step\":\"prevent\",\"question\":\"Which documents change as a result, such as the PFMEA, control plan or work instruction? Please share the new revision.\",\"basis\":\"Vestas 8D supplier guideline: update PFMEA, control plan and work instructions\"},{\"title\":\"No check of similar parts\",\"step\":\"prevent\",\"question\":\"Have you checked other part numbers or lines that use the same process? What did you find?\",\"basis\":\"EOS Supplier 8D Requirements §3.7: read-across to similar products and processes\"}],\"stillToCome\":[],\"quotesDropped\":0,\"note\":\"Nothing was saved. Attachments and supplier history are not checked here; raise or open a SCAR for the full review.\"}"
+    }
+  ],
+  "structuredContent": {
+    "verdict": "Missing or weak steps",
+    "findings": [
+      {
+        "title": "Containment doesn't cover all stock",
+        "step": "containment",
+        "supplierQuote": "we sorted all stock at our site",
+        "question": "Your containment (“we sorted all stock at our site”) doesn't mention parts in transit to us and parts already at our site. Please confirm what was checked at each of these locations and what you found.",
+        "basis": "EOS Supplier 8D Requirements §3.3: containment scope, quantities and clean point"
+      },
+      {
+        "title": "No containment results",
+        "step": "containment",
+        "supplierQuote": "we sorted all stock at our site",
+        "question": "Please give the containment results: how many parts were checked and how many were rejected and the first certified-good lot or date (the clean point).",
+        "basis": "EOS Supplier 8D Requirements §3.3: containment scope, quantities and clean point"
+      },
+      {
+        "title": "Root cause is operator error",
+        "step": "cause",
+        "supplierQuote": "the operator did not deburr the parts",
+        "question": "You state “the operator did not deburr the parts”. Which step in the process allowed this to happen without being noticed, and what will change in that step so it can't happen again?",
+        "basis": "Oshkosh 8D training: operator error is not an acceptable root cause; do not restate the problem"
+      },
+      {
+        "title": "No escape cause",
+        "step": "cause",
+        "question": "Why did your inspection or testing not catch this before shipping? Where in your control plan should it have been detected?",
+        "basis": "EOS Supplier 8D Requirements §3.4: occurrence and escape causes, confirmed with evidence"
+      },
+      {
+        "title": "Training is the only fix",
+        "step": "action",
+        "supplierQuote": "operator retrained",
+        "question": "The permanent action relies on training or reminders (“operator retrained”). What will change in the process itself, such as error-proofing, a fixture or a changed setting, so that a new operator can't repeat this?",
+        "basis": "MAHLE 8D process manual: owner and date for every action; training is not a process fix"
+      },
+      {
+        "title": "No effectiveness check",
+        "step": "proof",
+        "question": "How will you show that the actions work? For example, inspection results for the first lots after the change, or a defined monitoring period with a target.",
+        "basis": "EOS Supplier 8D Requirements §3.8: effectiveness needs data, not \"no further complaints\""
+      },
+      {
+        "title": "No document updates",
+        "step": "prevent",
+        "question": "Which documents change as a result, such as the PFMEA, control plan or work instruction? Please share the new revision.",
+        "basis": "Vestas 8D supplier guideline: update PFMEA, control plan and work instructions"
+      },
+      {
+        "title": "No check of similar parts",
+        "step": "prevent",
+        "question": "Have you checked other part numbers or lines that use the same process? What did you find?",
+        "basis": "EOS Supplier 8D Requirements §3.7: read-across to similar products and processes"
+      }
+    ],
+    "stillToCome": [],
+    "quotesDropped": 0,
+    "note": "Nothing was saved. Attachments and supplier history are not checked here; raise or open a SCAR for the full review."
+  },
+  "isError": false
+}
+

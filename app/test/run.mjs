@@ -33,7 +33,7 @@ ok(adfToText(doc) === 'Hello\nworld\n\nSecond para', 'ADF round trip');
 ok(quoteFound('“isolated incident”', norm('We consider this an isolated incident and are confident')), 'curly quotes match');
 ok(!quoteFound('a completely invented sentence', norm('We consider this an isolated incident')), 'invented quote rejected');
 ok(quoteFound('the operator on the night shift ... before the sealer reached temperature', norm('the operator on the night shift did not follow WI-SEAL-04 and started the run before the sealer reached temperature')), 'ellipsis pieces in order');
-const fwd = forwardedPart(fs.readFileSync(path.join(here, '..', '..', 'tools', 'fixtures', 'calder-r1.txt'), 'utf8'));
+const fwd = forwardedPart((await imp('demo')).goldenReply(1));
 ok(fwd && fwd.startsWith('Hi,') && !fwd.includes('From:'), 'forwarded email body extracted');
 
 // --- extraction -> rules, using a model-shaped flat payload
@@ -130,7 +130,7 @@ const good = verifyQuotes(unflatten({ ...raw,
   root_causes: [
     { type: 'occurrence', statement: 'warm-up interlock missing', quote: 'started the run before the sealer reached temperature', category: 'machine_equipment', verification: 'verified_with_evidence', verification_quote: 'started the run before the sealer reached temperature', restates_problem: false },
     { type: 'escape', statement: 'visual check missed', quote: 'which caused an incomplete seal on part of the lot', category: 'measurement_inspection', verification: 'verified_with_evidence', verification_quote: 'which caused an incomplete seal', restates_problem: false }],
-  actions: [{ kind: 'corrective', type: 'error_proofing', statement: 'interlock', quote: 'reminded of the warm-up requirement', owner_quote: 'Dana Whitfield', due_date: '2027-01-10', due_quote: 'shift briefing on 18 December', status: 'planned' }],
+  actions: [{ kind: 'corrective', type: 'error_proofing', statement: 'interlock', quote: 'reminded of the warm-up requirement', owner_quote: 'Dana Whitfield', due_date: '2027-01-10', due_quote: 'at the shift briefing on', status: 'planned' }],
   effectiveness_method: 'data_after_change', document_updates: [{ document: 'work_instruction', quote: 'work instruction WI-SEAL-04' }], read_across_present: true, read_across_quote: 'all sealing operators',
   isolated_claim_present: false, isolated_claim_quote: '', history_matches: [] }), reply).data;
 const rg = applyRules(good, { history: [] });

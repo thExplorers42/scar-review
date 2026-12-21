@@ -157,6 +157,8 @@ const App = () => {
         setEdited(false);
       }
       if (v?.scar && v.scar.state !== lastState.current) {
+        // "Reviewing now" notes are about the review that has just finished: drop them with it.
+        if (lastState.current === 'reviewing') setNotice((n) => (n?.appearance === 'info' ? null : n));
         lastState.current = v.scar.state;
         setPart(v.scar.part || '');
         const days = v.scar.watchDays || v.watchDaysDefault || 90;

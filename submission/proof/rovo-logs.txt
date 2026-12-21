@@ -1,0 +1,131 @@
+# Rovo chat proof: SCAR reviewer agent, PRODUCTION install, 2026-12-21 10:25-10:28 UTC
+# Asked in Rovo chat (top bar) on SQE-29, through tools/browser/rovo-ask.sh in the real browser. Screenshots: gallery.
+# Demo data: fictional suppliers ("(demo)"), label demo-data.
+
+## Matching production logs (tools/fx forge logs -e production): the agent's actions
+INFO    2026-12-21T10:27:15.382Z e20644ab-8a89-4898-94c3-86fc14f779db action list-scars-needing-attention: ok {"ms":341,"via":"jira"}
+INFO    2026-12-21T10:27:30.413Z 06d0f631-1623-48b1-8426-aedb503a323e action get-supplier-history: ok {"ms":644,"via":"jira"}
+INFO    2026-12-21T10:27:46.919Z 838c87f4-b48b-4ade-8002-0acb08308bf2 action get-scar-review: ok {"ms":301,"via":"jira"}
+
+## Transcript (page text of the chat panel)
+open: clicked
+new chat: disabled (already new)
+agent menu: opened
+search: typed
+pick: clicked BUTTON 
+agent: Change agent - SCAR reviewer
+== Q1: Which SCARs need my attention?
+type: typed
+send: sent
+answered after 10s
+answer:
+Sent by user
+
+Which SCARs need my attention?
+
+Referencing
+SQE-29: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
+Sent by Rovo
+
+Two SCARs need your attention now, starting with a recurring problem.
+
+SQE-30: Seal gap on sterile barrier pouch, part 317036, lot L26-1042Pending
+: Seal gap on sterile barrier pouch (Calder Packaging)
+The problem came back during the effectiveness watch. A new SCAR (SQE-31) was raised for the same part; decide whether to reopen this one.
+
+SQE-28: Weld defects on forceps jaw sub-assembly, part KP-3005-J, lot K26-0907Waiting for support
+: Weld defects on forceps jaw sub-assembly (Kestrel Precision)
+The reply covers every 8D step. Check the review and accept the response in the SCAR review panel.
+
+
+
+
+
+
+
+What should I do about SQE-30?
+
+How do I review SQE-28?
+
+Are there any other SCARs pending?
+== Q2: Has Calder Packaging given the same root cause before?
+type: typed
+send: sent
+answered after 10s
+answer:
+Sent by user
+
+Has Calder Packaging given the same root cause before?
+
+Sent by Rovo
+
+Yes, Calder Packaging has repeatedly cited human error and process discipline as root causes for sealing issues on this part.
+
+Human Error (Repeated):
+
+SQE-30: "...the warm-up and recipe checks depend on the operator remembering them"
+
+SQE-26: "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch."
+
+SQE-25: "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size."
+
+Outcome: Problems have returned three times after being "accepted" or "closed as effective" (SQE-30, SQE-26, SQE-25).
+
+Fixes: Previous fixes relied heavily on training (SQE-26, SQE-25), though SQE-30 introduced error-proofing like a "temperature interlock" and "barcode" recipe selection.
+
+The latest failure (SQE-31) occurred despite these recent error-proofing measures. You can view the full history here: SQE-30: Seal gap on sterile barrier pouch, part 317036, lot L26-1042Pending
+.
+
+
+
+
+
+
+
+What changed in SQE-31?
+
+Should SQE-30 be reopened?
+
+Show Calder's fix history.
+== Q3: What is missing from the supplier's reply on this request?
+type: typed
+send: sent
+answered after 10s
+answer:
+Sent by user
+
+What is missing from the supplier's reply on this request?
+
+Sent by Rovo
+
+The supplier has only provided containment actions so far; the rest of the 8D steps are promised by 15 January 2027.
+
+The following items are still to come for SQE-29: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
+:
+
+No root cause: "We will send the full 8D report by 15 January 2027."
+
+No escape cause: "We will send the full 8D report by 15 January 2027."
+
+No permanent action: "We will send the full 8D report by 15 January 2027."
+
+No effectiveness check: "We will send the full 8D report by 15 January 2027."
+
+No document updates: "We will send the full 8D report by 15 January 2027."
+
+No check of similar parts: "We will send the full 8D report by 15 January 2027."
+
+The supplier reports they have held stock, replaced the lot at the customer, and added 100% pressure testing as containment. You can manage this in the SQE-29: Leak at bonded junction of extension tubing set, part ET-150, lot B26-388Waiting for support
+.
+
+
+
+
+
+
+
+Should I reopen SQE-30?
+
+What did Calder miss in SQE-31?
+
+Which SCAR needs review next?
