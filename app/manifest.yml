@@ -46,6 +46,9 @@ modules:
         - path: raisedOn
           type: date
           searchAlias: scarRaised
+        - path: promisedBy
+          type: date
+          searchAlias: scarPromisedBy
   trigger:
     - key: comment-trigger
       function: on-comment
@@ -70,6 +73,89 @@ modules:
   webtrigger:
     - key: devtools-trigger
       function: devtools
+  rovo:agent:
+    - key: scar-reviewer
+      name: SCAR reviewer
+      description: Lists the supplier corrective action requests that need you, explains what a supplier's 8D reply is missing, and shows each supplier's history.
+      prompt: resource:rovo-prompts;scar-reviewer-prompt.txt
+      conversationStarters:
+        - Which SCARs need my attention?
+        - What is missing from the supplier's reply on this request?
+        - Has this supplier given the same root cause before?
+        - Check an 8D reply that I paste here
+      actions:
+        - list-scars-needing-attention
+        - get-scar-review
+        - get-supplier-history
+        - check-8d-text
+  rovo:mcp:
+    - key: scar-mcp
+      name: Supplier response review
+      tools:
+        - list-scars-needing-attention
+        - get-scar-review
+        - get-supplier-history
+        - check-8d-text
+  action:
+    - key: list-scars-needing-attention
+      name: List SCARs needing attention
+      function: rovo-list-scars
+      actionVerb: GET
+      description: "List the supplier corrective action requests (SCARs) that need the quality engineer now, most urgent first: a problem that came back, a reply to accept, questions to send, a missed promised date or a late supplier."
+      inputs:
+        supplier:
+          title: Supplier name
+          type: string
+          required: false
+          description: Only list SCARs for this supplier (part of the name is enough).
+        limit:
+          title: Maximum number
+          type: integer
+          required: false
+          description: How many SCARs to return, 1 to 25. Default 10.
+    - key: get-scar-review
+      name: Get SCAR review
+      function: rovo-get-review
+      actionVerb: GET
+      description: "Get the latest review of one SCAR: which 8D steps the supplier's reply covers, the missing or weak steps with the supplier's exact quotes, repeats of earlier SCARs, promised items and the drafted follow-up questions."
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The Jira key of the SCAR, for example SQE-17. Leave empty to use the request being viewed.
+    - key: get-supplier-history
+      name: Get supplier SCAR history
+      function: rovo-supplier-history
+      actionVerb: GET
+      description: "Get a supplier's SCAR history: root causes and fixes in the supplier's own words, outcomes, repeated root causes, training-only fixes and problems that came back."
+      inputs:
+        supplier:
+          title: Supplier name
+          type: string
+          required: false
+          description: The supplier (organization) name, or part of it.
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: A SCAR key, to use that SCAR's supplier.
+    - key: check-8d-text
+      name: Check 8D text
+      function: rovo-check-8d
+      actionVerb: GET
+      description: "Check a supplier's 8D or corrective action reply, pasted as text, against the 8D rules and return the missing or weak steps with follow-up questions. Saves nothing."
+      inputs:
+        replyText:
+          title: Reply text
+          type: string
+          required: true
+          description: The full text of the supplier's 8D or reply, unchanged.
+        problem:
+          title: Problem
+          type: string
+          required: false
+          description: The problem the SCAR was raised for, if known.
   llm:
     - key: scar-llm
       model:
@@ -92,11 +178,21 @@ modules:
       handler: index.dailyWatch
     - key: devtools
       handler: index.devtools
+    - key: rovo-list-scars
+      handler: index.listScarsNeedingAttention
+    - key: rovo-get-review
+      handler: index.getScarReview
+    - key: rovo-supplier-history
+      handler: index.getSupplierHistory
+    - key: rovo-check-8d
+      handler: index.check8dText
 resources:
   - key: panel
     path: src/frontend/panel.jsx
   - key: admin
     path: src/frontend/admin.jsx
+  - key: rovo-prompts
+    path: rovo
 permissions:
   scopes:
     - read:jira-work
@@ -109,6 +205,14 @@ permissions:
     - read:requesttype:jira-service-management
     - write:requesttype:jira-service-management
 app:
+  rovo:
+    tag: scar
+    description: Review supplier 8D replies to corrective action requests (SCARs) and supplier history
+    keywords:
+      - scar
+      - 8d
+      - supplier-quality
+      - corrective-action
   runtime:
     name: nodejs24.x
     memoryMB: 512

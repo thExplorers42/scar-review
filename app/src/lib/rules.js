@@ -52,7 +52,10 @@ const listText = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join
 // Shortens a quote for use inside a question. A final full stop is dropped because the question adds its own.
 const short = (s, n = 140) => {
   const t = String(s || '').replace(/\s+/g, ' ').trim().replace(/\.$/, '');
-  return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t;
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > n * 0.6 ? cut.slice(0, space) : cut).replace(/[,;:]$/, '').trimEnd()}…`;
 };
 const fmtDate = (iso) => {
   if (!iso) return '';
@@ -62,7 +65,7 @@ const fmtDate = (iso) => {
 
 /**
  * @param data verified extraction (see extract.js verifyQuotes)
- * @param ctx { attachments: [{filename, created}], firstReplyAt, previousQuestions: [{id, rule, question}], history: [...] }
+ * @param ctx { attachments: [{filename, created}], attachmentsUnknown, firstReplyAt, previousQuestions: [{id, rule, question}], history: [...] }
  * @returns { findings, verdict, pending, counts }
  */
 export function applyRules(data, ctx = {}) {
@@ -182,7 +185,8 @@ export function applyRules(data, ctx = {}) {
     add('C8', { quote: e.quote, title: 'Effectiveness is only a statement', question: `“${short(e.quote, 110)}” is a statement rather than evidence. What data will show the fix works, and over which lots or period?` });
   }
   const evidence = data.evidence_mentioned || [];
-  if (evidence.length) {
+  // ctx.attachmentsUnknown: text checked outside a request (Rovo), where attachments can't be seen.
+  if (evidence.length && !ctx.attachmentsUnknown) {
     const since = ctx.firstReplyAt ? Date.parse(ctx.firstReplyAt) - 5 * 60 * 1000 : 0;
     const attached = (ctx.attachments || []).filter((a) => Date.parse(a.created) >= since);
     if (!attached.length) {

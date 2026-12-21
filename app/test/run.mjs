@@ -94,6 +94,9 @@ ok(pu2.findings.some((f) => f.rule === 'P2'), 'undated promise alone asks for a 
 // a model-found match on operator error still reads as a repeat of operator error
 const hm = applyRules({ ...data, history_matches: [{ scar_key: 'SQE-1', kind: 'same_root_cause', current_quote: data.root_causes[0].quote, earlier_quote: 'operator set the sealer temperature too low' }] }, { history });
 ok(/Operator error for the second time/.test(hm.findings.find((f) => f.rule === 'H1').title), 'model match on operator error titled as a repeat');
+const ev = { ...data, evidence_mentioned: [{ what: 'pull-test data', quote: 'x' }] };
+ok(applyRules(ev, { attachments: [], history: [] }).findings.some((f) => f.rule === 'C11'), 'evidence mentioned without attachment is asked');
+ok(!applyRules(ev, { attachments: [], attachmentsUnknown: true, history: [] }).findings.some((f) => f.rule === 'C11'), 'no attachment finding when attachments cannot be seen');
 
 // a complete reply is ready
 const good = verifyQuotes(unflatten({ ...raw,

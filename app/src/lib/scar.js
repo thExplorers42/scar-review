@@ -255,6 +255,8 @@ export async function runReview(issueKey, { reason = 'reply', force = false } = 
     lastReplyOn: new Date(replies[replies.length - 1].created).toISOString().slice(0, 10),
     acknowledged: result.verdict === 'acknowledged',
     digest: digestOf(data),
+    // Earliest date the supplier promised the rest by (indexed as scarPromisedBy for queues and Rovo).
+    promisedBy: (data.promised || []).map((p) => p.date).filter(Boolean).sort()[0] || null,
     reviewingSince: null,
     error: null,
   });

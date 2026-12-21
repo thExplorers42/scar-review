@@ -12,7 +12,7 @@ export class JiraError extends Error {
 
 const client = (asUser) => (asUser ? api.asUser() : api.asApp());
 
-async function call(asUser, r, { method = 'GET', body, headers = {}, okStatuses = [] } = {}) {
+export async function call(asUser, r, { method = 'GET', body, headers = {}, okStatuses = [] } = {}) {
   const res = await client(asUser).requestJira(r, {
     method,
     headers: { Accept: 'application/json', ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...headers },
@@ -69,11 +69,11 @@ export const setProperty = (key, prop, value) =>
   call(false, route`/rest/api/3/issue/${key}/properties/${prop}`, { method: 'PUT', body: value, okStatuses: [200, 201] });
 
 /** Enhanced JQL search. Returns issues with the requested fields and issue properties. */
-export async function search(jql, { fields = ['summary', 'created', 'status'], properties = [], max = 50 } = {}) {
+export async function search(jql, { fields = ['summary', 'created', 'status'], properties = [], max = 50, asUser = false } = {}) {
   const out = [];
   let nextPageToken;
   while (out.length < max) {
-    const res = await call(false, route`/rest/api/3/search/jql`, {
+    const res = await call(asUser, route`/rest/api/3/search/jql`, {
       method: 'POST',
       body: { jql, fields, properties, maxResults: Math.min(100, max - out.length), ...(nextPageToken ? { nextPageToken } : {}) },
     });

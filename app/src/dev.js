@@ -4,6 +4,7 @@ import { getScar, getSettings, saveSettings, getReview, patchScar } from './lib/
 import { intake, runReview, supplierReplies } from './lib/scar';
 import { addComment, getComments, getIssue, search } from './lib/jira';
 import { queue, dailyWatch, pushJob } from './backend';
+import { listScarsNeedingAttention, getScarReview, getSupplierHistory, check8dText } from './rovo';
 import api, { route } from '@forge/api';
 
 const ok = (body) => ({ statusCode: 200, headers: { 'Content-Type': ['application/json'] }, body: JSON.stringify(body) });
@@ -33,6 +34,12 @@ export async function devtools(request) {
         await saveSettings({ demo: { status: 'queued', step: 'Queued from devtools', suppliers: input.suppliers, created: [], at: new Date().toISOString() } });
         await pushJob({ kind: 'seed', at: Date.now() });
         return ok({ queued: true });
+      }
+      case 'rovo': {
+        // Runs a Rovo action's logic as the app (no user here), e.g. {"op":"rovo","name":"get-scar-review","payload":{"issueKey":"SQE-17"}}
+        const fns = { 'list-scars-needing-attention': listScarsNeedingAttention, 'get-scar-review': getScarReview, 'get-supplier-history': getSupplierHistory, 'check-8d-text': check8dText };
+        if (!fns[input.name]) return ok({ error: `unknown action ${input.name}` });
+        return ok(await fns[input.name](input.payload || {}, {}, false));
       }
       case 'push': await queue.push({ body: input.body }); return ok({ pushed: input.body });
       case 'dailyWatch': return ok(await dailyWatch({ dev: true }));
