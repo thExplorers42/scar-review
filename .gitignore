@@ -12,3 +12,6 @@ data/openfda-recalls/_work/
 data/openfda-recalls/supplier_related_recalls.jsonl
 data/fda-citations/citations.csv
 data/fda-warning-letters/listing/
+tools/.devtools-url
+tools/.demo-suppliers.json
+__pycache__/

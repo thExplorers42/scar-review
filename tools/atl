@@ -1,0 +1,10 @@
+#!/bin/bash
+# usage: atl METHOD PATH [json-body]   (PATH like /rest/api/3/myself)
+set -a; source /Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env; set +a
+SITE="${FORGE_TEST_SITE%/}"; case "$SITE" in http*) ;; *) SITE="https://$SITE";; esac
+M="$1"; P="$2"; B="$3"
+if [ -n "$B" ]; then
+  curl -sS -u "$FORGE_EMAIL:$FORGE_API_TOKEN" -X "$M" -H "Accept: application/json" -H "Content-Type: application/json" "$SITE$P" --data "$B"
+else
+  curl -sS -u "$FORGE_EMAIL:$FORGE_API_TOKEN" -X "$M" -H "Accept: application/json" "$SITE$P"
+fi

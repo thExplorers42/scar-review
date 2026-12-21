@@ -1,0 +1,10 @@
+#!/bin/bash
+# Run a forge CLI command in the app dir with credentials loaded; redact email and site from output.
+set -a; source /Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env; set +a
+export npm_config_cache=/tmp/npmcache-sq
+APP=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/apps/supplier-quality/app
+SITE="${FORGE_TEST_SITE#https://}"; SITE="${SITE%/}"; SITE_RE="${SITE//./\\.}"
+cd /Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context
+# An argument written as @SITE@ becomes the test site's hostname (never typed into commands or logs).
+ARGS=(); for a in "$@"; do [ "$a" = "@SITE@" ] && ARGS+=("$SITE") || ARGS+=("$a"); done
+mise exec -- bash -c "cd '$APP' && $(printf '%q ' "${ARGS[@]}")" 2>&1 | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]+/<email>/g; s/${SITE_RE}/<site>/g"

@@ -1,0 +1,160 @@
+// Demo data. Companies and people are fictional; defect scenarios marked with a recall number are adapted from
+// public FDA recall records (openFDA, CC0). Supplier replies are written for the demo after common patterns
+// described by practitioners (see research/voices-and-rules.md). Everything carries the label `demo-data`.
+
+export const DEMO_LABELS = ['demo-data'];
+
+const footer = (source) => `\n\n${source ? `Scenario adapted from FDA recall ${source} (openFDA, CC0). ` : 'Fictional demo scenario. '}Companies and people are fictional.`;
+
+export const SUPPLIERS = [
+  { key: 'calder', name: 'Calder Packaging (demo)', contact: 'Dana Whitfield', tag: 'sq-calder' },
+  { key: 'brightwater', name: 'Brightwater Polymers (demo)', contact: 'Marco Ruiz', tag: 'sq-brightwater' },
+  { key: 'kestrel', name: 'Kestrel Precision (demo)', contact: 'Priya Natarajan', tag: 'sq-kestrel' },
+];
+
+/** Closed SCARs from before the app was installed, with their original dates. */
+export const IMPORTED = [
+  {
+    supplier: 'calder',
+    summary: 'Low peel strength on sterile barrier pouch, part 317036, lot L25-0877',
+    problem: 'Peel tests at incoming inspection found 14 of 50 pouches below the 1.2 N/15 mm minimum seal strength (part 317036, lot L25-0877). The lot is on hold.',
+    raisedOn: '2025-11-04', acceptedOn: '2025-11-20', closedOn: '2026-02-18', watchDays: 90, part: '317036', lot: 'L25-0877', source: '',
+    reply: `Containment: lot L25-0877 at our site was quarantined (1,800 pcs) and replaced with lot L25-0902, which passed peel testing.
+
+Root cause: the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size.
+
+Corrective action: the operator was retrained on the work instruction on 10 November 2025.
+
+We will monitor peel strength on the next three lots.`,
+  },
+  {
+    supplier: 'calder',
+    summary: 'Seal width below specification on sterile barrier pouch, part 317036, lot L26-0311',
+    problem: 'Seal width measured 4.1 to 4.6 mm against a 5.0 mm minimum on 22 of 80 samples (part 317036, lot L26-0311).',
+    raisedOn: '2026-03-14', acceptedOn: '2026-03-30', closedOn: '2026-06-30', watchDays: 90, part: '317036', lot: 'L26-0311', source: '',
+    reply: `Containment: we sorted the remaining stock of lot L26-0311 in our warehouse (3,000 pcs) and found 210 pouches with narrow seals, which were scrapped. Lots from L26-0330 onward are checked 100% until further notice.
+
+Root cause: operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch.
+
+Corrective action: the setter has been retrained and a reminder was posted at the sealer. Owner: production supervisor, completed 21 March 2026.`,
+  },
+  {
+    supplier: 'brightwater',
+    summary: 'Resin composition change without notice on catheter tubing, part 2271-RES, lot B26-114',
+    problem: 'FTIR at incoming inspection showed an additive peak on tubing lot B26-114 that does not match the approved resin. The resin sub-supplier appears to have changed without notice.',
+    raisedOn: '2026-05-06', acceptedOn: '2026-06-01', closedOn: '2026-08-30', watchDays: 90, part: '2271-RES', lot: 'B26-114', source: 'Z-0699-2019',
+    reply: `Containment: we stopped shipments on 7 May. All 2271-RES stock was put on hold at our site (4 lots), in transit (1 lot, recalled to our warehouse) and at your site (lot B26-114, replaced). FTIR on every held lot found 2 lots made with the new resin; both were scrapped. Lot B26-131 is the first lot made only with approved resin and tested by FTIR.
+
+Root cause (occurrence): our purchasing team switched to a second resin source during a shortage. Our change procedure did not treat a sub-supplier change as a notifiable change, so no notice was sent. Confirmed by comparing FTIR spectra of retained samples from both resin sources.
+
+Root cause (escape): our outgoing inspection checks dimensions and burst pressure only; neither detects a resin change.
+
+Corrective actions:
+1. Change procedure QP-07 now lists sub-supplier changes as notifiable to customers. Owner: Quality Manager, done 20 May 2026.
+2. Approved sub-supplier list loaded into our ERP so purchase orders to unapproved sources are blocked. Owner: Purchasing Lead, done 28 May 2026.
+3. FTIR fingerprint added to outgoing inspection and to the control plan. Owner: Lab Supervisor, done 25 May 2026.
+
+Effectiveness: FTIR results for the next six lots will be sent with each shipment. Read-across: the same check was applied to our other three resin grades; no other source changes were found. PFMEA updated for raw-material changes.`,
+  },
+];
+
+/** Live scenarios raised as real requests. `reply` is added as a forwarded email; null means "waiting". */
+export const LIVE = [
+  {
+    supplier: 'kestrel',
+    summary: 'Weld defects on forceps jaw sub-assembly, part KP-3005-J, lot K26-0907',
+    problem: 'Pull testing at incoming inspection broke 12 of 400 jaw sub-assemblies at the weld (part KP-3005-J, lot K26-0907). Broken welds can make the jaw fail during use.',
+    part: 'KP-3005-J', lot: 'K26-0907', source: 'Z-1638-2026',
+    reply: `Hello,
+
+Containment: on 2 December we stopped shipping KP-3005-J. We put on hold 1,150 parts at our site, recalled 300 parts in transit, and replaced the 400 parts of lot K26-0907 at your site. All held parts were pull-tested: 31 failed and were scrapped. Lot K26-0921 is the first lot welded after the fix and passed 100% pull testing.
+
+Root cause (occurrence): the weld current on cell 3 drifted after an electrode change because the welding parameters were never validated for the new electrode type. Confirmed by reproducing weak welds with the old settings and the new electrode, and eliminating them with the corrected settings.
+
+Root cause (escape): our final inspection was visual only, which cannot detect a weak weld.
+
+Corrective actions:
+1. Weld process revalidated (IQ/OQ/PQ) for the new electrode type. Owner: Process Engineer, done 12 December 2026.
+2. Electrode type is now locked in the welder's recipe; the machine will not start with an unvalidated electrode. Owner: Maintenance Lead, done 14 December 2026.
+3. Destructive pull test added for 5 parts per lot. Owner: Quality Engineer, from lot K26-0921.
+
+Effectiveness: pull-test results for the next ten lots will be sent with each shipment. PFMEA and control plan updated (rev F). Read-across: the two other welding cells were checked with the same pull test and showed no weak welds.
+
+Evidence attached: revalidation report and pull-test data.
+
+Regards,
+Priya Natarajan`,
+    // Small synthetic files so the reply's "Evidence attached" is true on the request.
+    attachments: () => [
+      { filename: 'KP-3005-J weld revalidation summary.txt', type: 'text/plain', content: REVALIDATION_SUMMARY },
+      { filename: 'KP-3005-J pull test lot K26-0921.csv', type: 'text/csv', content: pullTestCsv() },
+    ],
+  },
+  {
+    supplier: 'brightwater',
+    summary: 'Leak at bonded junction of extension tubing set, part ET-150, lot B26-388',
+    problem: 'Pressure testing found 9 of 600 extension tubing sets leaking at the bonded junction (part ET-150, lot B26-388). Sets that leak cannot be used for infusion.',
+    part: 'ET-150', lot: 'B26-388', source: 'Z-0449-2027',
+    reply: `Hi,
+
+We have contained the issue. All ET-150 stock at our site (2,200 sets) and in transit (800 sets) is on hold, and we replaced lot B26-388 at your site. Every held set was pressure-tested: 41 leaked and were scrapped. Lot B26-402 is the first lot made after we added 100% pressure testing and is clean.
+
+The root cause investigation is ongoing. We will send the full 8D report by 15 January 2027.
+
+Best regards,
+Marco Ruiz`,
+  },
+  {
+    supplier: 'calder',
+    golden: true,
+    summary: 'Seal gap on sterile barrier pouch, part 317036, lot L26-1042',
+    problem: 'During post-sterilisation inspection of flow-rate tubing sets packed in your 5 x 6.5 sterile barrier pouch (part 317036, lot L26-1042), we rejected 701 of 3,195 units for a visible gap in the manufacturing seal. A seal gap breaks the sterile barrier, so all stock from this lot is on hold at our site.',
+    part: '317036', lot: 'L26-1042', source: 'Z-0317-2018',
+    reply: null,
+  },
+];
+
+/** The reply used to demonstrate the golden journey when no real email is sent. */
+export const GOLDEN_REPLY = `Hi,
+
+Thank you for raising this. We have investigated the seal gap on lot L26-1042.
+
+Containment: all remaining pouches from lot L26-1042 in our warehouse (2,400 pcs) were put on hold and 100% visually inspected; 37 had seal defects and were scrapped. The pouches already shipped to you will be replaced.
+
+Root cause: the operator on the night shift did not follow work instruction WI-SEAL-04 and started the run before the sealer reached temperature, which caused an incomplete seal on part of the lot.
+
+Corrective action: the operator has been retrained on WI-SEAL-04 and all sealing operators were reminded of the warm-up requirement at the shift briefing on 18 December.
+
+We consider this an isolated incident and are confident it will not happen again.
+
+Best regards,
+Dana Whitfield
+Quality Manager, Calder Packaging`;
+
+export const describe = (s) => `${s.problem}${footer(s.source)}`;
+
+export const forwarded = (from, summary, reply) =>
+  `Forwarding the supplier's reply, which came to me directly.\n\n---------- Forwarded message ---------\nFrom: ${from}\nDate: ${new Date().toUTCString()}\nSubject: RE: ${summary}\n\n${reply}`;
+
+// --- Synthetic evidence files for the Kestrel reply (demo data, not real measurements).
+const REVALIDATION_SUMMARY = `DEMO DATA - synthetic example, not a real report.
+Kestrel Precision (demo) - Weld process revalidation, cell 3, electrode type E-40
+Part KP-3005-J forceps jaw sub-assembly
+
+IQ: welder, electrode holder and recipe lock installed and verified - pass (10 Dec 2026)
+OQ: weld current window 2.1-2.5 kA tested at both limits, 30 parts each - all pull values above 40 N - pass (11 Dec 2026)
+PQ: 3 lots of 125 parts at nominal settings - minimum pull 46.8 N, Cpk 1.71 - pass (12 Dec 2026)
+Recipe lock: machine refuses to start with electrode type E-32 (tested 14 Dec 2026)
+Approved: Process Engineer, Quality Manager`;
+
+function pullTestCsv() {
+  // Deterministic pseudo-random pull forces around 52 N (spec minimum 40 N).
+  let x = 7;
+  const rows = ['sample,lot,pull_force_N,spec_min_N,result'];
+  for (let i = 1; i <= 32; i += 1) {
+    x = (x * 1103515245 + 12345) % 2147483648;
+    const force = (47 + (x % 1000) / 100).toFixed(1);
+    rows.push(`${i},K26-0921,${force},40,pass`);
+  }
+  return `# DEMO DATA - synthetic example\n${rows.join('\n')}\n`;
+}

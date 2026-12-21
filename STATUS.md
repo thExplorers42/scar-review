@@ -1,20 +1,26 @@
 # STATUS: supplier-quality (SCAR review on JSM)
 
-**Phase:** 1-2 (user research + data) running in parallel with technical feasibility probes.
+**Phase:** 5, build. Phases 1–4 are done: USER.md, DATA.md, JUDGING-PLAN.md, SPEC.md.
 **Updated:** 2026-12-21
 
 ## What works (verified on the demo site)
-- SQE project created (JSM, external service desk template): native "Waiting for customer" / "Waiting for support" loop, plus Pending, Escalated, Resolved, Canceled.
-- Forge app registered (development env), deployed and installed in Jira on the demo site.
-- `avi:jira:commented:issue` trigger fires; payload has comment author `accountType` and `jsdPublic`.
-- Forge LLM (`claude-haiku-5-5`) answers from a trigger in ~1.1 s with no extra billing setup.
+- The SQE project exists: JSM, external service desk template.
+- The Forge app is registered, deployed and installed: development environment, Jira.
+- The `avi:jira:commented:issue` trigger fires. Its payload includes the comment author's `accountType` and `jsdPublic`.
+- Forge LLM (`claude-haiku-5-5`) answers from a trigger in about 1.1 s, with no billing setup.
 
-## In progress
-- Research agents: practitioner voices + OEM SCAR/8D rules; real datasets (FDA warning letters, openFDA recalls, FDA citation stats).
-- Demo email sender (Azure Communication Services) so supplier replies arrive as real customer emails.
+## Data and research (done)
+- 39 FDA warning-letter cases, with every quote verified against the letter text.
+- FDA inspection citation stats, including the post-QMSR ranks.
+- openFDA recall counts, plus 7 supplier defect narratives.
+- Practitioner voices and the rule catalogue: `research/voices-and-rules.md`.
 
 ## Next
-- USER.md, DATA.md, JUDGING-PLAN.md, SPEC.md.
+1. Build the review engine: async queue, extraction with quote checks, rules, history, draft.
+2. Build the issue context panel and its actions.
+3. Effectiveness watch.
+4. Rovo agent, actions and MCP.
+5. Setup page, demo data and the evaluation.
 
 ## Blockers
-- None that stop work. See BLOCKERS.md.
+None. Human steps are listed in BLOCKERS.md.

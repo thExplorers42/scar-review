@@ -1,0 +1,116 @@
+// Local tests for the pure modules (no Forge runtime): node test/run.mjs
+// Copies src/lib/*.js to a temp dir as ES modules with explicit extensions, stubbing Forge packages.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const lib = path.join(here, '..', 'src', 'lib');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'scar-test-'));
+for (const f of fs.readdirSync(lib)) {
+  let src = fs.readFileSync(path.join(lib, f), 'utf8');
+  src = src.replace(/from '\.\/([a-z]+)'/g, "from './$1.mjs'");
+  src = src.replace(/from '@forge\/llm'/g, "from './stub-llm.mjs'").replace(/from '@forge\/kvs'/g, "from './stub-kvs.mjs'").replace(/from '@forge\/api'/g, "from './stub-api.mjs'");
+  fs.writeFileSync(path.join(tmp, f.replace(/\.js$/, '.mjs')), src);
+}
+fs.writeFileSync(path.join(tmp, 'stub-llm.mjs'), 'export const chat = async () => { throw new Error("no llm in tests"); };');
+fs.writeFileSync(path.join(tmp, 'stub-kvs.mjs'), 'export const kvs = { get: async () => null, set: async () => null };');
+fs.writeFileSync(path.join(tmp, 'stub-api.mjs'), 'export const route = (s, ...v) => s.raw.map((x, i) => x + (v[i] ?? "")).join(""); export default { asApp: () => ({}), asUser: () => ({}) };');
+
+const imp = (m) => import(pathToFileURL(path.join(tmp, `${m}.mjs`)).href);
+const { adfToText, textToAdf, quoteFound, norm, forwardedPart } = await imp('text');
+const { unflatten, verifyQuotes } = await imp('extract');
+const { applyRules } = await imp('rules');
+const { questionsDraft } = await imp('draft');
+
+let failed = 0;
+const ok = (cond, msg) => { if (!cond) { failed++; console.log('FAIL', msg); } else console.log('ok  ', msg); };
+
+// --- text
+const doc = textToAdf('Hello\nworld\n\nSecond para');
+ok(adfToText(doc) === 'Hello\nworld\n\nSecond para', 'ADF round trip');
+ok(quoteFound('“isolated incident”', norm('We consider this an isolated incident and are confident')), 'curly quotes match');
+ok(!quoteFound('a completely invented sentence', norm('We consider this an isolated incident')), 'invented quote rejected');
+ok(quoteFound('the operator on the night shift ... before the sealer reached temperature', norm('the operator on the night shift did not follow WI-SEAL-04 and started the run before the sealer reached temperature')), 'ellipsis pieces in order');
+const fwd = forwardedPart(fs.readFileSync(path.join(here, '..', '..', 'tools', 'fixtures', 'calder-r1.txt'), 'utf8'));
+ok(fwd && fwd.startsWith('Hi,') && !fwd.includes('From:'), 'forwarded email body extracted');
+
+// --- extraction -> rules, using a model-shaped flat payload
+const reply = fwd;
+const raw = {
+  is_corrective_action_response: true,
+  summary: 'Operator error; retrained.',
+  containment_present: true,
+  containment_quote: 'all remaining pouches from lot L26-1042 in our warehouse (2,400 pcs) were put on hold and 100% visually inspected',
+  containment_supplier_stock: true, containment_supplier_stock_quote: 'in our warehouse (2,400 pcs) were put on hold',
+  containment_in_transit: false, containment_in_transit_quote: '',
+  containment_customer_stock: false, containment_customer_stock_quote: '',
+  containment_quantities_present: true, containment_quantities_quote: '37 had seal defects and were scrapped',
+  containment_clean_point_present: false, containment_clean_point_quote: '',
+  root_causes: [{ type: 'occurrence', statement: 'Operator did not follow WI', quote: 'the operator on the night shift did not follow work instruction WI-SEAL-04', category: 'human_error', verification: 'not_stated', verification_quote: '', restates_problem: false }],
+  actions: [
+    { kind: 'containment', type: 'inspection_sorting', statement: 'sorted', quote: '100% visually inspected', owner_quote: '', due_date: '', due_quote: '', status: 'done' },
+    { kind: 'corrective', type: 'training', statement: 'retrained', quote: 'the operator has been retrained on WI-SEAL-04', owner_quote: '', due_date: '', due_quote: '', status: 'done' },
+  ],
+  effectiveness_present: true, effectiveness_quote: 'are confident it will not happen again', effectiveness_method: 'statement_only',
+  document_updates: [], read_across_present: false, read_across_quote: '', evidence_mentioned: [],
+  isolated_claim_present: true, isolated_claim_quote: 'We consider this an isolated incident',
+  promised: [], previous_questions: [], history_matches: [{ scar_key: 'SQE-9', kind: 'same_root_cause', explanation: 'x', current_quote: 'made up words', earlier_quote: 'x' }],
+};
+const { data, dropped } = verifyQuotes(unflatten(raw), reply, '', ['SQE-1']);
+ok(data.containment.present && data.containment.supplier_stock.covered && !data.containment.in_transit.covered, 'containment unflattened and verified');
+ok(dropped.some((d) => d.where.startsWith('history_matches')), 'unverifiable history match dropped');
+const history = [{ key: 'SQE-1', created: '2026-03-14', outcome: 'closed as effective', cameBack: true, rootCauses: [{ type: 'occurrence', category: 'human_error', quote: 'operator set the sealer temperature too low' }], actions: [{ kind: 'corrective', type: 'training', quote: 'operator retrained on sealer set-up' }] }];
+const r = applyRules(data, { attachments: [], firstReplyAt: '2026-12-21T09:00:00Z', previousQuestions: [], history });
+const rules = r.findings.map((f) => f.rule);
+console.log('     rules:', rules.join(' '));
+for (const want of ['H1', 'H2', 'C2', 'C3', 'Q6', 'C5', 'C8', 'C9', 'C10']) ok(rules.includes(want), `rule ${want} fires`);
+for (const not of ['C1', 'C4', 'C6', 'C7', 'C11', 'Q5']) ok(!rules.includes(not), `rule ${not} does not fire`);
+ok(!rules.includes('Q1') && !rules.includes('Q4'), 'operator-error and training questions folded into the history findings');
+const first = applyRules(data, { attachments: [], firstReplyAt: '2026-12-21T09:00:00Z', previousQuestions: [], history: [] });
+ok(['Q1', 'Q4'].every((x) => first.findings.some((f) => f.rule === x)), 'without history, operator error and training are asked directly');
+ok(!first.findings.some((f) => /\.”\./.test(f.question)), 'no doubled full stop after a quote');
+ok(r.verdict === 'needs_more', 'verdict needs_more');
+ok(r.findings[0].group === 'history', 'history first');
+const h2 = r.findings.find((f) => f.rule === 'H2');
+ok(/didn't hold/.test(h2.title), 'H2 says the fix did not hold');
+
+// promised items become pending, not questions
+const p = verifyQuotes(unflatten({ ...raw, root_causes: [], actions: [], effectiveness_present: false, effectiveness_quote: '', isolated_claim_present: false, history_matches: [], promised: [{ element: 'full_8d', date: '2027-01-15', quote: 'Best regards' }] }), reply).data;
+const rp = applyRules(p, { history: [] });
+ok(rp.findings.filter((f) => f.pending).length >= 4 && !rp.findings.some((f) => ['C4', 'C5', 'C6'].includes(f.rule) && f.include), 'promised 8D makes D4-D7 pending');
+// interim inspection while the 8D is promised: Q5 waits instead of asking
+const pi = verifyQuotes(unflatten({ ...raw, root_causes: [], actions: [{ kind: 'corrective', type: 'inspection_sorting', statement: 'tested', quote: '100% visually inspected', owner_quote: '', due_date: '', due_quote: '', status: 'done' }], effectiveness_present: false, effectiveness_quote: '', isolated_claim_present: false, history_matches: [], promised: [{ element: 'full_8d', date: '2027-01-15', quote: 'Best regards' }] }), reply).data;
+const rpi = applyRules(pi, { history: [] });
+const q5 = rpi.findings.find((f) => f.rule === 'Q5');
+ok(q5 && !q5.include && q5.pending, 'interim inspection with promised 8D is pending, not asked');
+const rni = applyRules({ ...pi, promised: [] }, { history: [] });
+ok(rni.findings.some((f) => f.rule === 'Q5' && f.include), 'inspection-only fix without a promise is asked');
+const pu = applyRules({ ...pi, promised: [{ element: 'full_8d', date: '2027-01-15', quote: 'x' }, { element: 'root_cause', date: '', quote: 'y' }] }, { history: [] });
+ok(!pu.findings.some((f) => f.rule === 'P2'), 'undated promise covered by a dated full 8D');
+const pu2 = applyRules({ ...pi, promised: [{ element: 'root_cause', date: '', quote: 'y' }] }, { history: [] });
+ok(pu2.findings.some((f) => f.rule === 'P2'), 'undated promise alone asks for a date');
+// a model-found match on operator error still reads as a repeat of operator error
+const hm = applyRules({ ...data, history_matches: [{ scar_key: 'SQE-1', kind: 'same_root_cause', current_quote: data.root_causes[0].quote, earlier_quote: 'operator set the sealer temperature too low' }] }, { history });
+ok(/Operator error for the second time/.test(hm.findings.find((f) => f.rule === 'H1').title), 'model match on operator error titled as a repeat');
+
+// a complete reply is ready
+const good = verifyQuotes(unflatten({ ...raw,
+  containment_in_transit: true, containment_in_transit_quote: 'put on hold', containment_customer_stock: true, containment_customer_stock_quote: 'put on hold',
+  containment_clean_point_present: true, containment_clean_point_quote: '37 had seal defects',
+  root_causes: [
+    { type: 'occurrence', statement: 'warm-up interlock missing', quote: 'started the run before the sealer reached temperature', category: 'machine_equipment', verification: 'verified_with_evidence', verification_quote: 'started the run before the sealer reached temperature', restates_problem: false },
+    { type: 'escape', statement: 'visual check missed', quote: 'which caused an incomplete seal on part of the lot', category: 'measurement_inspection', verification: 'verified_with_evidence', verification_quote: 'which caused an incomplete seal', restates_problem: false }],
+  actions: [{ kind: 'corrective', type: 'error_proofing', statement: 'interlock', quote: 'reminded of the warm-up requirement', owner_quote: 'Dana Whitfield', due_date: '2027-01-10', due_quote: 'shift briefing on 18 December', status: 'planned' }],
+  effectiveness_method: 'data_after_change', document_updates: [{ document: 'work_instruction', quote: 'work instruction WI-SEAL-04' }], read_across_present: true, read_across_quote: 'all sealing operators',
+  isolated_claim_present: false, isolated_claim_quote: '', history_matches: [] }), reply).data;
+const rg = applyRules(good, { history: [] });
+ok(rg.verdict === 'ready', `complete reply is ready (got ${rg.verdict}: ${rg.findings.map((f) => f.rule).join(' ')})`);
+
+const draft = questionsDraft({ issueKey: 'SQE-3', contactName: 'Dana Whitfield', findings: r.findings, senderName: 'Sam' });
+ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sam'), 'draft has greeting, numbered questions and sign-off');
+
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log(failed ? `\n${failed} FAILED` : '\nall passed');
+process.exit(failed ? 1 : 0);

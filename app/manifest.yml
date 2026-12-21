@@ -1,12 +1,51 @@
 modules:
   jira:issueContext:
-    - key: scar-review-context
-      resource: main
+    - key: scar-review-panel
+      resource: panel
       resolver:
         function: resolver
       render: native
       title: Supplier response review
       label: Supplier response review
+      dynamicProperties:
+        function: panel-status
+      displayConditions:
+        entityPropertyExists:
+          entity: issue
+          propertyKey: scar
+  jira:adminPage:
+    - key: scar-setup
+      resource: admin
+      resolver:
+        function: admin-resolver
+      render: native
+      title: Supplier response review
+  jira:entityProperty:
+    - key: scar-index
+      entityType: issue
+      propertyKey: scar
+      values:
+        - path: state
+          type: string
+          searchAlias: scarState
+        - path: supplierOrgId
+          type: string
+          searchAlias: scarSupplier
+        - path: part
+          type: string
+          searchAlias: scarPart
+        - path: watchUntil
+          type: date
+          searchAlias: scarWatchUntil
+        - path: questions
+          type: number
+          searchAlias: scarQuestions
+        - path: lastReplyOn
+          type: date
+          searchAlias: scarLastReply
+        - path: raisedOn
+          type: date
+          searchAlias: scarRaised
   trigger:
     - key: comment-trigger
       function: on-comment
@@ -14,6 +53,23 @@ modules:
         - avi:jira:commented:issue
       filter:
         ignoreSelf: true
+    - key: created-trigger
+      function: on-created
+      events:
+        - avi:jira:created:issue
+      filter:
+        ignoreSelf: true
+  consumer:
+    - key: review-queue-consumer
+      queue: scar-review
+      function: review-consumer
+  scheduledTrigger:
+    - key: daily-watch-trigger
+      function: daily-watch
+      interval: day
+  webtrigger:
+    - key: devtools-trigger
+      function: devtools
   llm:
     - key: scar-llm
       model:
@@ -21,20 +77,40 @@ modules:
   function:
     - key: resolver
       handler: index.handler
+    - key: panel-status
+      handler: index.panelStatus
+    - key: admin-resolver
+      handler: index.adminHandler
     - key: on-comment
       handler: index.onComment
+    - key: on-created
+      handler: index.onCreated
+    - key: review-consumer
+      handler: index.reviewConsumer
+      timeoutSeconds: 300
+    - key: daily-watch
+      handler: index.dailyWatch
+    - key: devtools
+      handler: index.devtools
 resources:
-  - key: main
-    path: src/frontend/index.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: admin
+    path: src/frontend/admin.jsx
 permissions:
   scopes:
     - read:jira-work
     - write:jira-work
     - read:jira-user
     - storage:app
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - manage:servicedesk-customer
+    - read:requesttype:jira-service-management
+    - write:requesttype:jira-service-management
 app:
   runtime:
     name: nodejs24.x
-    memoryMB: 256
+    memoryMB: 512
     architecture: arm64
   id: ari:cloud:ecosystem::app/c3956479-c6c4-4cde-bc7a-624dabeb1a02

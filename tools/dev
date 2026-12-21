@@ -1,0 +1,4 @@
+#!/bin/bash
+# usage: dev '<json>'   Calls the development-only devtools web trigger (URL kept in tools/.devtools-url, never committed).
+URL=$(cat "$(dirname "$0")/.devtools-url")
+curl -sS -m 120 -X POST -H 'Content-Type: application/json' "$URL" --data "$1"
