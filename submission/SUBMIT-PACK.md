@@ -28,14 +28,37 @@ Devpost's "elevator pitch" field takes up to 200 characters. Paste: `Blame the o
 
 **Category: Apps for Specialized Industries** (manufacturing: medical-device makers and their suppliers). SCARs and 8D reports are a manufacturing quality process, and in medical devices the regulator checks it. Since FDA's new device quality rule (QMSR) took effect on 2 Feb 2026, corrective action (ISO 13485 clause 8.5.2) has been the 2nd most-cited device finding: 122 of 1,540 citations to 7 Dec 2026 (`data/fda-citations/summary.md`). This category matches the README and `submission/DEVPOST.md`.
 
-**Opt in to:** Best app with Atlassian MCP (lead) and Best Agents. A submission can win only one bonus prize, so the MCP write-up is the stronger one.
+**Bonus choice:** Best Agents. The form takes one choice. The MCP tools stay in the app as an extra.
 **Don't opt in to:**
 - Teamwork Graph: the app doesn't use it.
 - Marketplace: Same Fault isn't listed.
 
-### Bonus write-up: Best app with Atlassian MCP (lead)
+### Bonus write-up: Best Agents
 
-Same Fault's `rovo:mcp` module serves five tools (four only read) at `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`:
+A supplier's report says "operator error, operator retrained". The **Same Fault** agent reads it, lines it up with that supplier's earlier reports, and says it plainly: this is the third time they have blamed operator error, and they retrained someone after both earlier reports. It shows all three answers side by side in the supplier's own words. Then it drafts the question to push back with, and saves it on the request only after the engineer says yes.
+
+How it works, in Rovo chat on the request:
+1. The engineer asks *"Review this supplier's reply against their earlier reports"*.
+2. The agent calls `compare-supplier-reply`. The app's own code matches the reports and counts the repeats, so the agent does not have to count.
+3. It answers with the count, each quote with its request key and date, and what was done each time.
+4. It drafts one sharper question and asks whether to save it.
+5. After a yes, `suggest-supplier-question` runs behind Rovo's own confirmation. The question waits in the panel, unticked, until the engineer sends it.
+
+**Reusable by other agents:** six `rovo:action` modules (five only read) and the `rovo:skill` *supplier-8d-review*, which teaches the same review to any agent that loads it. No action can send, accept or close anything.
+
+It also lists the SCARs that need attention, shows a supplier's history and checks a pasted 8D.
+
+Guard rails:
+- One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends.
+- Sending questions, accepting a reply and closing a SCAR stay behind the engineer's click in the panel.
+- The agent never says a reply is accepted or rejected.
+
+On production (21 Dec, 11:56 to 11:57 UTC), each of three questions was answered in about 10 s. Asked *"Has Calder Packaging given the same root cause before?"*, it answered *"Yes … 'human error' as a root cause twice before for the same part"*. It quoted SQE-39 ("operator error. The setter selected the wrong sealing recipe…") and SQE-38 ("the operator did not follow the sealing work instruction…"). It also noted that in SQE-43 the supplier finally changed the process, with a temperature interlock. The production log has each action ok, in 914 ms, 972 ms and 936 ms (`submission/proof/rovo-logs.txt`).
+
+### Extra: tools on the Atlassian MCP server
+
+Same Fault's `rovo:mcp` module serves six tools (five only read) at `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`:
+- `compare-supplier-reply`
 - `list-scars-needing-attention`
 - `get-scar-review`
 - `get-supplier-history`
@@ -58,17 +81,6 @@ INFO 2026-12-21T10:25:06.351Z action check-8d-text: ok {"ms":5341,"via":"chat or
 ```
 
 **For judges (one line):** switch the tools on once in admin.atlassian.com › Apps › Sites › (your site) › Connected apps › **Same Fault** › View app details › **Expose tools to MCP-compatible apps** › Enable, then connect any MCP client to the URL above. For example: `claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
-
-### Bonus write-up: Best Agents
-
-The Rovo agent **Same Fault** is the engineer's memory of every supplier. It uses the same five tools as `action` modules, and its reusable `rovo:skill`, **supplier-8d-review**, holds the method. It has four conversation starters, from "Which SCARs need my attention?" to "Check an 8D reply that I paste here".
-
-Guard rails:
-- One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends.
-- Sending questions, accepting a reply and closing a SCAR stay behind the engineer's click in the panel.
-- The agent never says a reply is accepted or rejected.
-
-On production (21 Dec, 11:56 to 11:57 UTC), each of three questions was answered in about 10 s. Asked *"Has Calder Packaging given the same root cause before?"*, it answered *"Yes … 'human error' as a root cause twice before for the same part"*. It quoted SQE-39 ("operator error. The setter selected the wrong sealing recipe…") and SQE-38 ("the operator did not follow the sealing work instruction…"). It also noted that in SQE-43 the supplier finally changed the process, with a temperature interlock. The production log has each action ok, in 914 ms, 972 ms and 936 ms (`submission/proof/rovo-logs.txt`).
 
 ---
 
@@ -133,12 +145,11 @@ Built only on Forge: triggers, a queue, a daily job, Forge LLM, an indexed issue
 
 A supplier scorecard from the indexed review data, and reading attached 8D forms (PDF and Excel) with the same quote check.
 
-## Bonus prizes
+## Bonus prize: Best Agents
 
-- **MCP:** at the quarterly supplier review, an engineer's own AI assistant pulls a supplier's SCAR history in the supplier's own words. To try it, switch the tools on once: admin.atlassian.com › Apps › Sites › your site › Connected apps › Same Fault › View app details › **Expose tools to MCP-compatible apps** › Enable. Then connect an MCP client to `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
-- **Agents:** the Rovo agent Same Fault, with five actions (four only read) and the reusable skill supplier-8d-review, answers "Has Calder Packaging given the same root cause before?" with quotes and SCAR keys.
+The **Same Fault** agent reads a supplier's report, lines it up with their earlier ones, and says it plainly: this is the third time they have blamed operator error, and they retrained someone after both earlier reports. It shows every answer in the supplier's own words. Then it drafts the question to push back with, and saves it only after the engineer says yes and confirms.
 
-![Rovo chat with the Same Fault agent: Has Calder Packaging given the same root cause before? Yes, human error twice before, with quotes from SQE-39 and SQE-38](devpost/gallery-4-rovo.png)
+Other agents can use the same six actions and the reusable skill *supplier-8d-review*. No action can send, accept or close anything. The tools are also on the Atlassian MCP server.
 
 ## Try it
 
@@ -286,7 +297,7 @@ The `.mmd` sources are next to the diagrams. Gallery order: 1 to 4, then optiona
 
 Done (local, 21 Dec 2026):
 - [x] Name, pitch options and the pick
-- [x] Category (Specialized Industries) and bonus opt-ins (MCP lead, Agents), with two write-ups and the judge line for the MCP switch
+- [x] Category (Specialized Industries) and bonus choice (Best Agents), with its write-up, and the MCP tools as an extra
 - [x] The story, with the Forge requirement, the testing note (needs Rovo) and the AI disclosure. Numbers were cross-checked against `submission/proof/`, `DONE.md`, `eval/REPORT.md` and `data/fda-citations/summary.md`, and the 68 tests were re-run.
 - [x] Built-with tags
 - [x] Thumbnails (1500×1000 and 1280×720), 4 gallery images from real screens, and 2 Devpost-sized diagrams
@@ -298,7 +309,7 @@ Needs a person:
 - [ ] **HUMAN:** the Devpost form:
   - name, pitch and story (upload the images to the gallery first and swap in their URLs);
   - built-with tags and the try-it links (install link and repo);
-  - category and the two bonus opt-ins, plus any extra questions;
+  - category and the bonus choice (Best Agents), plus any extra questions;
   - tick the rules boxes and **Submit**. Check that My projects shows it Submitted exactly once.
 - [ ] **HUMAN (with the user's OK):** invite teammate Shiwani Mishra on Devpost (her email is in the hackathon-submit skill)
 - [ ] **Coordinator:** film from `submission/DEMO-SCRIPT.md`. Reset the demo first (Remove example data, then Add example data). After any reinstall, run `apps/tools/mcp-enable "Same Fault"` again.

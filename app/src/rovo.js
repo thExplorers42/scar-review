@@ -14,7 +14,8 @@ import { questionsDraft } from './lib/draft';
 import { headline } from './lib/view';
 import { LATE_AFTER_DAYS } from './lib/overview';
 import { clip } from './lib/text';
-import { samePart } from './lib/scar';
+import { samePart, supplierHistory } from './lib/scar';
+import { compareReply } from './lib/compare';
 
 const KEY_RE = /^[A-Z][A-Z0-9_]+-\d+$/;
 const DAY = 86400000;
@@ -254,6 +255,38 @@ export const getSupplierHistory = action('get-supplier-history', async (payload,
     acceptedButFailedAgain: scars.filter((sc) => sc.samePartFailedAgainIn || sc.outcome.startsWith('accepted, then came back')).map((sc) => sc.key),
     scars,
     note: 'Root causes and fixes are the supplier\'s own words, quoted from each SCAR\'s latest review.',
+  };
+});
+
+// ---------------------------------------------------------------- compare-supplier-reply
+
+/** The agent's main job: this reply beside every earlier one that gave the same cause. Read only. */
+export const compareSupplierReply = action('compare-supplier-reply', async (payload, context, asUser) => {
+  const issueKey = issueKeyFrom(payload);
+  if (!issueKey) return { error: 'Which request? Give its key, for example SQE-17, or open the request and ask again.' };
+  const issue = await call(asUser, route`/rest/api/3/issue/${issueKey}?fields=summary,project&properties=${PROP}`);
+  const scar = issue.properties?.[PROP];
+  if (!scar) return { issueKey, error: `${issueKey} is not a supplier corrective action request.` };
+  const base = await siteUrl();
+  const about = { issueKey, summary: issue.fields.summary, supplier: scar.supplierName || '', contact: scar.contactName || '', part: scar.part || '', url: linkTo(base, issueKey) };
+  const review = await getReview(issue.id, scar.lastReviewSeq);
+  if (!review) return { ...about, message: `No reply to compare yet. ${headline(scar, null)}` };
+  const all = await supplierHistory(scar, issueKey, issue.fields.project?.key);
+  // The history search runs as the app, so keep only the earlier SCARs this person can open.
+  const seen = await Promise.all(all.map((h) => (asUser ? call(true, route`/rest/api/3/issue/${h.key}?fields=summary`).then(() => true).catch(() => false) : true)));
+  const visible = new Set(all.filter((h, i) => seen[i]).map((h) => h.key));
+  const hidden = all.length - visible.size;
+  const findings = review.findings.map((f) => (f.earlier?.all ? { ...f, earlier: { ...f.earlier, all: f.earlier.all.filter((e) => visible.has(e.key)) } } : f));
+  const canSuggest = scar.state === SUGGEST_STATE;
+  return {
+    ...about,
+    ...compareReply({ issueKey, supplier: scar.supplierName, review: { ...review, findings }, history: all.filter((h) => visible.has(h.key)) }),
+    ...(hidden ? { note: `${hidden} earlier SCAR${hidden === 1 ? '' : 's'} left out because you can't open ${hidden === 1 ? 'it' : 'them'}.` } : {}),
+    otherQuestionsDrafted: review.findings.filter((f) => f.include && f.rule !== 'H1').length,
+    alreadySuggested: review.findings.filter((f) => f.kind === 'suggested').map((f) => f.question),
+    nextStep: canSuggest
+      ? 'Draft one sharper question that quotes the earlier fixes and asks what will physically prevent it. Show it, ask whether to save it, and call suggest-supplier-question only after a yes.'
+      : headline(scar, review),
   };
 });
 

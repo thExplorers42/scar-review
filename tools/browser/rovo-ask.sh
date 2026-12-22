@@ -28,6 +28,7 @@ agent=$("$T/js" "(() => { const b=document.querySelector('[data-testid=\"agent-t
 echo "agent: $agent"
 "$T/shot" "$out-1.png" >/dev/null 2>&1
 case "$agent" in *"Same Fault"*) ;; *) echo "agent not selected; stopping"; exit 5;; esac
+CONFIRM="[...($CHAT||document.body).querySelectorAll('button')].find(x => /^(Confirm|Confirm selected|Allow|Approve)\$/.test(x.innerText.trim()) && !x.disabled)"
 n=1
 for q in "$@"; do
   n=$((n + 1))
@@ -42,7 +43,17 @@ for q in "$@"; do
     sleep 5; t=$((t + 5))
     now=$("$T/js" "(() => { const c = $CHAT; return c ? [...c.querySelectorAll('button')].filter(b => (b.getAttribute('aria-label') || b.textContent).trim() === 'Good response').length : -1; })() + ''")
     [ "$now" -gt "$before" ] 2>/dev/null && break
+    [ "$("$T/js" "(() => $CONFIRM ? 'yes' : 'no')()")" = yes ] && { echo "confirmation card shown after ${t}s"; break; }
   done
+  # A write shows Rovo's own confirmation card first. Record it, then press it only when CONFIRM_WRITES=1.
+  if [ "$("$T/js" "(() => $CONFIRM ? 'yes' : 'no')()")" = yes ]; then
+    sleep 1; "$T/shot" "$out-$n-confirm.png" >/dev/null 2>&1
+    echo "card: $("$T/js" "(() => { const g = document.querySelectorAll('[data-testid=\"rovo-chat-message-group\"]'); const l = g[g.length - 1]; return l ? l.innerText.replace(/\S+@\S+/g, '<email>').slice(-1500) : 'none'; })()")"
+    if [ "${CONFIRM_WRITES:-0}" = 1 ]; then
+      echo "confirm: $("$T/js" "(() => { const b = $CONFIRM; const t = b.innerText.trim(); b.click(); return 'pressed ' + t; })()")"
+      t=0; while [ $t -lt 60 ]; do sleep 4; t=$((t + 4)); now=$("$T/js" "(() => { const c = $CHAT; return [...c.querySelectorAll('button')].filter(b => (b.getAttribute('aria-label') || b.textContent).trim() === 'Good response').length; })() + ''"); [ "$now" -gt "$before" ] 2>/dev/null && break; done
+    fi
+  fi
   echo "answered after ${t}s"
   sleep 2
   "$T/shot" "$out-$n.png" >/dev/null 2>&1

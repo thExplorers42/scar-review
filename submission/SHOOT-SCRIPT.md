@@ -13,24 +13,23 @@ companies, people and replies are invented; the defect is adapted from a real re
 
 | # | Time | Beat | Picture |
 |---|---|---|---|
-| 1 | 0:00–0:11 | A week of chasing | Prop A: the email chain |
-| 2 | 0:11–0:22 | "Operator retrained" | Prop B: the printed 8D |
-| 3 | 0:22–0:38 | Haven't I read this before? | Prop C: the spreadsheet |
-| 4 | 0:38–0:50 | One place for every SCAR | Queues → Same Fault |
-| 5 | 0:50–1:02 | The reply lands | Add a reply |
-| 6 | 1:02–1:26 | The reveal | The panel, three quotes |
-| 7 | 1:26–1:44 | Questions, not a verdict | Send, with the confirmation |
-| 8 | 1:44–2:06 | A different answer | Ready to decide → Watching |
-| 9 | 2:06–2:20 | Monday, ask Rovo | Rovo chat |
-| 10 | 2:20–2:34 | The supplier review | MCP, from Claude Code |
-| 11 | 2:34–2:43 | Ninety days, no repeat | Close as effective |
-| 12 | 2:43–2:55 | Close | Architecture, name card |
+| 1 | 0:00–0:08 | A week of chasing | Prop A: the email chain |
+| 2 | 0:08–0:18 | "Operator retrained" | Prop B: the printed 8D |
+| 3 | 0:18–0:25 | Haven't I read this before? | Prop C: the spreadsheet |
+| 4 | 0:25–0:50 | **The agent: third time** | Rovo chat on the request |
+| 5 | 0:50–1:12 | **It drafts the pushback, and asks first** | Rovo chat, the confirmation |
+| 6 | 1:12–1:36 | I decide what goes out | The panel, Send |
+| 7 | 1:36–2:00 | A different answer | Ready to decide → Watching |
+| 8 | 2:00–2:14 | One place for every SCAR | Queues → Same Fault |
+| 9 | 2:14–2:28 | Any agent can do this | MCP, from Claude Code |
+| 10 | 2:28–2:40 | Ninety days, no repeat | Close as effective |
+| 11 | 2:40–2:52 | Close | Architecture, name card |
 
-Running long? Cut shot 11 first, then the second sentence of shot 4. Never cut 6, 7 or 8.
+Running long? Cut shot 10 first, then shot 8. Never cut 4, 5, 6 or 7. The agent must be on screen before 0:30: it is the bonus entry (*Best Agents*).
 
 ---
 
-## Part 1. The pain today (props, 38 s)
+## Part 1. The pain today (props, 25 s)
 
 Small caption, lower left, on all three shots: **Re-enactment**. Every caption and on-screen quote in the film: text `#292A2E` on a white box
 with 6 px corners, in the font from [THEME.md](THEME.md). Cards cut in and out; no fades to colour, no gradients.
@@ -38,14 +37,14 @@ with 6 px corners, in the font from [THEME.md](THEME.md). Cards cut in and out; 
 Why this is fair (more in [USER.md](../USER.md) and [voices-and-rules.md](../research/voices-and-rules.md)): quality engineers
 describe chasing by email and phone, 8Ds that arrive as PDFs, and Excel SCAR logs. The exact emails and rows are our staging.
 
-### Shot 1 · The email chain (0:00–0:11)
-**Say:** "Seven hundred and one sterile pouches, with a gap in the seal. I've spent all week asking the supplier why."
+### Shot 1 · The email chain (0:00–0:08)
+**Say:** "Seven hundred and one sterile pouches with a gap in the seal. All week, I've asked the supplier why."
 
 **Prop A:** open [shoot-props/email.html](shoot-props/email.html) in a browser. Subject: *RE: RE: FW: RE: Seal gap…*
 **Film:** screen capture. Scroll slowly from Monday's email to Friday 16:52. Stop on the attachment,
 *8D_L26-1042_final_FINAL.pdf*.
 
-### Shot 2 · The 8D (0:11–0:22)
+### Shot 2 · The 8D (0:08–0:18)
 **Say:** "Friday, ten to five, the report arrives. Operator error. Operator retrained. Please confirm closure."
 
 **Prop B:** [shoot-props/8d.html](shoot-props/8d.html), printed on A4.
@@ -53,9 +52,8 @@ describe chasing by email and phone, 8Ds that arrive as PDFs, and Excel SCAR log
 **On-screen quote, last 4 s:** *"We've all seen 8Ds closed with 'operator error' and 'retrain the operator'."* Elsmar Cove
 quality forum, Dec 2026.
 
-### Shot 3 · The spreadsheet (0:22–0:38)
-**Say:** "Haven't I read this before? The answer's in here somewhere. Three date formats, two spellings of every supplier, and a
-root cause that says: see 8D." (beat) "It's Friday. I could just close it."
+### Shot 3 · The spreadsheet (0:18–0:25)
+**Say:** "Haven't I read this before? It's in here somewhere." (beat) "It's Friday. I could just close it."
 
 **Prop C:** [shoot-props/SCAR_LOG_2026_NEW_v7.csv](shoot-props/SCAR_LOG_2026_NEW_v7.csv), opened in Excel or Numbers.
 **Film:** screen capture. Press ⌘F and type `Calder Packaging`: it finds only this week's row. Scroll up and down once, past *see 8D*,
@@ -67,40 +65,39 @@ root cause that says: see 8D." (beat) "It's Friday. I could just close it."
 
 ## Part 2. The golden journey (production, about 2 min)
 
-### Shot 4 · Every SCAR in one list (0:38–0:50)
-**Say:** "Now the same Friday, in Jira. Every corrective action is in one list, with whose move it is."
+**Before this shot, off camera:** open the Calder request, *Seal gap on sterile barrier pouch, part 317036, lot L26-1042*. In the
+**Same Fault** panel use **Add a reply** → **Insert example reply** → **Add and review**. Wait for **9 questions to send**.
 
-**Do:** service project → **Queues** → **Same Fault**. Hold 3 s on the four counts. Click **With suppliers**, then the Calder row,
-*Seal gap on sterile barrier pouch, part 317036, lot L26-1042*.
-**Appears:** the request. In the right sidebar, **Same Fault** says **Waiting for supplier**.
+### Shot 4 · The agent: third time (0:25–0:50) · *Best Agents*
+**Say:** "So I ask." (let the answer land, then slower) "Third time. November: operator error. Retrained. March: operator error.
+Retrained. Both closed. And here it is again."
 
-### Shot 5 · The reply lands (0:50–1:02)
-**Say:** "Same email. But this time it gets read before I've put my coffee down."
-
-**Do:** open the **Same Fault** panel → **Add a reply** → **Insert example reply** → hold 2 s on *the operator has been retrained*
-→ **Add and review**.
-**Appears:** **Reviewing reply**, then in 15–40 s (cut) **9 questions to send**. Keep the change of status in the shot.
-
-### Shot 6 · The reveal (1:02–1:26)
-**Say** (slower): "Operator error." (pause) "For the third time." (1 s of silence) "November: didn't follow the instruction.
-Retrained. March: wrong recipe. Retrained. We closed both, and the part failed again. One answer can look fine. Three of them, side by
-side, can't."
-
-**Do:** rest the pointer on **Operator error for the third time**. Scroll slowly through the three quotes under it: this reply, March,
-November. Hold 3 s with as many in frame as fit.
+**Do:** on the request, open Rovo chat (top bar), choose the agent **Same Fault**, and type exactly
+`Review this supplier's reply against their earlier reports`. Press Enter. Cut the wait.
+**Appears:** the headline (third time, operator error, retrained after both earlier reports), then the three reports, oldest first, each
+in Calder's own words with its request key and date. Hold 3 s on the headline. Scroll slowly through the three quotes.
 **Sound:** no music on this shot.
 
-### Shot 7 · Questions, not a verdict (1:26–1:44) · *the confirmation step*
-**Say:** "If I just reject it, I get the same report in nicer words. So it drafts questions instead, each one from their own
-sentence. I drop one. I change a word. And nothing goes out until I say so."
+### Shot 5 · It drafts the pushback, and asks first (0:50–1:12) · *Best Agents*
+**Say:** "One answer can look fine. Three, side by side, can't. It writes the question I was too tired to write. And it asks before it
+saves a thing."
+
+**Do:** hold 3 s on the drafted question. Type `Yes, save it`. Rovo shows its own confirmation: hold 2 s, then confirm.
+**Appears:** the agent says the question is saved for you to send, and that nothing has gone to the supplier.
+**Know this:** the wording differs every time. Retake if it misses the count or a quote.
+
+### Shot 6 · I decide what goes out (1:12–1:36) · *the human decision*
+**Say:** "On the request, its question waits next to the other gaps in this report. I tick the ones I want. I change a word. Nothing
+reaches the supplier until I say so."
 
 **Do:**
-1. Open **Containment**: hold 2 s on a quote and its question.
-2. Open **Documents and similar parts** and untick one question.
-3. Click **Send to supplier**. The dialog is titled *Send 8 questions to Dana Whitfield*. Change one word of the draft. Hold 2 s, then click **Send**.
-4. Hold 2 s on the public comment on the request.
+1. Reload the request and open the **Same Fault** panel. Rest on **Operator error for the third time**.
+2. Open **Suggested questions**: hold 2 s on the question and its reason, then tick it.
+3. Open **Documents and similar parts** and untick one question.
+4. Click **Send to supplier**. Change one word of the draft. Hold 2 s, then click **Send**.
+5. Hold 2 s on the public comment on the request.
 
-### Shot 8 · A different answer (1:44–2:06)
+### Shot 7 · A different answer (1:36–2:00)
 **Say:** "And a different answer comes back. Not the operator: the machine. It could start before it was hot. Now it can't, and they
 tested it. Every step is covered. I accept, and for ninety days it watches for the same part to fail again."
 
@@ -110,14 +107,13 @@ tested it. Every step is covered. I accept, and for ninety days it watches for t
 3. **Accept response** → **Accept and start watch**.
 4. **Appears:** **Watching, 90 days left**. Hold 2 s.
 
-### Shot 9 · Ask Rovo (2:06–2:20) · *Best Agents*
-**Say:** "Monday morning, I don't open a spreadsheet. I ask what needs me."
+### Shot 8 · Every SCAR in one list (2:00–2:14)
+**Say:** "Every other supplier is in one list, with whose move it is."
 
-**Do:** open Rovo chat (top bar), choose the agent **Same Fault**, type exactly `Which SCARs need my attention?` and press Enter.
-**Appears** (about 10 s, cut): Kestrel's SCAR, ready to accept, and Brightwater's, whose watch has ended, each with its reason. Hold 4 s.
-**Know this:** the agent only reads. The confirmation to show is the Send dialog in shot 7.
+**Do:** service project → **Queues** → **Same Fault**. Hold 3 s on the four counts, then scroll to **Root causes by supplier**: the red bar
+is a cause given more than once. Hold 3 s.
 
-### Shot 10 · The supplier review (2:20–2:34) · *Best app with Atlassian MCP*
+### Shot 9 · Any agent can do this (2:14–2:28) · *extra: Atlassian MCP*
 **Say:** "And before the quarterly review, my own AI assistant pulls Calder's whole record: what they blamed, what they fixed, in their
 words."
 
@@ -127,7 +123,7 @@ words."
 then a one-page brief with Calder's answers quoted by SCAR. Cut the wait (a test run took about 2 minutes). Hold on the tool calls, then on
 the table of root causes. The wording differs every time; retake if it misses the repeat. A real run: `submission/proof/mcp-agent-supplier-review.txt`.
 
-### Shot 11 · Ninety days (2:34–2:43)
+### Shot 10 · Ninety days (2:28–2:40)
 **Say:** "Brightwater changed a resin without telling us. Ninety days on, no repeat. *Now* I close it."
 
 **Do:** open *Resin composition change without notice…*. The panel says **Close as effective?** → **Close as effective** → confirm.
@@ -137,13 +133,12 @@ the table of root causes. The wording differs every time; retake if it misses th
 
 ## Part 3. The close (12 s)
 
-### Shot 12 (2:43–2:55)
+### Shot 11 (2:40–2:52)
 **Say:** "Nobody searched a spreadsheet. This time they fixed the machine, not the operator."
 
 **Do:**
-1. Queues → **Same Fault**, scrolled to **Root causes by supplier**. 4 s.
-2. [diagrams/architecture.png](diagrams/architecture.png), fitted to the width, with a slow pan from top to bottom. 5 s.
-3. End card, 3 s: [cards/end.png](cards/end.png): **Same Fault** · For Jira Service Management. Built on Forge. · github.com/thexplorers42/scar-review
+1. [diagrams/architecture.png](diagrams/architecture.png), fitted to the width, with a slow pan from top to bottom. 6 s.
+2. End card, 3 s: [cards/end.png](cards/end.png): **Same Fault** · For Jira Service Management. Built on Forge. · github.com/thexplorers42/scar-review
 
 ---
 
@@ -173,11 +168,10 @@ the table of root causes. The wording differs every time; retake if it misses th
 - **Screen:** QuickTime (File → New Screen Recording) or OBS, 1920 × 1080, 30 fps. **Props:** phone held sideways, 1080p, by a window.
 - **Voice:** record it separately in a quiet, soft-furnished room, 15–20 cm from the mic, peaks at −12 to −6 dB. Read each line twice.
 - **One take per shot.** Hold still for 2 s before and after each action.
-- **Cut:** both review waits, Rovo's 10 s, the MCP answer, page loads. **Never cut:** the status changing to *9 questions to send*, the three
-  quotes, the Send dialog.
-- **Order matters:** shots 5 to 11 change the site. Film 9 before 11, because closing the Brightwater SCAR takes it out of Rovo's answer. If a
-  take goes wrong after shot 5, reset and start again from shot 4.
-- **Music:** low and tired in Part 1, nothing in shot 6, a small lift from shot 8. Use only music you may publish.
+- **Cut:** the review wait, Rovo's waits, the MCP answer, page loads. **Never cut:** the three quotes, Rovo's confirmation, the
+  Send dialog.
+- **Order matters:** shots 4 to 10 change the site. If a take goes wrong after shot 5, reset and start again from shot 4.
+- **Music:** low and tired in Part 1, nothing in shot 4, a small lift from shot 7. Use only music you may publish.
 
 ## YouTube
 
@@ -190,7 +184,7 @@ Same Fault · The supplier says it's fixed. Is it?
 **Description** (delete the lines in brackets that don't apply)
 
 ```text
-A supplier sends bad parts, blames the operator and promises retraining. Same Fault checks that reply in Jira Service Management: it compares it with the 8D steps and with the supplier's earlier answers, quotes the gaps in the supplier's own words, and drafts the questions for you to edit and send. When you accept a fix, it watches that part for 90 days. A Rovo agent tells you which requests need you, and tools on the Atlassian MCP server bring a supplier's record to your own AI assistant.
+A supplier sends bad parts, blames the operator and promises retraining. Same Fault checks that reply in Jira Service Management: it compares it with the 8D steps and with the supplier's earlier answers, quotes the gaps in the supplier's own words, and drafts the questions for you to edit and send. When you accept a fix, it watches that part for 90 days. A Rovo agent compares each reply with that supplier's earlier reports, says when it is the same excuse again, and drafts the question to push back with, but saves it only after you say yes. The same tools on the Atlassian MCP server bring a supplier's record to your own AI assistant.
 
 Built on Atlassian Forge, with Forge LLM. Eligible for Runs on Atlassian.
 

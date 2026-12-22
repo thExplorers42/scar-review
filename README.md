@@ -42,7 +42,7 @@ Same Fault is a Forge app that adds a thin layer to Jira Service Management (JSM
 - **It watches the fix.** Accepting a reply starts a repeat watch (90 days by default). A new SCAR for the same supplier and part during the watch flags a repeat; when the watch ends quietly, the engineer closes the SCAR as effective.
 - **It works from Rovo and MCP.** The "Same Fault" Rovo agent and any MCP client can list the SCARs that need attention, explain a review, show a supplier's history or check pasted 8D text.
 
-Category: **Apps for Specialized Industries** (manufacturing; medical devices). Bonus: **Best Agents** (Rovo agent, reusable actions and a Rovo skill) and **Best app with Atlassian MCP** (`rovo:mcp`, `app.rovo` metadata and an open SKILL.md).
+Category: **Apps for Specialized Industries** (manufacturing; medical devices). Bonus: **Best Agents** (a reviewer agent, reusable actions and a Rovo skill). Also: tools on the **Atlassian MCP server** (`rovo:mcp`, `app.rovo` metadata and an open SKILL.md).
 
 ## Try it (judges)
 
@@ -161,24 +161,38 @@ stateDiagram-v2
 | `jira:entityProperty` | Indexed `scar` property: `scarState`, `scarSupplier`, `scarPart`, `scarWatchUntil` and more, usable in JQL queues |
 | `trigger`, `consumer` (`@forge/events`), `scheduledTrigger` | Intake, review queue, daily end of watches |
 | `llm` (`@forge/llm`) | One extraction call per review, no external AI service |
-| `rovo:agent`, `action`, `rovo:skill`, `rovo:mcp`, `app.rovo` | The Same Fault agent, five actions (four only read), the reusable `supplier-8d-review` skill, and the same actions as MCP tools |
+| `rovo:agent`, `action`, `rovo:skill`, `rovo:mcp`, `app.rovo` | The Same Fault agent, six actions (five only read), the reusable `supplier-8d-review` skill, and the same actions as MCP tools |
 | Forge storage (`@forge/kvs`) | Full review records, settings, idempotency |
 
 ### Rovo agent, skill and MCP tools
 
 | Action / MCP tool | What it returns |
 |---|---|
+| `compare-supplier-reply` | This reply beside every earlier one with the same root cause: what they blamed, what they fixed and how it ended, with the count |
 | `list-scars-needing-attention` | Open SCARs, most urgent first, each with why it needs the engineer |
 | `get-scar-review` | The latest review of one SCAR: findings with quotes and questions, what's still to come, the draft |
 | `get-supplier-history` | A supplier's root causes and fixes in their own words, repeats, training-only fixes, failures after acceptance |
 | `check-8d-text` | A check of pasted 8D text against the same rules; saves nothing |
 | `suggest-supplier-question` | Saves one question for the engineer to decide on, with the reason and the earlier SCAR behind it. It waits unticked in the panel and never contacts the supplier |
 
-### Bonus: Best app with Atlassian MCP
+### Bonus: Best Agents
+
+A supplier's report says "operator error, operator retrained". The **Same Fault** agent reads it, lines it up with that supplier's earlier reports, and says it plainly: this is the third time they have blamed operator error, and they retrained someone after both earlier reports. It shows all three answers side by side in the supplier's own words. Then it drafts the question to push back with, and saves it on the request only after the engineer says yes.
+
+How it works, in Rovo chat on the request:
+1. The engineer asks *"Review this supplier's reply against their earlier reports"*.
+2. The agent calls `compare-supplier-reply`. The app's own code matches the reports and counts the repeats, so the agent does not have to count.
+3. It answers with the count, each quote with its request key and date, and what was done each time.
+4. It drafts one sharper question and asks whether to save it.
+5. After a yes, `suggest-supplier-question` runs behind Rovo's own confirmation. The question waits in the panel, unticked, until the engineer sends it.
+
+**Reusable by other agents:** six `rovo:action` modules (five only read) and the `rovo:skill` *supplier-8d-review*, which teaches the same review to any agent that loads it. No action can send, accept or close anything.
+
+### Also: tools on the Atlassian MCP server
 
 Before a supplier review, an engineer asks their own assistant: *"I meet Calder Packaging tomorrow for the quarterly supplier review. Write me a one-page brief from our SCARs."* The assistant pulls the record through Atlassian's MCP server and shows that Calder blamed the operator twice and retrained people both times, in Calder's own words.
 
-- **Five tools** (above), served by `rovo:mcp` and run as the signed-in person. Four only read.
+- **The same six tools**, served by `rovo:mcp` and run as the signed-in person. Five only read.
 - **One safe way to act.** One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends.
 - **An open skill for any agent:** [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) teaches four jobs: a supplier review brief, strengthening the questions before they go out, morning triage, and checking a reply before it goes into Jira. For Claude Code, copy the folder to `.claude/skills/`.
 - **Proof:** [a full run by Claude Code](submission/proof/mcp-agent-supplier-review.txt) on the production app, with every tool call and the finished brief. Repeat it with `tools/mcp/agent-run.sh`.

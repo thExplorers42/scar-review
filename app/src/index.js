@@ -13,4 +13,4 @@ export async function panelStatus(payload) {
   const l = lozenge(scar);
   return l ? { status: { type: 'lozenge', value: l } } : {};
 }
-export { listScarsNeedingAttention, getScarReview, getSupplierHistory, check8dText, suggestSupplierQuestion } from './rovo';
+export { listScarsNeedingAttention, getScarReview, getSupplierHistory, check8dText, compareSupplierReply, suggestSupplierQuestion } from './rovo';

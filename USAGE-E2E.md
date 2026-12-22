@@ -146,6 +146,7 @@ Open **Rovo chat** (top bar) and choose **Same Fault**. The agent reads, and can
 
 | Prompt | Tool it uses | Verified |
 |---|---|---|
+| "Review this supplier's reply against their earlier reports" (on a SCAR), then "Yes, save it" | `compare-supplier-reply`, then `suggest-supplier-question` after your confirmation | ⚠️ Being run on production 2.10.0. |
 | "Which SCARs need my attention?" | `list-scars-needing-attention` | ✅ It listed the repeat SCAR and the SCAR to close as effective. |
 | "Has Calder Packaging given the same root cause before?" | `get-supplier-history` | ✅ "Human Error (2 repeats)", with both quotes, and noted the later interlock fix. |
 | "What is missing from the supplier's reply on this request?" (on a SCAR) | `get-scar-review` | ✅ It listed Brightwater's missing items and promised date. |
@@ -164,13 +165,14 @@ claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c395
 
 | Tool | Returns |
 |---|---|
+| `compare-supplier-reply` | This reply beside every earlier one with the same root cause, with the count |
 | `list-scars-needing-attention` | Open SCARs, most urgent first, each with the reason |
 | `get-scar-review` | One SCAR's latest review: findings with quotes, questions, what is still to come, the draft |
 | `get-supplier-history` | A supplier's root causes and fixes in their words, grouped by category (`rootCausesByCategory`), with repeats and training-only fixes |
 | `check-8d-text` | A check of pasted 8D text. It saves nothing and cannot see attachments or history. |
 | `suggest-supplier-question` | Saves a question for the engineer to decide on. Works only while a reviewed reply has questions waiting to be sent; up to five per review. |
 
-The first four were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method. [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) adds whole jobs for outside agents; Claude Code used it on production 2.8.0 to write a supplier review brief (`submission/proof/mcp-agent-supplier-review.txt`).
+`list-scars-needing-attention`, `get-scar-review`, `get-supplier-history` and `check-8d-text` were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method. [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) adds whole jobs for outside agents; Claude Code used it on production 2.8.0 to write a supplier review brief (`submission/proof/mcp-agent-supplier-review.txt`).
 
 Example prompt: "Summarise Calder Packaging's SCAR history for our quarterly supplier review."
 

@@ -47,7 +47,8 @@ The other example SCARs show the other states. **Kestrel** is ready to accept. *
 ## 4. Rovo agent (2 minutes)
 
 1. Open **Rovo chat** from the top bar and choose the agent **Same Fault**.
-2. Ask any of:
+2. Open the golden SCAR after its first reply and ask: "Review this supplier's reply against their earlier reports". The agent says how often they gave this cause, shows each quote, and drafts a question. Say "Yes, save it" and confirm: it waits in the panel under **Suggested questions**.
+3. Or ask any of:
    - "Which SCARs need my attention?"
    - "Has Calder Packaging given the same root cause before?"
    - On a SCAR, "What is missing from the supplier's reply on this request?"
@@ -67,7 +68,7 @@ The other example SCARs show the other states. **Kestrel** is ready to accept. *
    Then run `/mcp` to sign in.
 3. Ask: "Summarise Calder Packaging's SCAR history for our quarterly supplier review" or "Which supplier corrective action requests need me today?"
 
-   Four tools read: `list-scars-needing-attention`, `get-scar-review`, `get-supplier-history` and `check-8d-text`. One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends. All five work as you, so they reach only requests you can see. To give a third-party agent the method as well, load the open skill file [`app/skills/supplier-8d-review/SKILL.md`](../app/skills/supplier-8d-review/SKILL.md).
+   Five tools read: `compare-supplier-reply`, `list-scars-needing-attention`, `get-scar-review`, `get-supplier-history` and `check-8d-text`. One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends. All six work as you, so they reach only requests you can see. To give a third-party agent the method as well, load the open skill file [`app/skills/supplier-8d-review/SKILL.md`](../app/skills/supplier-8d-review/SKILL.md).
 
 4. To see the tool that writes, use a SCAR that shows *questions to send* (the golden SCAR after its first reply). Ask: "Check Calder's reply on SQE-… against their earlier SCARs. If the draft misses something important, suggest a question." Then reopen the panel: it waits under **Suggested questions**.
 

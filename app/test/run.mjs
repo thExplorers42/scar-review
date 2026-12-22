@@ -218,6 +218,26 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
   ok(journey('ready').map((x) => x.status).join() === 'visited,visited,current,unvisited,unvisited' && journey('closed').every((x) => x.status === 'visited'), 'progress steps follow the state');
 }
 
+// The agent's comparison of a reply with the supplier's earlier reports.
+{
+  const { compareReply } = await imp('compare');
+  const train = (quote) => ({ kind: 'corrective', type: 'training', quote });
+  const history = [
+    { key: 'SQE-2', cameBack: true, actions: [{ kind: 'containment', type: 'other', quote: 'sorted stock' }, train('the setter has been retrained')] },
+    { key: 'SQE-1', cameBack: true, actions: [train('the operator was retrained')] },
+  ];
+  const all = [{ key: 'SQE-2', quote: 'operator error', date: '2026-03-14', outcome: 'closed as effective' }, { key: 'SQE-1', quote: 'did not follow the instruction', date: '2025-11-04', outcome: 'closed as effective' }];
+  const h1 = { rule: 'H1', title: 'Operator error for the third time', quote: 'the operator did not follow WI-4', question: 'What will change?', earlier: { ...all[0], all } };
+  const extraction = { root_causes: [{ type: 'occurrence', category: 'human_error', quote: 'x' }], actions: [train('the operator has been retrained')] };
+  const c = compareReply({ issueKey: 'SQE-3', supplier: 'Calder', review: { findings: [h1], extraction }, history });
+  ok(c.repeat && c.timesGiven === 3 && /^Calder: Operator error for the third time\./.test(c.headline), 'compare: says how many times, plainly');
+  ok(/each of the 2 earlier reports was only retraining/.test(c.headline), 'compare: says every earlier fix was retraining');
+  ok(c.reports.map((r) => r.scar).join() === 'SQE-1,SQE-2,SQE-3' && c.reports[1].theirFix.join() === 'the setter has been retrained', 'compare: oldest first, this reply last, fixes without containment');
+  const answered = compareReply({ issueKey: 'SQE-3', supplier: 'Calder', review: { findings: [{ ...h1, resolved: { quote: 'an interlock now stops the sealer' } }], extraction }, history });
+  ok(answered.answeredThisTime && /interlock/.test(answered.newFixThisTime) && !answered.alreadyDrafted, 'compare: a new kind of fix is not pushed back on');
+  ok(compareReply({ issueKey: 'SQE-3', review: { findings: [], extraction }, history: [] }).repeat === false, 'compare: no history, no repeat');
+}
+
 // Questions suggested by an outside assistant.
 {
   const { checkSuggestion, suggestionFinding, withSuggestions, suggestionId } = await imp('suggest');

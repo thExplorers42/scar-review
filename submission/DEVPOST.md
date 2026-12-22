@@ -7,7 +7,7 @@ Devpost does not render Mermaid. Where a diagram appears below, insert the match
 - **Project name:** Same Fault
 - **Tagline:** Supplier 8D replies, checked the moment they land in Jira Service Management. Every gap quoted in the supplier's own words, and a repeated root cause caught.
 - **Category:** Apps for Specialized Industries (manufacturing: medical-device makers and their suppliers)
-- **Bonus prizes:** Best app with Atlassian MCP (lead), and Best Agents (write-ups for both below)
+- **Bonus prize:** Best Agents (write-up below). The MCP tools are an extra.
 - **Video:** *(human: YouTube link)*
 - **Install link:** [Install Same Fault (production)](https://developer.atlassian.com/console/install/c3956479-c6c4-4cde-bc7a-624dabeb1a02?signature=AYABeLWj1HgV3bsg4vh30j5rW60AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALR0BOX7oozeQhVeh7hkjHH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI8Gmbyt3es1RYiojyX0qI8%2BJWzkP1CG7aRQzjRnSduTIHtUpuQTa5jBEE4Y24Y%2Fj7EIj0Hs30EomqfyjZRsSaz7Ks%3D&product=jira)
 - **Repository:** *(human: link, if published)*
@@ -159,8 +159,8 @@ flowchart TB
 | `consumer` with `@forge/events` | The review queue, so a slow model call never holds up the trigger |
 | `scheduledTrigger` | The daily check that ends repeat watches |
 | `llm` (`@forge/llm`) | One extraction call per review |
-| `rovo:agent`, `action`, `rovo:skill` | The Same Fault agent, five actions (four only read), and the reusable `supplier-8d-review` skill |
-| `rovo:mcp`, `app.rovo` | The same five actions as MCP tools, with tag and keywords for discovery |
+| `rovo:agent`, `action`, `rovo:skill` | The Same Fault agent, six actions (five only read), and the reusable `supplier-8d-review` skill |
+| `rovo:mcp`, `app.rovo` | The same six actions as MCP tools, with tag and keywords for discovery |
 | `@forge/kvs` | Review records, settings, idempotency keys |
 
 **JSM does the rest:** the email channel, the portal, customers and organisations, public and internal comments, Waiting for customer and Waiting for support, and SLAs. The app moves a request's status only when the engineer acts.
@@ -211,9 +211,44 @@ stateDiagram-v2
   class ready,ended,closed ok
 ```
 
-## Bonus: Best app with Atlassian MCP
+## Bonus: Best Agents
 
-The `rovo:mcp` module exposes the same five tools through the Atlassian MCP server, so an engineer's own AI assistant can use the SCAR memory outside Jira. The best moment for it is the **quarterly supplier review**. The engineer asks their assistant to "summarise Calder Packaging's SCAR history for our quarterly review". The assistant calls `get-supplier-history` and `list-scars-needing-attention` and returns:
+A supplier's report says "operator error, operator retrained". The **Same Fault** agent reads it, lines it up with that supplier's earlier reports, and says it plainly: this is the third time they have blamed operator error, and they retrained someone after both earlier reports. It shows all three answers side by side in the supplier's own words. Then it drafts the question to push back with, and saves it on the request only after the engineer says yes.
+
+How it works, in Rovo chat on the request:
+1. The engineer asks *"Review this supplier's reply against their earlier reports"*.
+2. The agent calls `compare-supplier-reply`. The app's own code matches the reports and counts the repeats, so the agent does not have to count.
+3. It answers with the count, each quote with its request key and date, and what was done each time.
+4. It drafts one sharper question and asks whether to save it.
+5. After a yes, `suggest-supplier-question` runs behind Rovo's own confirmation. The question waits in the panel, unticked, until the engineer sends it.
+
+**Reusable by other agents:** six `rovo:action` modules (five only read) and the `rovo:skill` *supplier-8d-review*, which teaches the same review to any agent that loads it. No action can send, accept or close anything.
+
+The agent's six `action` modules, which other agents can use as tools:
+
+| Action | Returns |
+|---|---|
+| `compare-supplier-reply` | This reply beside every earlier one with the same root cause: what they blamed, what they fixed, how it ended, and the count |
+| `list-scars-needing-attention` | Open SCARs, most urgent first, each with why it needs the engineer: a repeat found, a reply ready to accept, questions to send, a watch over, a promised date passed or a late supplier |
+| `get-scar-review` | The latest review of one SCAR: findings with the supplier's quotes, the questions, what is still to come, and the draft |
+| `get-supplier-history` | A supplier's root causes and fixes in their own words, repeats, training-only fixes, and failures after acceptance |
+| `check-8d-text` | A check of pasted 8D text against the same pipeline (Forge LLM, quote check, rules). It saves nothing |
+| `suggest-supplier-question` | Saves one question for the engineer to decide on, with the reason and the earlier SCAR behind it. It waits unticked in the panel and never contacts the supplier |
+
+Conversation starters: "Review this supplier's reply against their earlier reports", "Which SCARs need my attention?", "Has this supplier given the same root cause before?" and "Check an 8D reply that I paste here".
+
+The agent's **`rovo:skill`**, *supplier-8d-review*, holds the method. It tells the agent to use only what the tools return, to quote the supplier exactly with the SCAR key, to put repeats first, and never to say a reply was accepted or rejected, because the engineer decides in the panel. The same `SKILL.md` is an open Agent Skills file, so third-party agents that use the MCP tools can load it too.
+
+**Guard rails:**
+- One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends.
+- Sending questions, accepting a reply and closing a SCAR stay in the panel, behind the engineer's click.
+- The agent never tells a supplier anything; it helps the engineer decide.
+
+*(Proof: `submission/proof/rovo-logs.txt`, the agent's answers and the `forge logs` lines of each action call.)*
+
+## Extra: tools on the Atlassian MCP server
+
+The `rovo:mcp` module exposes the same six tools through the Atlassian MCP server, so an engineer's own AI assistant can use the SCAR memory outside Jira. The best moment for it is the **quarterly supplier review**. The engineer asks their assistant to "summarise Calder Packaging's SCAR history for our quarterly review". The assistant calls `get-supplier-history` and `list-scars-needing-attention` and returns:
 - each root cause in the supplier's words, with dates;
 - which fixes were training only;
 - which accepted fixes failed again;
@@ -236,29 +271,6 @@ The MCP server signs a person in with OAuth, and the tools work as that person (
 A second open skill, [`skills/same-fault/SKILL.md`](https://github.com/thexplorers42/scar-review/blob/main/skills/same-fault/SKILL.md), teaches outside agents four whole jobs: a supplier review brief, strengthening the questions before they go out, morning triage, and checking a reply before it goes into Jira. We gave it to Claude Code with only the MCP tools and asked for a brief before a supplier meeting. It made five tool calls on production and wrote the brief, quoting both earlier "operator error" answers. The full run is in `submission/proof/mcp-agent-supplier-review.txt`.
 
 *(Proof of each tool: `submission/proof/mcp-logs.txt`, a real MCP client's calls and the matching `forge logs` lines.)*
-
-## Bonus: Best Agents
-
-The **Same Fault** agent (`rovo:agent`) is the engineer's memory of every supplier. It has five reusable `action` modules that other agents can use as tools:
-
-| Action | Returns |
-|---|---|
-| `list-scars-needing-attention` | Open SCARs, most urgent first, each with why it needs the engineer: a repeat found, a reply ready to accept, questions to send, a watch over, a promised date passed or a late supplier |
-| `get-scar-review` | The latest review of one SCAR: findings with the supplier's quotes, the questions, what is still to come, and the draft |
-| `get-supplier-history` | A supplier's root causes and fixes in their own words, repeats, training-only fixes, and failures after acceptance |
-| `check-8d-text` | A check of pasted 8D text against the same pipeline (Forge LLM, quote check, rules). It saves nothing |
-| `suggest-supplier-question` | Saves one question for the engineer to decide on, with the reason and the earlier SCAR behind it. It waits unticked in the panel and never contacts the supplier |
-
-Conversation starters: "Which SCARs need my attention?", "What is missing from the supplier's reply on this request?", "Has this supplier given the same root cause before?" and "Check an 8D reply that I paste here".
-
-The agent's **`rovo:skill`**, *supplier-8d-review*, holds the method. It tells the agent to use only what the tools return, to quote the supplier exactly with the SCAR key, to put repeats first, and never to say a reply was accepted or rejected, because the engineer decides in the panel. The same `SKILL.md` is an open Agent Skills file, so third-party agents that use the MCP tools can load it too.
-
-**Guard rails:**
-- One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends.
-- Sending questions, accepting a reply and closing a SCAR stay in the panel, behind the engineer's click.
-- The agent never tells a supplier anything; it helps the engineer decide.
-
-*(Proof: `submission/proof/rovo-logs.txt`, the agent's answers and the `forge logs` lines of each action call.)*
 
 ## Challenges we ran into
 

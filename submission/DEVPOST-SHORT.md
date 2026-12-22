@@ -41,6 +41,6 @@ Built only on Forge, Atlassian's app platform. Forge's AI picks out quotes from 
 
 ## Category and bonus
 
-Apps for Specialized Industries (manufacturing). 
+Apps for Specialized Industries (manufacturing).
 
-**Bonus: Best app with Atlassian MCP.** Ask your own AI assistant for a brief before a supplier meeting. It reads the supplier's record from Same Fault and shows what they blamed each time, in their own words. [See a real run](https://github.com/thexplorers42/scar-review/blob/main/submission/proof/mcp-agent-supplier-review.txt) and [the open skill that teaches any assistant to do it](https://github.com/thexplorers42/scar-review/blob/main/skills/same-fault/SKILL.md).
+**Bonus: Best Agents.** The Same Fault agent reads a supplier's report and compares it with their earlier ones. It says when they give the same excuse again, with each quote, and drafts the question to push back with. It saves that question only after you say yes, and only you can send it. [The skill other agents can use](https://github.com/thexplorers42/scar-review/blob/main/app/skills/supplier-8d-review/SKILL.md).

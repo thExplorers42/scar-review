@@ -85,14 +85,16 @@ modules:
   rovo:agent:
     - key: scar-reviewer
       name: Same Fault
-      description: Lists the supplier corrective action requests that need you, explains what a supplier's 8D reply is missing, and shows each supplier's history.
+      description: Reviews a supplier's corrective action reply against their earlier reports, says when they give the same excuse again, and drafts the question to push back with.
+      icon: resource:icons;same-fault.svg
       prompt: resource:rovo-prompts;scar-reviewer-prompt.txt
       conversationStarters:
+        - Review this supplier's reply against their earlier reports
         - Which SCARs need my attention?
-        - What is missing from the supplier's reply on this request?
         - Has this supplier given the same root cause before?
         - Check an 8D reply that I paste here
       actions:
+        - compare-supplier-reply
         - list-scars-needing-attention
         - get-scar-review
         - get-supplier-history
@@ -106,6 +108,7 @@ modules:
         dir: skills/supplier-8d-review
       dependencies:
         tools:
+          - compare-supplier-reply
           - list-scars-needing-attention
           - get-scar-review
           - get-supplier-history
@@ -115,6 +118,7 @@ modules:
     - key: scar-mcp
       name: Same Fault
       tools:
+        - compare-supplier-reply
         - list-scars-needing-attention
         - get-scar-review
         - get-supplier-history
@@ -180,6 +184,17 @@ modules:
           type: string
           required: false
           description: The problem the SCAR was raised for, if known.
+    - key: compare-supplier-reply
+      name: Compare supplier reply
+      function: rovo-compare-reply
+      actionVerb: GET
+      description: "Line up a supplier's reply on a SCAR with that supplier's earlier reports: how many times they gave the same root cause, what they said and fixed each time in their own words, and how it ended. Use this first to review a supplier's reply."
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The Jira key of the SCAR, for example SQE-17. Leave empty to use the request being viewed.
     - key: suggest-supplier-question
       name: Suggest supplier question
       function: rovo-suggest-question
@@ -234,6 +249,8 @@ modules:
       handler: index.getSupplierHistory
     - key: rovo-check-8d
       handler: index.check8dText
+    - key: rovo-compare-reply
+      handler: index.compareSupplierReply
     - key: rovo-suggest-question
       handler: index.suggestSupplierQuestion
 resources:
