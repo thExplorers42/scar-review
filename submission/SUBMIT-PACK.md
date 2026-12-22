@@ -12,7 +12,7 @@ Deadline as written: **22 Dec 2026, 20:00 UTC** (Devpost locks the form at that 
 
 | # | Pitch | Words | Note |
 |---|---|---|---|
-| 1 | **Blame the operator again. Jira remembers.** | 6 | **Pick.** The concrete detail is the excuse every quality engineer knows. The curiosity is what Jira remembers. It is what the app does: the third "operator error" from the same supplier is flagged first, with the two earlier answers quoted. It is also the thumbnail's line. |
+| 1 | **Blame the operator again. Jira remembers.** | 6 | Earlier pick. The concrete detail is the excuse every quality engineer knows. The curiosity is what Jira remembers. It is what the app does: the third "operator error" from the same supplier is flagged first, with the two earlier answers quoted. It is also the thumbnail's line. |
 | 2 | One 8D can look fine. Three can't. | 7 | The film's insight line. Strong if you know what an 8D is. Lost on anyone who doesn't. |
 | 3 | "Operator error, retrained." For the third time. | 6 | The supplier's own words. Strong hook, but it says nothing about the app. |
 | 4 | Every gap quoted in the supplier's own words. | 8 | The trust feature (the quote check). Accurate, but flat. |
@@ -20,7 +20,7 @@ Deadline as written: **22 Dec 2026, 20:00 UTC** (Devpost locks the form at that 
 | 6 | The SCAR log nobody re-reads, read for you. | 8 | The problem in one line. Needs "SCAR" explained first. |
 | 7 | Your supplier's fix failed twice. Now you know. | 8 | Close to the pick, but less concrete. |
 
-Devpost's "elevator pitch" field takes up to 200 characters. Paste: `Catch suppliers who keep giving the same excuse.` (chosen 22 Dec, replacing pick 1)
+Devpost's "elevator pitch" field takes up to 200 characters. Paste: `Catch suppliers who keep giving the same excuse.` This is the final pitch, set on 22 Dec. The table above is the earlier shortlist.
 
 ---
 
@@ -209,9 +209,11 @@ Note: an app that has a licence in its manifest, or that was submitted to the Ma
 **VIDEO: none yet.** The user records it from [SHOOT-SCRIPT.md](SHOOT-SCRIPT.md) (about 2:55), which also has the current YouTube title, description and disclosures. Use those over the older text below.
 
 For when it exists (Unlisted, not Private):
-- **TITLE:** `Same Fault · blame the operator again, Jira remembers`
+- **TITLE:** `Same Fault · Catch suppliers who keep giving the same excuse`
 - **DESCRIPTION:**
   ```
+  Catch suppliers who keep giving the same excuse.
+
   Same Fault checks a supplier's 8D reply the moment it lands in Jira Service Management. It compares the reply with the 8D steps and with the supplier's earlier SCARs, quotes every gap in the supplier's own words, and drafts the follow-up questions for the engineer to edit and send. When the same root cause comes back ("operator error, retrained"), it says so first and puts the earlier answers side by side. Accepting a reply starts a 90-day repeat watch. A Rovo agent and MCP tools answer "which SCARs need me?" and "has this supplier said this before?". Built on Atlassian Forge for Codegeist 2026, with Forge LLM, and eligible for Runs on Atlassian.
 
   Code and install guide: https://github.com/thexplorers42/scar-review

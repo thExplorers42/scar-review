@@ -1,6 +1,6 @@
 # Same Fault for Jira Service Management
 
-**Supplier 8D replies, checked the moment they land.** Gaps are quoted in the supplier's own words, a root cause the supplier gave before is caught, and the follow-up questions are drafted for the quality engineer to send.
+**Catch suppliers who keep giving the same excuse.** Supplier 8D replies are checked the moment they land. Gaps are quoted in the supplier's own words, a root cause the supplier gave before is caught, and the follow-up questions are drafted for the quality engineer to send.
 
 ```mermaid
 %%{init: {"theme":"base","look":"classic","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Arial","fontSize":"16px","background":"#FFFFFF","primaryColor":"#FFFFFF","primaryTextColor":"#292A2E","primaryBorderColor":"#7D818A","secondaryColor":"#E9F2FE","secondaryTextColor":"#292A2E","secondaryBorderColor":"#357DE8","tertiaryColor":"#F8F8F8","tertiaryTextColor":"#292A2E","tertiaryBorderColor":"#DDDEDD","lineColor":"#7D818A","textColor":"#6B6E76","edgeLabelBackground":"#FFFFFF","titleColor":"#292A2E","clusterBkg":"#F8F8F8","clusterBorder":"#7D818A","actorBkg":"#FFFFFF","actorBorder":"#357DE8","actorTextColor":"#292A2E","actorLineColor":"#7D818A","signalColor":"#7D818A","signalTextColor":"#6B6E76","transitionColor":"#7D818A","transitionLabelColor":"#505258","stateLabelColor":"#292A2E","specialStateColor":"#7D818A"},"flowchart":{"wrappingWidth":210}}}%%

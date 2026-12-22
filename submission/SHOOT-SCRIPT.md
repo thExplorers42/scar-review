@@ -59,7 +59,7 @@ quality forum, Dec 2026.
 **Film:** screen capture. Press ⌘F and type `Calder Packaging`: it finds only this week's row. Scroll up and down once, past *see 8D*,
 *see email* and *wk 39*. Don't stop on the rows S-123 and S-128: they are the clue.
 
-**Title card, 1.5 s, no voice:** [cards/open.png](cards/open.png): *Same Fault. The supplier says it's fixed. Is it?*
+**Title card, 1.5 s, no voice:** [cards/open.png](cards/open.png): *Same Fault. Catch suppliers who keep giving the same excuse.*
 
 ---
 
@@ -183,12 +183,14 @@ the table of root causes. The wording differs every time; retake if it misses th
 **Title**
 
 ```text
-Same Fault · The supplier says it's fixed. Is it?
+Same Fault · Catch suppliers who keep giving the same excuse
 ```
 
 **Description** (delete the lines in brackets that don't apply)
 
 ```text
+Catch suppliers who keep giving the same excuse.
+
 A supplier sends bad parts, blames the operator and promises retraining. Same Fault checks that reply in Jira Service Management: it compares it with the 8D steps and with the supplier's earlier answers, quotes the gaps in the supplier's own words, and drafts the questions for you to edit and send. When you accept a fix, it watches that part for 90 days. A Rovo agent compares each reply with that supplier's earlier reports, says when it is the same excuse again, and drafts the question to push back with, but saves it only after you say yes. The same tools on the Atlassian MCP server bring a supplier's record to your own AI assistant.
 
 Built on Atlassian Forge, with Forge LLM. Eligible for Runs on Atlassian.

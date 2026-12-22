@@ -5,7 +5,7 @@ Paste these fields into the Devpost form. Items marked *(human)* are filled in a
 Devpost does not render Mermaid. Where a diagram appears below, insert the matching PNG from `submission/diagrams/` (`user-flow.png`, `architecture.png`, `lifecycle.png`) with the editor's image button. The image gallery is listed below.
 
 - **Project name:** Same Fault
-- **Tagline:** Supplier 8D replies, checked the moment they land in Jira Service Management. Every gap quoted in the supplier's own words, and a repeated root cause caught.
+- **Tagline:** Catch suppliers who keep giving the same excuse.
 - **Category:** Apps for Specialized Industries (manufacturing: medical-device makers and their suppliers)
 - **Bonus prize:** Best Agents (write-up below). The MCP tools are an extra.
 - **Video:** *(human: YouTube link)*

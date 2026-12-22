@@ -35,7 +35,7 @@ Atlassian's pages give different review times: about one week, 5–10 or 10–15
 | Item | Limit | Have it? | Draft or gap |
 |---|---|---|---|
 | App name | 60 characters, must not start with an Atlassian product name | Yes | Same Fault for Jira Service Management |
-| Tagline | 130 characters | Draft | Checks suppliers' 8D replies in Jira Service Management and shows when they give the same root cause again. |
+| Tagline | 130 characters | Draft | Catch suppliers who keep giving the same excuse. |
 | Summary | 250 characters | Draft | Checks each supplier 8D reply against the 8D steps and the supplier's earlier answers, quotes the gaps in the supplier's own words, and drafts the questions for you to edit and send. |
 | Logo | 144 × 144 PNG | No | Export from `app/static/icons/same-fault.svg` |
 | Banner | 1120 × 548 PNG | No | Needs app name, partner name and one line of text |
