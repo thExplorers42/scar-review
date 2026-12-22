@@ -215,7 +215,7 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
   ok(JSON.stringify(o.causes[0]) === JSON.stringify({ supplier: 'Calder', cause: 'Operator error', count: 2 }) && o.causes.length === 2, 'overview: counts the occurrence cause per supplier');
   ok(o.rows[1].next === 'Send 1 question' && o.rows[2].next === 'Waiting 2 days', 'overview: next step in plain words');
   ok(nextStep({ state: 'awaiting_reply', lastSentAt: '2027-01-02T09:00:00Z' }, now).group === 'you' && nextStep({ state: 'waiting_for_rest', promisedBy: '2027-01-19' }, now).group === 'you' && nextStep({ state: 'waiting_for_rest', promisedBy: '2027-01-20' }, now).group === 'supplier', 'overview: a silent supplier or a missed date needs the engineer');
-  ok(journey('ready').map((x) => x.status).join() === 'visited,visited,current,unvisited,unvisited' && journey('closed').every((x) => x.status === 'visited'), 'progress steps follow the state');
+  ok(journey('ready').map((x) => x.status).join() === 'visited,visited,current,unvisited,unvisited' && journey('closed').map((x) => x.status).join() === 'visited,visited,visited,visited,current', 'progress steps follow the state');
 }
 
 // The agent's comparison of a reply with the supplier's earlier reports.
@@ -232,7 +232,12 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
   const c = compareReply({ issueKey: 'SQE-3', supplier: 'Calder', review: { findings: [h1], extraction }, history });
   ok(c.repeat && c.timesGiven === 3 && /^Calder: Operator error for the third time\./.test(c.headline), 'compare: says how many times, plainly');
   ok(/each of the 2 earlier reports was only retraining/.test(c.headline), 'compare: says every earlier fix was retraining');
-  ok(c.reports.map((r) => r.scar).join() === 'SQE-1,SQE-2,SQE-3' && c.reports[1].theirFix.join() === 'the setter has been retrained', 'compare: oldest first, this reply last, fixes without containment');
+  ok(c.reports.map((r) => r.scar).join() === 'SQE-1,SQE-2,SQE-3' && c.reports[1].theirFix === '“the setter has been retrained”', 'compare: oldest first, this reply last, fixes without containment');
+  const dates = await imp('dates');
+  ok(dates.longDay('2026-03-14') === '14 March 2026' && dates.dayKey('2026-12-21T16:47:00.000-0800') === '2026-12-22', 'dates: plain dates stay put, timestamps use the real day');
+  const { sentenceAround } = await imp('compare');
+  ok(sentenceAround('Hi,\nRoot cause: the operator skipped WI-4 and started cold. We are sorry.', 'the operator skipped WI-4') === 'Root cause: the operator skipped WI-4 and started cold.', 'compare: whole sentence around the quote');
+  ok(sentenceAround('Nothing here.', 'the operator skipped WI-4') === '', 'compare: no sentence when the quote is not there');
   const answered = compareReply({ issueKey: 'SQE-3', supplier: 'Calder', review: { findings: [{ ...h1, resolved: { quote: 'an interlock now stops the sealer' } }], extraction }, history });
   ok(answered.answeredThisTime && /interlock/.test(answered.newFixThisTime) && !answered.alreadyDrafted, 'compare: a new kind of fix is not pushed back on');
   ok(compareReply({ issueKey: 'SQE-3', review: { findings: [], extraction }, history: [] }).repeat === false, 'compare: no history, no repeat');

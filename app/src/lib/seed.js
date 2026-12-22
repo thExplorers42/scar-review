@@ -6,6 +6,7 @@ import { addComment, attachFile, transitionTo } from './jira';
 import { SUPPLIERS, IMPORTED, LIVE, describe, dayText, storedReview } from './demo';
 import { getSettings, patchScar, saveSettings } from './store';
 import { intake, runReview } from './scar';
+import { shortDay } from './dates';
 
 async function req(asUser, r, method = 'GET', body, extraHeaders = {}) {
   const res = await (asUser ? api.asUser() : api.asApp()).requestJira(r, {
@@ -70,11 +71,11 @@ export async function seedRecords(suppliers) {
     const s = suppliers[item.supplier];
     await progress(`Importing ${item.summary.split(',')[0]}`);
     const c = await req(false, route`/rest/api/3/issue`, 'POST', {
-      fields: { project: { key: settings.projectKey }, issuetype: { id: issueTypeId }, summary: item.summary, description: textToAdf(`${describe(item)}\n\nImported from the previous SCAR log: originally raised ${item.raisedOn}.`), reporter: { id: s.accountId }, labels: ['imported-history'] },
+      fields: { project: { key: settings.projectKey }, issuetype: { id: issueTypeId }, summary: item.summary, description: textToAdf(`${describe(item)}\n\nImported from the previous SCAR log: originally raised ${shortDay(item.raisedOn)}.`), reporter: { id: s.accountId }, labels: ['imported-history'] },
     });
     if (!c.ok) throw new Error(`Could not create imported SCAR (${c.status}): ${c.txt.slice(0, 160)}`);
     const key = c.json.key;
-    await addComment(key, `${IMPORT_HEADER} (received ${addDays(item.raisedOn, 9)}):\n${item.reply}`, { internal: true });
+    await addComment(key, `${IMPORT_HEADER} (received ${shortDay(addDays(item.raisedOn, 9))}):\n${item.reply}`, { internal: true });
     await patchScar(key, { example: true, imported: true, state: 'reviewing', supplierOrgId: s.orgId, supplierName: s.name, contactName: s.contact, contactAccountId: s.accountId, part: item.part, lot: item.lot, raisedOn: item.raisedOn, raisedAt: `${item.raisedOn}T09:00:00.000Z`, round: 1, checklistSentAt: null });
     await runReview(key, { reason: 'imported history', force: true, stored: storedReview(`imported-${i}`) });
     const watchUntil = addDays(item.acceptedOn, item.watchDays);

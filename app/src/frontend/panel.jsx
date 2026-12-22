@@ -460,7 +460,7 @@ const App = () => {
       ) : null}
 
       {modal === 'accept' ? (
-        <Confirm title="Accept this response" confirmLabel="Accept and start watch" busy={busy} onClose={() => setModal(null)} onConfirm={() => run('acceptResponse', { watchDays, part, note }, () => ({ appearance: 'success', text: 'Accepted. The watch has started.' }))}>
+        <Confirm title="Accept this response" confirmLabel="Accept and start watch" busy={busy} onClose={() => setModal(null)} onConfirm={() => run('acceptResponse', { watchDays, part, note })}>
           <Stack space="space.150">
             {asked.length && scar.state === 'needs_more' ? <SectionMessage appearance="warning"><Text>{plural(asked.length, 'question')} still open.</Text></SectionMessage> : null}
             <Inline space="space.200" shouldWrap>
@@ -490,7 +490,7 @@ const App = () => {
       ) : null}
 
       {modal === 'close' ? (
-        <Confirm title="Close as effective?" confirmLabel="Close as effective" busy={busy} onClose={() => setModal(null)} onConfirm={() => run('closeEffective', {}, () => ({ appearance: 'success', text: 'Closed as effective.' }))}>
+        <Confirm title="Close as effective?" confirmLabel="Close as effective" busy={busy} onClose={() => setModal(null)} onConfirm={() => run('closeEffective')}>
           <Text>This resolves the request and adds an internal note.</Text>
         </Confirm>
       ) : null}

@@ -2,7 +2,7 @@
 
 This guide covers everything Same Fault does, from install to reset, with what each screen shows and each action does. It is written from the project's docs, the proof logs in `submission/proof/` and the production install on the demo site.
 
-The ✅ marks come from runs on version 2.6.0 (21 December 2026). Version 2.7.0 has a new interface and the name Same Fault, and its screens are still being re-checked on production; the MCP tool list and `list-scars-needing-attention` already have been.
+The ✅ marks for screens, buttons and the agent's review come from runs on production 2.12.0 to 2.14.0 (22 December 2026). The triggers, the other Rovo questions and most MCP calls were run on 21 December, on 2.6.0 to 2.8.0.
 
 **How to read the marks:**
 - **✅ Verified:** run on the production install, in the real browser or through the MCP server, with matching `forge logs`.
@@ -88,8 +88,8 @@ The panel **Same Fault** shows in the right sidebar of SCARs in the configured p
 | **Rest promised** | Containment is in; the full 8D is promised by a date | Wait. The panel shows what is still to come. |
 | **Ready to decide** | Every 8D step is covered | **Accept response** |
 | **Watching, N days left** | Accepted; the repeat watch is running (90 days) | Nothing needed |
-| **Repeat found** | A new SCAR for the same supplier and part arrived during the watch | **Reopen and send** ⚠️, **Not the same problem** ⚠️ |
-| **Close as effective?** | The watch ended with no repeat | **Close as effective** ⚠️ (the state is verified; the click was not run on production) |
+| **Repeat found** | A new SCAR for the same supplier and part arrived during the watch | **Reopen and send**, **Not the same problem** ✅ |
+| **Close as effective?** | The watch ended with no repeat | **Close as effective** ✅ |
 | **Closed** | The SCAR is closed as effective | None |
 
 ### Actions
@@ -100,11 +100,11 @@ The panel **Same Fault** shows in the right sidebar of SCARs in the configured p
 | **Insert example reply** | Inside the paste dialog, **on the golden example SCAR only**. Round 1 fills Calder's forwarded email. Round 2 fills the updated 8D and attaches its 3 documents (PFMEA, control plan, work instruction). The text is dated today. | ✅ |
 | **Send to supplier** → **Send** | Posts the ticked questions as a public comment in your name. JSM emails them to the contact. The request moves to **Waiting for customer**. | ✅ |
 | **Accept response** → **Accept and start watch** | Sends the acceptance note and starts the 90-day watch | ✅ |
-| **Reopen and send** | On **Repeat found**: reopens the SCAR and sends the drafted message to the supplier | ⚠️ |
-| **Not the same problem** | On **Repeat found**: dismisses the repeat | ⚠️ |
-| **Close as effective** | On **Close as effective?**: closes the SCAR | ⚠️ |
-| **Review again** / **Try again** | Re-runs a review, for example after the AI usage limit | ⚠️ |
-| **Edit part number** ("Part number saved.") | Corrects the part number the app read from the problem statement | ⚠️ |
+| **Reopen and send** | On **Repeat found**: reopens the SCAR and sends the drafted message to the supplier | ✅ |
+| **Not the same problem** | On **Repeat found**: dismisses the repeat | ✅ |
+| **Close as effective** | On **Close as effective?**: closes the SCAR | ✅ |
+| **Review again** / **Try again** | Re-runs a review, for example after the AI usage limit | ✅ **Review again**. **Try again** appears only after an error and was not run. |
+| **Edit part number** ("Part number saved.") | Corrects the part number the app read from the problem statement | ✅ |
 
 ### What a review shows ✅
 - **The headline first.** For example "Not complete yet. Check the 9 questions and send them to Dana Whitfield."
@@ -146,7 +146,7 @@ Open **Rovo chat** (top bar) and choose **Same Fault**. The agent reads, and can
 
 | Prompt | Tool it uses | Verified |
 |---|---|---|
-| "Review this supplier's reply against their earlier reports" (on a SCAR), then "Yes, save it" | `compare-supplier-reply`, then `suggest-supplier-question` after your confirmation | ⚠️ Being run on production 2.10.0. |
+| "Review this supplier's reply against their earlier reports" (on a SCAR), then "Yes, save it" | `compare-supplier-reply`, then `suggest-supplier-question` after your confirmation | ✅ "Operator error for the third time", with exact quotes from all three reports, one new question, Rovo's confirmation, then the save (`submission/proof/rovo-agent-review.txt`). |
 | "Which SCARs need my attention?" | `list-scars-needing-attention` | ✅ It listed the repeat SCAR and the SCAR to close as effective. |
 | "Has Calder Packaging given the same root cause before?" | `get-supplier-history` | ✅ "Human Error (2 repeats)", with both quotes, and noted the later interlock fix. |
 | "What is missing from the supplier's reply on this request?" (on a SCAR) | `get-scar-review` | ✅ It listed Brightwater's missing items and promised date. |
@@ -200,7 +200,7 @@ Setup page → **Example data** tab → **Remove example data** → confirm, the
 
 | Symptom | Cause and fix |
 |---|---|
-| "The review didn't finish" with the AI usage limit | The hourly Forge LLM quota is used up. Wait for the next UTC hour, then click **Review again** ⚠️. |
+| "The review didn't finish" with the AI usage limit | The hourly Forge LLM quota is used up. Wait for the next UTC hour, then click **Review again**. |
 | The panel doesn't appear | By design, it shows only on SCARs in the configured project. Check the project on the setup page. |
 | **Insert example reply** is missing | It appears only on the golden example SCAR (Calder's seal gap), in rounds 1 and 2. |
 | A supplier's reply wasn't reviewed | Only customer comments and supplier emails forwarded by the engineer start a review. An agent's own comment doesn't. Use **Add a reply**. |

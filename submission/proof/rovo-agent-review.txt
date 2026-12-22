@@ -1,0 +1,65 @@
+# Rovo chat proof: the Same Fault agent reviews a supplier's reply. PRODUCTION 2.14.0, 22 December 2026, 00:57 UTC.
+# Asked in Rovo chat on SQE-76, the Calder example, after its first reply was reviewed. A test script drove a real, signed-in browser session. It typed two lines:
+# "Review this supplier's reply against their earlier reports" and "Yes, save it", then pressed Rovo's own "Confirm selected".
+# Screenshots: rovo-1-review.png, rovo-2-question.png, rovo-3-confirm.png, rovo-4-saved.png. Example data: the companies, people and replies are invented.
+# Afterwards the question showed in the panel under Suggested questions, unticked. The script then ticked it and sent it as one of 10 questions (../ui-upgrade/after-panel-questions.png).
+# Below, chat buttons and repeated labels are left out of the page text. Nothing else is changed.
+
+## Matching production logs (forge logs -e production)
+INFO    2026-12-22T00:57:16.666Z 7a85c751-f565-4cd0-bd66-01a3c12a6894 action compare-supplier-reply: ok {"ms":1300,"via":"jira"}
+INFO    2026-12-22T00:57:39.090Z c5424669-a60c-462a-a263-f2c0b3047723 action suggest-supplier-question: ok {"ms":1472,"via":"jira"}
+
+## Transcript
+Same Fault
+Sent by user
+
+Review this supplier’s reply against their earlier reports
+
+SQE-76: Seal gap on sterile barrier pouch, part 317036, lot L26-1042
+Sent by Rovo
+
+Calder Packaging: Operator error for the third time. The fix after each of the 2 earlier reports was only retraining or reminders.
+
+SQE-71 (4 Nov 2025): They blamed "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size." Their fix: “the operator was retrained on the work instruction on 10 November 2025.” The part failed again.
+
+SQE-72 (14 Mar 2026): They blamed "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch." Their fix: “the setter has been retrained” and “a reminder was posted at the sealer”. The part failed again.
+
+SQE-76 (This reply): They blamed "the operator on the night shift did not follow work instruction WI-SEAL-04 and started the run before the sealer reached temperature, which caused an incomplete seal on part of the lot." Their fix: “the operator has been retrained on WI-SEAL-04” and “all sealing operators were reminded of the warm-up requirement at the shift briefing on 21 December 2026”.
+
+Since retraining has not stopped this from coming back, I have drafted a follow-up question:
+
+"What physical interlock or control will be added to the sealer to prevent a run from starting before it reaches temperature, and from which date or lot will this be in place?"
+
+Shall I save this question on 
+SQE-76: Seal gap on sterile barrier pouch, part 317036, lot L26-1042
+ for you to send?
+
+Sent by user
+
+Yes, save it
+
+Sent by Rovo
+Please review
+
+Suggest supplier question
+
+Question: What physical interlock or control will be added to the sealer to prevent a run from starting before it reaches temperature, and from which date or lot will this be in place?
+
+Earlier SCAR key: SQE-72
+
+Reason: The supplier has blamed operator error and used retraining as a fix twice before (SQE-71, SQE-72), and the problem has returned a third time.
+
+Request key: SQE-76
+
+Confirm selected
+Cancel
+Sent by Rovo
+
+The question is waiting under Suggested questions in the Same Fault panel on 
+SQE-76: Seal gap on sterile barrier pouch, part 317036, lot L26-1042
+. Nothing has been sent to the supplier; you can review, tick, and send it from there.
+
+What did they change this time?
+Can you show the earlier reports?
+What was the saved question?
+SQE-76: Seal gap on sterile barrier pouch, part 317036, lot L26-1042

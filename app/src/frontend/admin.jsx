@@ -227,7 +227,7 @@ const App = () => {
               <Stack space="space.300">
                 <Stack space="space.075">
                   <Heading size="small">Rovo</Heading>
-                  <Text>Choose the <Strong>Same Fault</Strong> agent in Rovo chat and ask “Which SCARs need my attention?”</Text>
+                  <Text>Open a SCAR, choose the <Strong>Same Fault</Strong> agent in Rovo chat and ask “Review this supplier's reply against their earlier reports”.</Text>
                 </Stack>
                 <Stack space="space.075">
                   <Heading size="small">MCP clients</Heading>

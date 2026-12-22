@@ -2,6 +2,7 @@
 // Pure functions, so they are unit tested without Forge.
 import { lozenge } from './view';
 import { mainCause } from './causes';
+import { dayKey, shortDay } from './dates';
 
 const DAY = 86400000;
 /** A supplier that has been silent for longer than this needs a nudge. Shared with the Rovo actions. */
@@ -9,7 +10,7 @@ export const LATE_AFTER_DAYS = 10;
 
 export const ALL_STATES = ['reviewing', 'needs_more', 'waiting_for_rest', 'ready', 'awaiting_reply', 'watching', 'repeat_found', 'watch_ended', 'closed', 'error'];
 
-const fmtDay = (iso) => new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const fmtDay = shortDay;
 
 /** Which tab a SCAR belongs to, the engineer's next step, and how urgent it is (lower is sooner). */
 export function nextStep(s, now = Date.now()) {
@@ -43,7 +44,7 @@ export function buildOverview(issues, now = Date.now()) {
     const s = i.properties?.scar;
     if (!s?.state) continue;
     const l = lozenge(s);
-    const raisedOn = s.raisedOn || String(i.fields?.created || '').slice(0, 10);
+    const raisedOn = s.raisedOn || dayKey(i.fields?.created);
     const cause = mainCause(s.digest?.rootCauses);
     const supplier = s.supplierName || 'No supplier';
     rows.push({ key: i.key, summary: i.fields?.summary || '', supplier, part: s.part || '', raisedOn, cause, label: l.label, type: l.type, ...nextStep(s, now) });

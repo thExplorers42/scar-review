@@ -14,7 +14,7 @@ import { questionsDraft } from './lib/draft';
 import { headline } from './lib/view';
 import { LATE_AFTER_DAYS } from './lib/overview';
 import { clip } from './lib/text';
-import { samePart, supplierHistory } from './lib/scar';
+import { samePart, supplierHistory, supplierReplies } from './lib/scar';
 import { compareReply } from './lib/compare';
 
 const KEY_RE = /^[A-Z][A-Z0-9_]+-\d+$/;
@@ -264,7 +264,7 @@ export const getSupplierHistory = action('get-supplier-history', async (payload,
 export const compareSupplierReply = action('compare-supplier-reply', async (payload, context, asUser) => {
   const issueKey = issueKeyFrom(payload);
   if (!issueKey) return { error: 'Which request? Give its key, for example SQE-17, or open the request and ask again.' };
-  const issue = await call(asUser, route`/rest/api/3/issue/${issueKey}?fields=summary,project&properties=${PROP}`);
+  const issue = await call(asUser, route`/rest/api/3/issue/${issueKey}?fields=summary,project,comment&properties=${PROP}`);
   const scar = issue.properties?.[PROP];
   if (!scar) return { issueKey, error: `${issueKey} is not a supplier corrective action request.` };
   const base = await siteUrl();
@@ -280,12 +280,13 @@ export const compareSupplierReply = action('compare-supplier-reply', async (payl
   const canSuggest = scar.state === SUGGEST_STATE;
   return {
     ...about,
-    ...compareReply({ issueKey, supplier: scar.supplierName, review: { ...review, findings }, history: all.filter((h) => visible.has(h.key)) }),
+    ...compareReply({ issueKey, supplier: scar.supplierName, review: { ...review, findings }, history: all.filter((h) => visible.has(h.key)), replyText: supplierReplies(issue.fields.comment?.comments || []).pop()?.text }),
     ...(hidden ? { note: `${hidden} earlier SCAR${hidden === 1 ? '' : 's'} left out because you can't open ${hidden === 1 ? 'it' : 'them'}.` } : {}),
-    otherQuestionsDrafted: review.findings.filter((f) => f.include && f.rule !== 'H1').length,
+    // The texts, not a count: the agent's question has to add something the supplier isn't being asked already.
+    otherQuestionsDrafted: review.findings.filter((f) => f.include && f.rule !== 'H1' && f.kind !== 'suggested').map((f) => f.question),
     alreadySuggested: review.findings.filter((f) => f.kind === 'suggested').map((f) => f.question),
     nextStep: canSuggest
-      ? 'Draft one sharper question that quotes the earlier fixes and asks what will physically prevent it. Show it, ask whether to save it, and call suggest-supplier-question only after a yes.'
+      ? 'Draft one question that adds to alreadyDrafted and otherQuestionsDrafted instead of repeating them: take the exact failure in fullSentence and ask what will physically stop it on the machine, and from which date or lot. Show it, ask whether to save it, and call suggest-supplier-question only after a yes.'
       : headline(scar, review),
   };
 });

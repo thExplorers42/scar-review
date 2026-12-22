@@ -45,4 +45,4 @@ Status colours mean the same thing everywhere as the status label in the panel:
   `sans-serif`.
 - **Film cards:** `tools/theme/cards.html` → `submission/cards/open.png` and `end.png` (1920 × 1080).
 - **Gallery images:** white frame, heading in `#292A2E`, second line in `#505258`, small print in `#6B6E76`.
-  `gallery-1` to `gallery-4` still show the old screens and name; they get this frame when the 2.7.0 screenshots are taken.
+  Source: `tools/theme/gallery.html` → `submission/devpost/gallery-1` to `gallery-4` (1400 px wide), from production 2.14.0 screenshots.

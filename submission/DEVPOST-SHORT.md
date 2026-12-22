@@ -20,9 +20,9 @@ A supplier ships a bad part, blames "operator error", and promises to retrain. M
 
 ![The panel shows "Repeat found" with a drafted message and a "Reopen and send" button](devpost/gallery-3-repeat-found.png)
 
-- You can ask Rovo, Atlassian's AI chat, whether a supplier has given the same cause before.
+- An agent in Rovo, Atlassian's AI chat, compares a reply with the supplier's earlier ones and drafts the question to push back with.
 
-![Rovo answers yes and quotes two earlier replies](devpost/gallery-4-rovo.png)
+![The agent compares three reports, drafts a question, and asks before saving it](devpost/gallery-4-rovo.png)
 
 The suppliers and people in these screens are made up.
 

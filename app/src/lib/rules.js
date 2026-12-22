@@ -1,3 +1,4 @@
+import { shortDay } from './dates';
 // Rules engine: turns a quote-verified extraction into findings. Deterministic; every rule cites a public source.
 // Rule catalogue and evidence: research/voices-and-rules.md §4.
 
@@ -60,11 +61,7 @@ const short = (s, n = 140) => {
   const space = cut.lastIndexOf(' ');
   return `${(space > n * 0.6 ? cut.slice(0, space) : cut).replace(/[,;:]$/, '').trimEnd()}…`;
 };
-const fmtDate = (iso) => {
-  if (!iso) return '';
-  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-};
+const fmtDate = shortDay;
 
 // A promise paced by production has its own schedule even without a calendar date: "peel-test results for the next
 // 10 lots will be sent with each delivery". Asking for a date there would be pedantic, so it is not an undated promise.

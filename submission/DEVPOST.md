@@ -14,17 +14,14 @@ Devpost does not render Mermaid. Where a diagram appears below, insert the match
 
 ## Image gallery (upload in this order, with these captions)
 
-All screenshots are from the production install on the shared demo site, 21 December 2026.
+All screenshots are from the production install (2.14.0) on the shared demo site, 22 December 2026.
 
-| # | File (`submission/gallery/`) | Caption |
+| # | File (`submission/devpost/`) | Caption |
 |---|---|---|
-| 0 | `00-user-flow.png` | How a SCAR moves: the supplier replies, the app reviews the reply in the request, the engineer sends the questions or accepts, and a repeat during the watch brings the SCAR back. |
-| 1 | `01-review-operator-error-third-time.png` | The supplier blames the operator for the third time. The panel says so first and drafts 9 questions from the gaps. |
-| 2 | `02-repeat-quoted-side-by-side.png` | The repeat in the supplier's own words: this reply next to the two earlier SCARs that gave the same cause. |
-| 3 | `03-ready-to-decide.png` | Round 2: a temperature interlock answers the repeat, every 8D step is covered, and the engineer can accept. |
-| 4 | `04-accepted-watching.png` | Accepted: the app watches the part for 90 days. |
-| 5 | `05-rovo-scar-reviewer.png` | The Same Fault agent in Rovo chat groups a supplier's root causes exactly as its tool returns them, with quotes and SCAR keys. |
-| 6 | `06-kestrel-repeat-found.png` | A new SCAR for the same part during the watch: the accepted SCAR shows Repeat found, with a draft to the supplier. |
+| 1 | `gallery-1-review.png` | The Same Fault panel: Operator error for the third time, 9 questions drafted, and the repeat quoted from all three SCARs. |
+| 2 | `gallery-2-round-2.png` | Round 2: a temperature interlock answers the repeat, so the engineer can accept, and a 90-day watch starts. |
+| 3 | `gallery-3-repeat-found.png` | A new SCAR for the same part during the watch: the accepted SCAR shows Repeat found, with Reopen and send. |
+| 4 | `gallery-4-rovo.png` | Rovo chat with the Same Fault agent: it compares three reports in the supplier's own words, drafts the question, and asks before saving it. |
 
 ---
 

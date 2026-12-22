@@ -1,10 +1,11 @@
 // Drafted replies to the supplier. The app's own questions are fixed templates: nothing its model wrote is sent.
 // A question suggested by someone's assistant is added only when the engineer ticks it (lib/suggest.js).
 import { CHECKLIST } from './rules';
+import { longDay } from './dates';
 
 const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || 'there';
 
-const fmt = (iso) => new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmt = longDay;
 
 export function questionsDraft({ issueKey, contactName, findings, senderName }) {
   const asked = (findings || []).filter((f) => f.include);

@@ -1,4 +1,5 @@
 // SCAR lifecycle: intake on creation, supplier-reply detection, the review itself, and supplier history.
+import { dayKey } from './dates';
 import { adfToText, forwardedPart, PASTE_HEADER, IMPORT_HEADER, EXAMPLE_REPLY_HEADER, afterFirstLine, norm, clip } from './text';
 import { addComment, getComments, getIssue, getRequest, linkIssues, organizationsOf, requestTypeHasField, search } from './jira';
 import { extract, verifyQuotes, REVIEW_MODEL } from './extract';
@@ -164,7 +165,7 @@ export async function supplierHistory(scar, issueKey, projectKey, max = 8) {
     const failedAgain = !ruledOut && Boolean(s.acceptedAt && samePart(s.part, scar.part));
     return {
       key: i.key,
-      created: s.raisedOn || (i.fields.created || '').slice(0, 10),
+      created: s.raisedOn || dayKey(i.fields.created),
       imported: Boolean(s.imported),
       summary: clip(i.fields.summary, 140),
       status: i.fields.status?.name || '',

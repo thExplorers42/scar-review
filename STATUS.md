@@ -1,13 +1,14 @@
 # STATUS: supplier-quality (Same Fault on JSM)
 
 **Phase:** DONE (see `DONE.md`). The final review's P0 and P1 items are fixed. Only the human steps remain.
-**Updated:** 2026-12-21 12:10 UTC, account yog. The **production** build (now 2.7.0) is the only install on the demo site.
+**Updated:** 2026-12-22. The **production** build (now 2.14.0) is the only install on the demo site.
 
-## UI upgrade and rename (21 Dec 2026, 23:20 UTC)
-- Production **2.7.0** is live: the name Same Fault, the new panel, the SCAR list under Queues, setup tabs and the tour. 77 unit tests pass.
-- **Not yet checked in the live site:** the new screens, the journey on them, and the Rovo agent under its new name. The run is queued for the shared browser.
-- The site still holds the old "(demo)" records until that run resets it. The sections below describe version 2.6.0.
-- Film: `submission/SHOOT-SCRIPT.md` with props in `submission/shoot-props/`.
+## Polish check and Best Agents (22 Dec 2026)
+- **Every screen was checked on production** from real screenshots: the panel in each state, its dialogs, the SCAR list, the setup page and the tours. After-shots: `submission/ui-upgrade/after-*.png`.
+- **Fixed on the way:** the progress bar ran past the edge on a closed SCAR; the header badge covered its label; messages repeated the headline; dates could be a day out in other time zones.
+- **Best Agents is the bonus entry.** The agent's review, drafted question, Rovo confirmation and save ran on production: `submission/proof/rovo-agent-review.txt` and `rovo-1` to `rovo-4`.
+- **Not run on production:** a real supplier mailbox or portal login, the daily watch timer, **Try again** after an error, saving the setup options, and pasting an 8D into Rovo chat.
+- Film: `submission/SHOOT-SCRIPT.md` with props in `submission/shoot-props/`. The sections below describe version 2.6.0.
 
 ## Done for the final review (REVIEW-FINAL.md)
 - **P0 #1, AI quota:**
@@ -27,7 +28,7 @@
   - Gallery 01–04 were retaken with the headline in view.
   - `app/manifest.yml` is now the production manifest. The dev web trigger is added only by `tools/dev-deploy.sh`, behind a development-only key (DECISIONS 30).
 - **Coordinator notes:**
-  - The Devpost bonus line leads with Best MCP, then Agents.
+  - The Devpost bonus line led with Best MCP then. It is Best Agents now.
   - The tagline stays distinct from Machine Change Log's.
   - The `ignoreSelf` check found no app-made path that waits for a trigger (DECISIONS 29).
 

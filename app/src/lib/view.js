@@ -1,6 +1,7 @@
 // View models shared by the panel, the collapsed-panel lozenge and the Rovo/MCP actions.
 import { checklistStatus } from './rules';
 import { mainCause } from './causes';
+import { shortDay } from './dates';
 
 const DAY = 86400000;
 // Whole calendar days from today to the watch's last day (UTC), so a 90-day watch accepted today shows 90.
@@ -27,7 +28,7 @@ export function lozenge(scar) {
   }
 }
 
-const fmtDay = (iso) => (iso ? new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
+const fmtDay = shortDay;
 
 /** One line that says where the SCAR stands and what to do next. Used by the panel and by the Rovo actions. */
 export function headline(scar, review) {
@@ -45,7 +46,7 @@ export function headline(scar, review) {
     case 'watching': return `Accepted. Watching for a repeat until ${fmtDay(scar.watchUntil)}.`;
     case 'repeat_found': return `The problem came back: ${scar.repeat?.key} was raised on day ${scar.repeat?.day} of the ${scar.repeat?.of}-day watch.`;
     case 'watch_ended': return `No repeat in ${scar.watchDays || 90} days. Close it as effective.`;
-    case 'closed': return 'Closed as effective.';
+    case 'closed': return `No repeat during the ${scar.watchDays || 90}-day watch.`;
     case 'error': return "The review didn't finish.";
     default: return '';
   }
@@ -54,7 +55,7 @@ export function headline(scar, review) {
 /** The SCAR's journey for the panel's progress tracker: one current step, the ones before it done. */
 export function journey(state) {
   const steps = ['Reply', 'Review', 'Accept', 'Watch', 'Closed'];
-  const at = { awaiting_reply: 0, waiting_for_rest: 0, reviewing: 1, needs_more: 1, error: 1, ready: 2, watching: 3, repeat_found: 3, watch_ended: 3, closed: 5 }[state] ?? 0;
+  const at = { awaiting_reply: 0, waiting_for_rest: 0, reviewing: 1, needs_more: 1, error: 1, ready: 2, watching: 3, repeat_found: 3, watch_ended: 3, closed: 4 }[state] ?? 0;
   return steps.map((label, i) => ({ id: label.toLowerCase(), label, percentageComplete: i < at ? 100 : 0, status: i < at ? 'visited' : i === at ? 'current' : 'unvisited' }));
 }
 

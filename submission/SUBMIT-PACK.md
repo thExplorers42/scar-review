@@ -124,7 +124,7 @@ Built only on Forge: triggers, a queue, a daily job, Forge LLM, an indexed issue
   - `llm`: Forge LLM;
   - `rovo:agent`, `rovo:skill`, four `action` modules and `rovo:mcp`.
 - It integrates with Jira Service Management (requests, customers and organisations, public comments and their emails), Jira and Rovo.
-- Review records live in an issue property and in Forge storage. There is no remote backend and no egress, and the only AI is Forge LLM. On deploy, Forge reported production 2.7.0 eligible for Runs on Atlassian.
+- Review records live in an issue property and in Forge storage. There is no remote backend and no egress, and the only AI is Forge LLM. On deploy, Forge reported production 2.14.0 eligible for Runs on Atlassian.
 - It was built during the submission period. The first commit is from 20 Dec 2026, 23:23 UTC.
 
 ## Challenges we ran into
@@ -190,7 +190,7 @@ Each one is used in the repo:
 ## 5. Judge install link
 
 **DONE:** the installation link is [Install Same Fault (production)](https://developer.atlassian.com/console/install/c3956479-c6c4-4cde-bc7a-624dabeb1a02?signature=AYABeLWj1HgV3bsg4vh30j5rW60AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALR0BOX7oozeQhVeh7hkjHH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI8Gmbyt3es1RYiojyX0qI8%2BJWzkP1CG7aRQzjRnSduTIHtUpuQTa5jBEE4Y24Y%2Fj7EIj0Hs30EomqfyjZRsSaz7Ks%3D&product=jira), pasted into the story, JUDGE-INSTALL.md and DEVPOST.md. How it was made (the owner of the Forge developer account):
-1. Production 2.7.0 is already deployed and is the only install on the demo site (STATUS.md, 21 Dec, 23:20 UTC). Don't redeploy unless the app code changes (`tools/prod-deploy.sh --deploy`). This pack's commit changes no app code.
+1. Production 2.14.0 is already deployed and is the only install on the demo site (STATUS.md, 22 Dec). Don't redeploy unless the app code changes (`tools/prod-deploy.sh --deploy`). This pack's commit changes no app code.
 2. Open developer.atlassian.com › Developer console (`/console/myapps/`) › **Same Fault**.
 3. Left menu › **Distribution** › Distribution controls › **Edit**.
 4. Choose **Sharing**, not "Sharing within organization", because judges are outside the org. Fill in the app details: review records are kept in Jira issue properties and Forge storage, the only AI is Forge LLM, and nothing leaves Atlassian. Then **Save changes**.
@@ -282,10 +282,10 @@ All images are built from real screenshots: crops placed on a plain background, 
 |---|---|---|---|
 | `devpost-thumbnail.png` | 1500×1000 | Devpost thumbnail | "Same Fault", a one-line subtitle and "Blame the operator again. Jira remembers.", with the top of the real panel: "Not complete yet. Check the 9 questions…" and the "Operator error for the third time" warning |
 | `youtube-thumbnail.jpg` | 1280×720, 0.11 MB | YouTube, later | The same design |
-| `gallery-1-review.png` | 1400×1318 | Gallery 1, story | Two screens: the review seconds after the reply lands (9 questions), and the repeat in the supplier's own words from all three SCARs |
-| `gallery-2-round-2.png` | 1400×1371 | Gallery 2, story | Two screens: round 2 at Ready to decide (the interlock answers the repeat), then Accepted, with the 90-day watch started |
-| `gallery-3-repeat-found.png` | 1400×1159 | Gallery 3, story | Kestrel's accepted SCAR at Repeat found, after a new SCAR for the same part |
-| `gallery-4-rovo.png` | 1400×1182 | Gallery 4, story | Rovo chat with the Same Fault agent: "Has Calder Packaging given the same root cause before?" |
+| `gallery-1-review.png` | 1400×1435 | Gallery 1, story | The panel: "Operator error for the third time" quoted from all three SCARs, every other gap, the agent's suggestion, and the drafted message |
+| `gallery-2-round-2.png` | 1400×1055 | Gallery 2, story | Round 2 at Ready to decide, then Watching, 90 days left |
+| `gallery-3-repeat-found.png` | 1400×723 | Gallery 3, story | Kestrel's accepted SCAR at Repeat found, and the message that reopens it |
+| `gallery-4-rovo.png` | 1400×891 | Gallery 4, story (Best Agents) | Rovo chat with the Same Fault agent: it compares three reports in the supplier's own words, drafts the question, and asks before saving it |
 | `diagram-user-flow.png` | 1512×2340 | Story | The README's user flow, with larger text |
 | `diagram-architecture.png` | 1564×3442 | Story | The README's architecture, with larger text |
 

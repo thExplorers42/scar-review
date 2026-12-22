@@ -27,9 +27,10 @@ In an MCP client, use the tools of the "Same Fault" server whose names contain t
 
 ## Read the results
 
-- `compare-supplier-reply` returns a `headline`, `timesGiven` and `reports`, oldest first with this reply last. Each report has `theyBlamed`, `theirFix` and `howItEnded`. Trust its count; don't recount.
+- `compare-supplier-reply` returns a `headline`, `timesGiven` and `reports`, oldest first with this reply last. Each report has `theyBlamed`, `theirFix` and `howItEnded`. Trust its count; don't recount. `theirFix` is already in quotation marks, one pair per quote: copy it as it is.
   - `answeredThisTime: true` means the supplier changed the process this time. Say so and don't push back on it.
-  - `alreadyDrafted` is the question the app has already drafted about the repeat.
+  - `fullSentence` is the supplier's whole sentence around the quote in this reply.
+  - `alreadyDrafted` is the question the app has already drafted about the repeat. `otherQuestionsDrafted` lists the rest.
 - `list-scars-needing-attention` returns `scars`, most urgent first. Each has `nextStep`, which says why it needs the engineer. The order is: a problem that came back, a failed review, a reply ready to accept, questions to send, a missed promised date, a late supplier.
 - `get-scar-review` returns `state` (one line), `findings`, `stillToCome` and `draftMessage`.
   - Each finding has a `title`, the 8D `step`, the `supplierQuote`, the `question` for the supplier and the `basis`, which is the published 8D guideline behind the rule.
@@ -45,7 +46,7 @@ In an MCP client, use the tools of the "Same Fault" server whose names contain t
 
 1. Call `compare-supplier-reply`. State the headline plainly: how many times the supplier gave this cause, and what they did about it each time.
 2. Show the reports side by side, in the supplier's words, with SCAR keys and dates.
-3. If the repeat is not answered this time, draft one question that is sharper than `alreadyDrafted`: name the earlier fix and ask what will physically prevent the problem. Show it and ask whether to save it.
+3. If the repeat is not answered this time, draft one question that adds to `alreadyDrafted` and `otherQuestionsDrafted` instead of repeating them: take the exact failure from this reply's `fullSentence` and ask what will physically stop it on the machine, and from which date or lot. Show it and ask whether to save it.
 4. Only after the user says yes, call `suggest-supplier-question` with `earlierScarKey` set to the newest earlier SCAR.
 
 To add any other question:

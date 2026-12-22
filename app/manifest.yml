@@ -7,7 +7,7 @@ modules:
       render: native
       title: Same Fault
       icon: resource:icons;same-fault.svg
-      label: Supplier 8D
+      label: 8D
       dynamicProperties:
         function: panel-status
       displayConditions:

@@ -2,11 +2,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Box, Button, ButtonGroup, Inline, Lozenge, Stack, Text as ForgeText, xcss } from '@forge/react';
 import { invoke } from '@forge/bridge';
+import { shortDay } from '../lib/dates';
 
 /** Text without a paragraph's own margins, so the space between lines is only what the Stack around it says. */
 export const Text = (props) => <ForgeText as="span" {...props} />;
 
-export const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+export const fmtDate = shortDay;
 export const fmtWhen = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
 export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
