@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8">
 <!-- Gallery frames for Devpost. Real production screenshots, cropped to the app, in a frame that follows submission/THEME.md.
-     Open with #1 to #4 and screenshot each section at 1400 px wide. -->
+     Open with #1 to #6 and screenshot each section at 1400 px wide. -->
 <style>
 *{box-sizing:border-box;margin:0}body{width:1400px;background:#fff;font-family:"Atlassian Sans",-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:#292A2E}
 section{display:none;padding:48px 56px 56px}section:target{display:block}
@@ -24,3 +24,5 @@ figcaption{font-size:18px;line-height:26px;color:#505258;margin-bottom:12px;font
 <div class="flow"><div class="b"><b>Supplier replies</b><span>By email, on the portal, or added by the engineer</span></div><div class="ar">→</div><div class="b app"><b>Forge LLM quotes it</b><span>Every point comes with the supplier's exact words</span></div><div class="ar">→</div><div class="b app"><b>Code checks it</b><span>Drops quotes that aren't there. Applies 8D rules. Compares earlier SCARs</span></div><div class="ar">→</div><div class="b app"><b>Panel and Rovo agent</b><span>Show the gaps and repeats, and draft the questions</span></div></div>
 <div class="tag">The engineer decides</div>
 <div class="flow"><div class="b"><b>Send questions</b><span>Jira emails them, and the supplier replies again</span></div><div class="ar">or</div><div class="b"><b>Accept</b><span>A 90-day watch starts on that part</span></div><div class="ar">→</div><div class="b bad"><b>It fails again</b><span>The accepted SCAR says so. Reopen it</span></div><div class="ar">or</div><div class="b good"><b>It holds</b><span>Close as effective</span></div></div></section>
+<section id="6"><h1>The 8D came as a PDF? Read it in</h1><p>The app takes the text from the attached file. The engineer checks it, then it is reviewed.</p>
+<div class="row"><figure style="flex:0 0 540px"><figcaption>The supplier's PDF (example)</figcaption><img src="../../submission/shoot-props/8d-preview.png"></figure><figure style="flex:1"><figcaption>Its text, ready to check</figcaption><img src="../../submission/ui-upgrade/after-read-pdf.png"></figure></div></section>

@@ -14,7 +14,7 @@ Devpost does not render Mermaid. Where a diagram appears below, insert the match
 
 ## Image gallery (upload in this order, with these captions)
 
-All screenshots are from the production install (2.14.0) on the shared demo site, 22 December 2026.
+All screenshots are from the production install (2.14.0 and 2.15.0) on the shared demo site, 22 December 2026.
 
 | # | File (`submission/devpost/`) | Caption |
 |---|---|---|
@@ -23,7 +23,8 @@ All screenshots are from the production install (2.14.0) on the shared demo site
 | 3 | `gallery-3-repeat-found.png` | A new SCAR for the same part during the watch: the accepted SCAR shows Repeat found, with Reopen and send. |
 | 4 | `gallery-4-rovo.png` | Rovo chat with the Same Fault agent: it compares three reports in the supplier's own words, drafts the question, and asks before saving it. |
 | 5 | `gallery-5-scar-list.png` | Every SCAR in one list, with whose move it is and root causes by supplier. |
-| 6 | `diagram-how-it-works.png` | How it works: AI quotes, code checks, you decide. |
+| 6 | `gallery-6-read-pdf.png` | The 8D came as a PDF: the app reads its text and the engineer checks it. |
+| 7 | `diagram-how-it-works.png` | How it works: AI quotes, code checks, you decide. |
 
 ---
 
@@ -297,7 +298,9 @@ A second open skill, [`skills/same-fault/SKILL.md`](https://github.com/thexplore
 ## What's next
 
 - **A supplier scorecard** from the indexed properties: SCAR cycle time, review rounds, repeats and training-only fixes per supplier, which is what SQEs rebuild by hand each quarter.
-- **Reading attached 8D forms** (PDF and Excel), with the same quote check against the extracted text.
+- **A reminder when a supplier goes silent**, with the chasing message drafted.
+- **Importing past SCARs from Excel**, so repeats are found from day one.
+- **Word and Excel 8Ds, and scanned PDFs.** Today the app reads PDFs that contain text.
 - **The reply checklist as a supplier self-check** on the portal, before the supplier sends.
 - **Marketplace listing.** The production build has no external egress, stores data only in Atlassian, and is eligible for Runs on Atlassian.
 

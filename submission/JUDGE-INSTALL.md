@@ -29,7 +29,7 @@ About 10 minutes, plus about 1 minute of waiting for AI reviews.
 ## 3. The golden journey (5 minutes)
 
 1. **Open the golden SCAR.** In your service project, open **Queues → Same Fault** and choose **With suppliers**. Open "Seal gap on sterile barrier pouch, part 317036, lot L26-1042". In the right sidebar, open **Same Fault**. The collapsed status says **Waiting for supplier**.
-2. **The supplier's first reply.** In the panel, click **Add a reply**, then **Insert example reply** (only on this example SCAR). It writes Calder's first reply, a supplier email forwarded by the engineer, dated today. Click **Add and review**.
+2. **The supplier's first reply.** In the panel, click **Add a reply**, then **Insert example reply** (only on this example SCAR). It writes Calder's first reply, a supplier email forwarded by the engineer, dated today. To try a PDF instead, attach [this example 8D](shoot-props/8D_L26-1042_final_FINAL.pdf) to the request and click **Read** in the same dialog. Click **Add and review**.
 
    In real use the supplier just replies to JSM's email, or answers in the portal. The app reviews those replies the same way.
 3. **Wait about 15–40 seconds.** The status goes from **Reviewing reply** to **9 questions to send**. Open the panel:

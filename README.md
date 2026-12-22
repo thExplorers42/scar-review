@@ -224,7 +224,7 @@ How to read these numbers:
 ## Not built, on purpose
 
 - No new form or portal for suppliers: they keep writing freely by email.
-- Attachments are not read (no PDF or Excel parsing). The app checks that evidence the supplier says is attached was attached.
+- Of attachments, only PDFs that contain text are read, and only when the engineer clicks **Read** in **Add a reply** and checks the result. Scans, Word and Excel files are not. The app also checks that evidence the supplier says is attached was attached.
 - Not a validated eQMS: no e-signatures or Part 11 claims. Records stay in Jira.
 - No automatic messages to suppliers beyond the optional day-one checklist. Every pushback and decision is the engineer's click.
 - No chasing reminders: JSM SLAs and automation already do that.

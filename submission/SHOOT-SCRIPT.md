@@ -66,7 +66,10 @@ quality forum, Dec 2026.
 ## Part 2. The golden journey (production, about 2 min)
 
 **Before this shot, off camera:** open the Calder request, *Seal gap on sterile barrier pouch, part 317036, lot L26-1042*. In the
-**Same Fault** panel use **Add a reply** → **Insert example reply** → **Add and review**. Wait for **9 questions to send**.
+**Same Fault** panel click **Add a reply** → **Read 8D_L26-1042_final_FINAL.pdf** (attached in the checklist, step 4) → **Add and review**. Wait for
+**9 questions to send**. No **Read** button? Close the dialog, check the PDF is attached, and open it again.
+**Optional, 3 s, no voice:** film the click on **Read** and the text filling the box, and put it right before shot 4. It's the same PDF as in shots 1 and 2.
+Backup: **Insert example reply** gives the same story.
 
 ### Shot 4 · The agent: third time (0:25–0:50) · *Best Agents*
 **Say:** "So I ask." (let the answer land, then slower) "Third time. November: operator error. Retrained. March: operator error.
@@ -82,8 +85,8 @@ retraining or reminders."** Then the three reports, oldest first, each in Calder
 **Say:** "One answer can look fine. Three, side by side, can't. It writes the question I was too tired to write. And it asks before it
 saves a thing."
 
-**Do:** scroll to the drafted question and hold 3 s. In the real run it was *"What physical interlock or control will be added to the sealer to
-prevent a run from starting before it reaches temperature, and from which date or lot will this be in place?"* Type `Yes, save it`. Rovo shows
+**Do:** scroll to the drafted question and hold 3 s. In the real run on this PDF it was *"The operator on the night shift did not follow work instruction
+WI-SEAL-04. What will physically stop this on the machine, and from which date or lot?"* Type `Yes, save it`. Rovo shows
 **Please review**: scroll to **Confirm selected**, hold 2 s, then click it.
 **Appears:** the agent says the question is saved for you to send, and that nothing has gone to the supplier.
 **Know this:** the wording differs a little every time, and each answer takes about 15 s: cut the waits. Retake if it misses the count or a quote.
@@ -120,7 +123,7 @@ is a cause given more than once. Hold 3 s.
 **Say:** "And before the quarterly review, my own AI assistant pulls Calder's whole record: what they blamed, what they fixed, in their
 words."
 
-**Client:** Claude Code in a terminal, already signed in (checklist, step 4).
+**Client:** Claude Code in a terminal, already signed in (checklist, step 5).
 **Do:** type exactly `I meet Calder Packaging tomorrow for the quarterly supplier review. Use Same Fault to write me a one-page brief from our SCARs, here in the chat.`
 **Appears:** the `same-fault` skill loads, then calls to `get-supplier-history`, `list-scars-needing-attention` and `get-scar-review`,
 then a one-page brief with Calder's answers quoted by SCAR. Cut the wait (about 20 seconds in the last test). Hold on the tool calls, then on
@@ -153,19 +156,21 @@ Calder's quoted answers. Links in the brief can show the site address: blur it. 
    `../tools/pw tools/browser/reset-demo.mjs`.
 3. [ ] **Starting state:** six SCARs. Calder *Seal gap* **Waiting for supplier**; Kestrel **Ready to decide**; Brightwater *Leak*
    **Rest promised**; Brightwater *Resin* **Close as effective?**; two older Calder SCARs **Closed**.
-4. [ ] **MCP:** the sign-in is done. Claude Code is connected to Same Fault (server `samefault`, 6 tools), and the `same-fault` skill is in
+4. [ ] **PDF:** after every reset, open the Calder *Seal gap* request and drag in
+   [shoot-props/8D_L26-1042_final_FINAL.pdf](shoot-props/8D_L26-1042_final_FINAL.pdf). Only this file.
+5. [ ] **MCP:** the sign-in is done. Claude Code is connected to Same Fault (server `samefault`, 6 tools), and the `same-fault` skill is in
    the folder. Start it with:
    `cd ~/codegeist-mcp-demo && CLAUDE_CONFIG_DIR=~/claude-accounts/him claude`
    Ask the shot 9 question once off camera, choose "don't ask again" for each `samefault` tool, then type `/clear`. The question only reads,
    so it doesn't change the demo. If `/mcp` shows `samefault` disconnected, sign in again there, off camera: that page shows your email.
-5. [ ] **Tour:** open the list and one panel once and click **Skip**, so the tour doesn't appear mid-shot.
-6. [ ] **Props:** print `8d.html`; open `email.html` and the CSV once. Widen the CSV's columns.
-7. [ ] **Screen:** 1920 × 1080, full screen, zoom 110%, light theme, left sidebar collapsed, one tab, Do Not Disturb on. Terminal at 20 pt.
-8. [ ] **Privacy:** hide the address bar (it shows the site). Your name and avatar appear on comments and maybe in Rovo and MCP answers:
+6. [ ] **Tour:** open the list and one panel once and click **Skip**, so the tour doesn't appear mid-shot.
+7. [ ] **Props:** print `8d.html`; open `email.html` and the CSV once. Widen the CSV's columns.
+8. [ ] **Screen:** 1920 × 1080, full screen, zoom 110%, light theme, left sidebar collapsed, one tab, Do Not Disturb on. Terminal at 20 pt.
+9. [ ] **Privacy:** hide the address bar (it shows the site). Your name and avatar appear on comments and maybe in Rovo and MCP answers:
    blur them in the edit.
-9. [ ] **AI budget:** a take uses 2 reviews; the app allows roughly 30 an hour. If you see **AI usage limit reached**, wait for the
+10. [ ] **AI budget:** a take uses 2 reviews; the app allows roughly 30 an hour. If you see **AI usage limit reached**, wait for the
    next full hour (UTC).
-10. [ ] **Rehearse once, then do steps 1 and 2 again.**
+11. [ ] **Rehearse once, then do steps 1, 2 and 4 again.**
 
 ## Recording tips
 
@@ -174,7 +179,7 @@ Calder's quoted answers. Links in the brief can show the site address: blur it. 
 - **One take per shot.** Hold still for 2 s before and after each action.
 - **Cut:** the review wait, Rovo's waits, the MCP answer, page loads. **Never cut:** the three quotes, Rovo's confirmation, the
   Send dialog.
-- **Order matters:** shots 4 to 10 change the site. If a take goes wrong after shot 5, reset and start again from shot 4.
+- **Order matters:** shots 4 to 10 change the site. If a take goes wrong after shot 5, reset, attach the PDF and start again from shot 4.
 - **Music:** low and tired in Part 1, nothing in shot 4, a small lift from shot 7. Use only music you may publish.
 
 ## YouTube
@@ -199,7 +204,7 @@ Built on Atlassian Forge, with Forge LLM. Eligible for Runs on Atlassian.
 Code and judge guide: https://github.com/thexplorers42/scar-review
 Built for Codegeist 2026.
 
-Disclosures: the opening is a re-enactment. The companies, people, emails, spreadsheet and supplier replies are invented; the main defect is adapted from FDA recall Z-0317-2018 (openFDA, CC0). The supplier's replies are the app's built-in examples, added by the engineer instead of arriving by email. The earlier SCARs are example history imported by the app, including the one whose 90-day watch has ended. Every app screen, review, Rovo answer and MCP answer is real output from the production app. Waits are shortened. Names are blurred. The AI assistant is Claude Code.
+Disclosures: the opening is a re-enactment. The companies, people, emails, spreadsheet and supplier replies are invented; the main defect is adapted from FDA recall Z-0317-2018 (openFDA, CC0). The supplier's first reply is an example PDF read by the app, and the second is a built-in example; the engineer adds both instead of them arriving by email. The earlier SCARs are example history imported by the app, including the one whose 90-day watch has ended. Every app screen, review, Rovo answer and MCP answer is real output from the production app. Waits are shortened. Names are blurred. The AI assistant is Claude Code.
 [The narration is an AI voice.]
 [Music: title, author, licence.]
 

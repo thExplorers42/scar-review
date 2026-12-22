@@ -2,7 +2,7 @@
 
 This guide covers everything Same Fault does, from install to reset, with what each screen shows and each action does. It is written from the project's docs, the proof logs in `submission/proof/` and the production install on the demo site.
 
-The ✅ marks for screens, buttons and the agent's review come from runs on production 2.12.0 to 2.14.0 (22 December 2026). The triggers, the other Rovo questions and most MCP calls were run on 21 December, on 2.6.0 to 2.8.0.
+The ✅ marks for screens, buttons and the agent's review come from runs on production 2.12.0 to 2.15.0 (22 December 2026). The triggers, the other Rovo questions and most MCP calls were run on 21 December, on 2.6.0 to 2.8.0.
 
 **How to read the marks:**
 - **✅ Verified:** run on the production install, in the real browser or through the MCP server, with matching `forge logs`.
@@ -97,6 +97,7 @@ The panel **Same Fault** shows in the right sidebar of SCARs in the configured p
 | Action | What it does | Verified |
 |---|---|---|
 | **Add a reply** | Paste a supplier reply that came by phone, another mailbox or a meeting. The app adds it as an internal comment and reviews it. | ✅ |
+| **Read** *file.pdf* (in **Add a reply**) | Fills the box with the text of a PDF attached to the request, to check before adding. Shows the 5 newest PDFs. Up to 10 MB, first 30 pages. A scan, a locked or a broken PDF gets a message asking you to paste the text. Table text can come out in a different order. | ✅ text, scan and broken file. Locked, over 10 MB and over 30 pages not run. |
 | **Insert example reply** | Inside the paste dialog, **on the golden example SCAR only**. Round 1 fills Calder's forwarded email. Round 2 fills the updated 8D and attaches its 3 documents (PFMEA, control plan, work instruction). The text is dated today. | ✅ |
 | **Send to supplier** → **Send** | Posts the ticked questions as a public comment in your name. JSM emails them to the contact. The request moves to **Waiting for customer**. | ✅ |
 | **Accept response** → **Accept and start watch** | Sends the acceptance note and starts the 90-day watch | ✅ |

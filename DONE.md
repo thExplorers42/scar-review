@@ -2,7 +2,7 @@
 
 Same Fault is a Forge app for Jira Service Management. It reviews a supplier's corrective-action (8D) reply against published 8D rules and against the supplier's own SCAR history, and it quotes the supplier's own sentences. It drafts the follow-up questions and watches for repeats after the engineer accepts a reply. It also runs as a Rovo agent and as MCP tools.
 
-**Now (22 December 2026):** production 2.14.0, with the new screens and the reviewer agent. See STATUS.md and `submission/proof/rovo-agent-review.txt`.
+**Now (22 December 2026):** production 2.15.0, with the new screens, the reviewer agent and PDF 8Ds. See STATUS.md and `submission/proof/rovo-agent-review.txt`.
 
 **State on 2026-12-21, 12:10 UTC, before the UI upgrade and rename. Everything below was proven on 2.6.0:**
 - The **production** build (Forge app version 2.6.0) is the only install on the demo site.

@@ -1,6 +1,6 @@
 import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
-import { addComment, addLabels, attachFile, getIssue, search, transitionTo, getStatusName } from '../lib/jira';
+import { addComment, addLabels, attachFile, call, getIssue, readAttachment, search, transitionTo, getStatusName } from '../lib/jira';
 import { goldenDocuments, goldenReply } from '../lib/demo';
 import { getReview, getScar, getSettings, patchScar, saveReview, firstTimeSeen } from '../lib/store';
 import { intake, isScarIssue, supplierHistory } from '../lib/scar';
@@ -94,6 +94,30 @@ action('addExternalReply', async ({ payload, context }) => {
   const comment = await addComment(issueKey, `${PASTE_HEADER} (added by ${name || 'an agent'}):\n${text}`, { internal: true, asUser: true });
   if (await firstTimeSeen(comment.id)) await enqueueReview(issueKey, 'supplier reply (pasted by engineer)', { commentId: comment.id });
   return { ok: true };
+});
+
+// The PDF engine is large, so it loads only when a PDF is read.
+const isPdf = (a) => a.mimeType === 'application/pdf' || /\.pdf$/i.test(a.filename || '');
+
+/** PDFs attached to the request, newest first, as the person sees them. */
+async function pdfsOn(issueKey) {
+  const issue = await call(true, route`/rest/api/3/issue/${issueKey}?fields=attachment`);
+  return (issue.fields.attachment || []).filter(isPdf).sort((a, b) => Date.parse(b.created) - Date.parse(a.created));
+}
+
+resolver.define('listPdfs', async ({ context }) => (await pdfsOn(issueKeyOf(context))).slice(0, 5).map((a) => ({ id: String(a.id), filename: a.filename })));
+
+// Reads the text of a PDF on this request into the reply box. Nothing is saved: the engineer checks it and adds it.
+action('readPdf', async ({ payload, context }) => {
+  const issueKey = issueKeyOf(context);
+  const file = (await pdfsOn(issueKey)).find((a) => String(a.id) === String(payload?.id));
+  if (!file) return { ok: false, error: 'This PDF is no longer on the request.' };
+  const { MAX_PDF_BYTES, readPdf } = await import('../lib/pdf');
+  if (file.size > MAX_PDF_BYTES) return { ok: false, error: 'This PDF is over 10 MB. Paste the text instead.' };
+  const started = Date.now();
+  const r = await readPdf(await readAttachment(file.id));
+  console.log('pdf read', JSON.stringify({ issueKey, size: file.size, pages: r.pages, chars: r.text?.length || 0, error: r.error, ms: Date.now() - started }));
+  return r.error ? { ok: false, error: r.error } : { ok: true, filename: file.filename, ...r };
 });
 
 // Example data only: the example SCAR's supplier reply for the current round, dated today, for the paste dialog. Round 2

@@ -1,7 +1,7 @@
 # STATUS: supplier-quality (Same Fault on JSM)
 
 **Phase:** DONE (see `DONE.md`). The final review's P0 and P1 items are fixed. Only the human steps remain.
-**Updated:** 2026-12-22. The **production** build (now 2.14.0) is the only install on the demo site.
+**Updated:** 2026-12-22. The **production** build (now 2.15.0, which reads PDF 8Ds) is the only install on the demo site.
 
 ## Polish check and Best Agents (22 Dec 2026)
 - **Every screen was checked on production** from real screenshots: the panel in each state, its dialogs, the SCAR list, the setup page and the tours. After-shots: `submission/ui-upgrade/after-*.png`.

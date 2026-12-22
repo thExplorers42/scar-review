@@ -61,7 +61,7 @@ The form asks for this. Outside hosts contacted by the app: **none**.
 
 | Scope | Why |
 |---|---|
-| `read:jira-work` | Read the SCAR, its comments and attachments' names, and search for a supplier's earlier SCARs |
+| `read:jira-work` | Read the SCAR, its comments, attachments' names and the PDFs the engineer asks to read, and search for a supplier's earlier SCARs |
 | `write:jira-work` | Save the review state on the request, move its status and raise linked requests |
 | `read:jira-user` | Show who sent or accepted, and find the admin's email for the example contacts |
 | `storage:app` | Keep review records and settings in Forge storage |

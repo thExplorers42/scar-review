@@ -32,6 +32,13 @@ export async function call(asUser, r, { method = 'GET', body, headers = {}, okSt
 export const getIssue = (key, fields = 'summary,description,reporter,assignee,status,labels,attachment,created,project,issuetype') =>
   call(false, route`/rest/api/3/issue/${key}?fields=${fields}`);
 
+/** The bytes of an attachment, read as the person, so Jira decides whether they may see it. */
+export async function readAttachment(id, { asUser = true } = {}) {
+  const res = await client(asUser).requestJira(route`/rest/api/3/attachment/content/${id}`, { headers: { Accept: '*/*' } });
+  if (!res.ok) throw new JiraError(res.status, 'the attachment could not be downloaded');
+  return res.arrayBuffer();
+}
+
 export const getRequest = (key) => call(false, route`/rest/servicedeskapi/request/${key}`);
 
 export async function getComments(key) {

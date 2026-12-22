@@ -212,6 +212,9 @@ const App = () => {
   const [draft, setDraft] = useState('');
   const [edited, setEdited] = useState(false);
   const [pasted, setPasted] = useState('');
+  const [pdfs, setPdfs] = useState([]);
+  const [pdfNote, setPdfNote] = useState(null);
+  const [fromPdf, setFromPdf] = useState('');
   const [watchDays, setWatchDays] = useState('90');
   const [part, setPart] = useState('');
   const [note, setNote] = useState('');
@@ -320,6 +323,33 @@ const App = () => {
   const meta = [scar.supplierName, scar.part ? `Part ${scar.part}` : null, scar.lot ? `Lot ${scar.lot}` : null, scar.round > 1 ? `Round ${scar.round}` : null].filter(Boolean).join(' · ');
   const summary = String(review?.summary || '').replace(/^(the )?supplier says:?\s*/i, '').replace(/^[a-z]/, (c) => c.toUpperCase());
 
+  // PDFs are looked up each time the dialog opens, so one attached a moment ago is there.
+  const openReply = () => {
+    setPdfNote(null);
+    setModal('paste');
+    invoke('listPdfs').then((r) => setPdfs(r || [])).catch(() => setPdfs([]));
+  };
+
+  /** Puts a PDF's text in the box. Text the engineer typed is kept; text from another PDF is replaced. */
+  const usePdf = async (file) => {
+    setBusy(true);
+    setPdfNote(null);
+    try {
+      const r = await invoke('readPdf', { id: file.id });
+      if (r?.ok) {
+        const typed = pasted === fromPdf ? '' : pasted.trim();
+        const next = typed ? `${typed}\n\n${r.text}` : r.text;
+        setPasted(next);
+        setFromPdf(next);
+        setPdfNote({ appearance: r.cut ? 'warning' : 'information', text: r.cut ? `Only the first part of ${r.filename} fits. Check it and add what is missing.` : `Text from ${r.filename}. Check it against the PDF before you add it.` });
+      } else setPdfNote({ appearance: 'warning', text: r?.error || "This PDF can't be read. Paste the text instead." });
+    } catch {
+      setPdfNote({ appearance: 'warning', text: "This PDF can't be read. Paste the text instead." });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // Example data only: inserts the example SCAR's supplier reply for this round (see resolvers exampleReply).
   const insertExample = async () => {
     setBusy(true);
@@ -375,7 +405,7 @@ const App = () => {
       case 'waiting_for_rest':
         return review ? (
           <Stack space="space.150">
-            <Inline><Button appearance="primary" onClick={() => setModal('paste')} isDisabled={busy}>Add a reply</Button></Inline>
+            <Inline><Button appearance="primary" onClick={openReply} isDisabled={busy}>Add a reply</Button></Inline>
             {steps(false)}
             {summaryLine}
           </Stack>
@@ -387,7 +417,7 @@ const App = () => {
               ? <Text size="small" color="color.text.subtle">Questions sent {fmtWhen(scar.lastSentAt)}</Text>
               : scar.checklistSentAt ? <Text size="small" color="color.text.subtle">8D checklist sent {fmtDate(scar.checklistSentAt)}</Text> : null}
             <Text size="small">Email and portal replies are reviewed automatically. Add any reply that came to you directly.</Text>
-            <Inline><Button appearance="primary" onClick={() => setModal('paste')} isDisabled={busy}>Add a reply</Button></Inline>
+            <Inline><Button appearance="primary" onClick={openReply} isDisabled={busy}>Add a reply</Button></Inline>
           </Stack>
         );
       case 'watching':
@@ -506,10 +536,14 @@ const App = () => {
       {modal === 'paste' ? (
         <Confirm title="Add a supplier reply" confirmLabel="Add and review" busy={busy} isDisabled={pasted.trim().length < 20} width="large" onClose={() => setModal(null)} onConfirm={() => run('addExternalReply', { text: pasted }, () => { setPasted(''); return { appearance: 'info', text: 'Reply added. Reviewing now.' }; })}>
           <Stack space="space.100">
-            {view.exampleReply ? <Inline><Button onClick={insertExample} isDisabled={busy}>Insert example reply</Button></Inline> : null}
+            <Inline space="space.100" shouldWrap rowSpace="space.100">
+              {pdfs.map((f) => <Button key={f.id} iconBefore="attachment" onClick={() => usePdf(f)} isDisabled={busy}>{`Read ${f.filename}`}</Button>)}
+              {view.exampleReply ? <Button onClick={insertExample} isDisabled={busy}>Insert example reply</Button> : null}
+            </Inline>
+            {pdfNote ? <SectionMessage appearance={pdfNote.appearance}><Text>{pdfNote.text}</Text></SectionMessage> : null}
             <Box>
               <Label labelFor="reply">Supplier's reply</Label>
-              <TextArea id="reply" value={pasted} minimumRows={14} onChange={(e) => setPasted(e.target.value)} placeholder="Paste the email or 8D text" />
+              <TextArea id="reply" value={pasted} minimumRows={14} onChange={(e) => setPasted(e.target.value)} placeholder="Paste the email or 8D text, or attach the 8D to this request as a PDF" />
               <HelperMessage>Saved as an internal comment. The supplier isn't notified.</HelperMessage>
             </Box>
           </Stack>

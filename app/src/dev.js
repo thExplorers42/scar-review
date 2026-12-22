@@ -78,6 +78,11 @@ export async function devtools(request) {
           raw: input.withRaw ? llm.raw : undefined,
         });
       }
+      case 'pdf': {
+        const { readPdf } = await import('./lib/pdf');
+        const { readAttachment } = await import('./lib/jira');
+        return ok(await readPdf(await readAttachment(input.id, { asUser: false })));
+      }
       case 'panelData': {
         // What the panel's getPanel resolver returns for an issue, computed as the app (for the local UI preview).
         const { panelView } = await import('./lib/view');

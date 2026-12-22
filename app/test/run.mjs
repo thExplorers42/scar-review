@@ -11,7 +11,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'scar-test-'));
 for (const f of fs.readdirSync(lib)) {
   let src = fs.readFileSync(path.join(lib, f), 'utf8');
   src = src.replace(/from '\.\/([a-z-]+)'/g, "from './$1.mjs'");
-  src = src.replace(/from '@forge\/llm'/g, "from './stub-llm.mjs'").replace(/from '@forge\/kvs'/g, "from './stub-kvs.mjs'").replace(/from '@forge\/api'/g, "from './stub-api.mjs'");
+  src = src.replace(/from '@forge\/llm'/g, "from './stub-llm.mjs'").replace(/from '@forge\/kvs'/g, "from './stub-kvs.mjs'").replace(/from '@forge\/api'/g, "from './stub-api.mjs'").replace("from 'unpdf/pdfjs'", `from '${pathToFileURL(path.join(here, '..', 'node_modules', 'unpdf', 'dist', 'pdfjs.mjs')).href}'`);
   fs.writeFileSync(path.join(tmp, f.replace(/\.js$/, '.mjs')), src);
 }
 fs.writeFileSync(path.join(tmp, 'stub-llm.mjs'), 'export const chat = async () => { throw new Error("no llm in tests"); };');
@@ -269,6 +269,17 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
   ok((await store.getReview('9', 1)).findings.length === 6, 'suggest: several saved at once all survive');
   await store.saveReview('9', 11, review);
   ok((await store.getReview('9', 11)).findings.length === 1, 'suggest: reviews 1 and 11 are not mixed up');
+}
+
+// The 8D that arrives as a PDF.
+{
+  const { readPdf } = await imp('pdf');
+  const prop = await readPdf(fs.readFileSync(path.join(here, '../../submission/shoot-props/8D_L26-1042_final_FINAL.pdf')));
+  ok(/^D4 Root cause The operator on the night shift did not follow work instruction WI-SEAL-04\.$/m.test(prop.text || ''), 'pdf: a table row stays on one line, label first');
+  ok(prop.pages === 1 && !prop.cut, 'pdf: page count');
+  const blank = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>';
+  ok(/looks like a scan/.test((await readPdf(Buffer.from(blank))).error || ''), 'pdf: no text is called a scan');
+  ok(/can't be opened/.test((await readPdf(Buffer.from('hello'))).error || ''), 'pdf: a broken file is explained');
 }
 
 // The tour opens once per person and screen.
