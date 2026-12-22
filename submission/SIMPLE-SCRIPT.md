@@ -4,7 +4,7 @@ This replaces the voice-over in [SHOOT-SCRIPT.md](SHOOT-SCRIPT.md). Prep, reset,
 
 | Say | Show and do |
 |---|---|
-| "Hey, I'm [name]. Imagine I'm a supplier quality engineer at Harbor Lane, where we make medical tubing. In our latest batch from Calder, one of our suppliers, 701 pouches are bad." | You on camera, then the email chain |
+| "Hey, I'm [name]. Imagine I'm a supplier quality engineer at Harbor Lane, where we make medical tubing. In our latest batch from Calder, one of our suppliers, 701 pouches are bad." | You on camera, then the inbox (`shoot-props/email.html`) |
 | "I asked them: what went wrong, and how will you stop it happening again? They said a worker made a mistake, and they retrained them." | The printed 8D, finger on "Operator retrained" |
 | "Sounds fine. But I have a feeling I've heard this before. When you deal with lots of suppliers, this is really hard to track." | The spreadsheet, scrolling |
 | "That's why we built Same Fault. It lives inside Jira." | Title card, then the Calder request |

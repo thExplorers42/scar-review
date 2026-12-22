@@ -40,7 +40,7 @@ describe chasing by email and phone, 8Ds that arrive as PDFs, and Excel SCAR log
 ### Shot 1 · The email chain (0:00–0:08)
 **Say:** "Seven hundred and one sterile pouches with a gap in the seal. All week, I've asked the supplier why."
 
-**Prop A:** open [shoot-props/email.html](shoot-props/email.html) in a browser. Subject: *RE: RE: FW: RE: Seal gap…*
+**Prop A:** open [shoot-props/email.html](shoot-props/email.html) in a browser. It looks like a webmail inbox. Subject: *RE: RE: FW: RE: Seal gap…*
 **Film:** screen capture. Scroll slowly from Monday's email to Friday 16:52. Stop on the attachment,
 *8D_L26-1042_final_FINAL.pdf*.
 
