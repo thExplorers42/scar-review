@@ -13,7 +13,7 @@ flowchart TB
     DAILY("Daily trigger ends repeat watches")
     REC[("Review records: issue property for JQL, Forge storage")]
     PANEL("Same Fault panel on the request")
-    ACT("Rovo agent and MCP tools, read only")
+    ACT("Rovo agent and MCP tools: read, and suggest a question")
   end
   SQE("Supplier quality engineer")
   ASK("Rovo chat or an MCP client")

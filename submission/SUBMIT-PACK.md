@@ -20,7 +20,7 @@ Deadline as written: **22 Dec 2026, 20:00 UTC** (Devpost locks the form at that 
 | 6 | The SCAR log nobody re-reads, read for you. | 8 | The problem in one line. Needs "SCAR" explained first. |
 | 7 | Your supplier's fix failed twice. Now you know. | 8 | Close to the pick, but less concrete. |
 
-Devpost's "elevator pitch" field takes up to 200 characters. Paste: `Blame the operator again. Jira remembers.`
+Devpost's "elevator pitch" field takes up to 200 characters. Paste: `Catch suppliers who keep giving the same excuse.` (chosen 22 Dec, replacing pick 1)
 
 ---
 
@@ -276,20 +276,22 @@ For when it exists (Unlisted, not Private):
 
 ## 8. Images (`submission/devpost/`)
 
-All images are built from real screenshots: crops placed on a plain background, with no edits to the UI. They were checked at full size and at 320 px wide. Every screen is from the production build on the demo site, 21 Dec 2026.
+The thumbnails are drawings and the diagrams are diagrams. The gallery screenshots are real: crops placed on a plain background, with no edits to the UI. They were checked at full size and at 320 px wide. Every screen is from the production build on the demo site, 21 Dec 2026.
 
 | File | Size | Use | What it shows |
 |---|---|---|---|
-| `devpost-thumbnail.png` | 1500×1000 | Devpost thumbnail | "Same Fault", a one-line subtitle and "Blame the operator again. Jira remembers.", with the top of the real panel: "Not complete yet. Check the 9 questions…" and the "Operator error for the third time" warning |
-| `youtube-thumbnail.jpg` | 1280×720, 0.11 MB | YouTube, later | The same design |
+| `thumbnail.png` | 1500×1000 | Devpost thumbnail | Comic: "Operator retrained!", twice. "Again?" |
+| `thumbnail-youtube.png` | 1280×720 | YouTube | The same design |
 | `gallery-1-review.png` | 1400×1435 | Gallery 1, story | The panel: "Operator error for the third time" quoted from all three SCARs, every other gap, the agent's suggestion, and the drafted message |
 | `gallery-2-round-2.png` | 1400×1055 | Gallery 2, story | Round 2 at Ready to decide, then Watching, 90 days left |
 | `gallery-3-repeat-found.png` | 1400×723 | Gallery 3, story | Kestrel's accepted SCAR at Repeat found, and the message that reopens it |
 | `gallery-4-rovo.png` | 1400×891 | Gallery 4, story (Best Agents) | Rovo chat with the Same Fault agent: it compares three reports in the supplier's own words, drafts the question, and asks before saving it |
+| `gallery-5-scar-list.png` | 1400 wide | Gallery 5 | Every SCAR, whose move it is, and root causes by supplier |
+| `diagram-how-it-works.png` | 1400×647 | Gallery 6, story | How a reply is reviewed, from supplier to engineer |
 | `diagram-user-flow.png` | 1512×2340 | Story | The README's user flow, with larger text |
 | `diagram-architecture.png` | 1564×3442 | Story | The README's architecture, with larger text |
 
-The `.mmd` sources are next to the diagrams. Gallery order: 1 to 4, then optionally the two diagrams. The repo's older captioned set is in `submission/gallery/`, and `submission/DEVPOST.md` lists its captions.
+The `.mmd` sources are next to the diagrams. Gallery order: 1 to 5, then `diagram-how-it-works`. The repo's older captioned set is in `submission/gallery/`, and `submission/DEVPOST.md` lists its captions.
 
 ---
 

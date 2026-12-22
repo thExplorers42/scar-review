@@ -1,0 +1,67 @@
+# MCP proof: compare a supplier's reply, then suggest a question. PRODUCTION 2.14.0, 22 December 2026, about 01:08 UTC.
+# Called by a script through the Atlassian MCP server, signed in as a Jira user. The site address is masked. Example data: the companies and replies are invented.
+# Afterwards the question showed in the panel on SQE-97 under Suggested questions, unticked, marked as coming from that user's assistant.
+
+## compare-supplier-reply
+Input: {"issueKey":"SQE-97"}
+{
+  "issueKey": "SQE-97",
+  "summary": "Seal gap on sterile barrier pouch, part 317036, lot L26-1042",
+  "supplier": "Calder Packaging",
+  "contact": "Dana Whitfield",
+  "part": "317036",
+  "url": "https://<site>/browse/SQE-97",
+  "repeat": true,
+  "answeredThisTime": false,
+  "headline": "Calder Packaging: Operator error for the third time. The fix after each of the 2 earlier reports was only retraining or reminders.",
+  "timesGiven": 3,
+  "reports": [
+    {
+      "scar": "SQE-92",
+      "report": "earlier report, 4 Nov 2025",
+      "theyBlamed": "the operator did not follow the sealing work instruction and set the dwell time too short for this pouch size.",
+      "theirFix": "“the operator was retrained on the work instruction on 10 November 2025.”",
+      "howItEnded": "closed as effective, then the part failed again",
+      "partFailedAgain": true
+    },
+    {
+      "scar": "SQE-93",
+      "report": "earlier report, 14 Mar 2026",
+      "theyBlamed": "operator error. The setter selected the wrong sealing recipe for the 5 x 6.5 pouch.",
+      "theirFix": "“the setter has been retrained” and “a reminder was posted at the sealer”",
+      "howItEnded": "closed as effective, then the part failed again",
+      "partFailedAgain": true
+    },
+    {
+      "scar": "SQE-97",
+      "report": "this reply",
+      "theyBlamed": "the operator on the night shift did not follow work instruction WI-SEAL-04",
+      "theirFix": "“the operator has been retrained on WI-SEAL-04” and “all sealing operators were reminded of the warm-up requirement at the shift briefing on 21 December 2026”",
+      "fullSentence": "Root cause: the operator on the night shift did not follow work instruction WI-SEAL-04 and started the run before the sealer reached temperature, which caused an incomplete seal on part of the lot."
+    }
+  ],
+  "alreadyDrafted": "This is the third time operator error has been given as the root cause for your parts: SQE-93 (14 Mar 2026) and SQE-92 (4 Nov 2025). What in the process keeps allowing it, and what will change there?",
+  "otherQuestionsDrafted": [
+    "SQE-93 (14 Mar 2026) and SQE-92 (4 Nov 2025) were closed with the same kind of fix (“a reminder was posted at the sealer”), and the problem came back. What will change in the process this time?",
+    "Your containment (“all remaining pouches from lot L26-1042 in our warehouse (2,400 pcs) were put on hold and 100% visually inspected; 37…”) doesn't mention parts in transit to us and parts already at our site. Please confirm what was checked at each of these locations and what you found.",
+    "Please give the containment results: the first certified-good lot or date (the clean point).",
+    "You call this isolated (“We consider this an isolated incident and are confident it will not happen again”). What data shows that other lots and shipments are not affected?",
+    "Why did your inspection or testing not catch this before shipping? Where in your control plan should it have been detected?",
+    "“are confident it will not happen again” is a statement rather than evidence. What data will show the fix works, and over which lots or period?",
+    "Which documents change as a result, such as the PFMEA, control plan or work instruction? Please share the new revision.",
+    "Have you checked other part numbers or lines that use the same process? What did you find?"
+  ],
+  "alreadySuggested": [],
+  "nextStep": "Draft one question that adds to alreadyDrafted and otherQuestionsDrafted instead of repeating them: take the exact failure in fullSentence and ask what will physically stop it on the machine, and from which date or lot. Show it, ask whether to save it, and call suggest-supplier-question only after a yes."
+}
+
+## suggest-supplier-question
+Input: the question below, a one-sentence reason, and earlierScarKey SQE-93
+{
+  "saved": true,
+  "issueKey": "SQE-97",
+  "question": "What will physically stop the sealer from starting a run before it reaches temperature, and from which lot is that in place?",
+  "status": "Saved for the engineer to decide. It is unticked and has not been sent to the supplier.",
+  "whereToAct": "Open SQE-97, then Same Fault, then Suggested questions. Tick the question to include it, then use Send to supplier.",
+  "url": "https://<site>/browse/SQE-97"
+}

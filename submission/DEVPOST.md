@@ -22,6 +22,8 @@ All screenshots are from the production install (2.14.0) on the shared demo site
 | 2 | `gallery-2-round-2.png` | Round 2: a temperature interlock answers the repeat, so the engineer can accept, and a 90-day watch starts. |
 | 3 | `gallery-3-repeat-found.png` | A new SCAR for the same part during the watch: the accepted SCAR shows Repeat found, with Reopen and send. |
 | 4 | `gallery-4-rovo.png` | Rovo chat with the Same Fault agent: it compares three reports in the supplier's own words, drafts the question, and asks before saving it. |
+| 5 | `gallery-5-scar-list.png` | Every SCAR in one list, with whose move it is and root causes by supplier. |
+| 6 | `diagram-how-it-works.png` | How it works: AI quotes, code checks, you decide. |
 
 ---
 
@@ -107,7 +109,7 @@ flowchart TB
     DAILY("Daily trigger ends repeat watches")
     REC[("Review records: issue property for JQL, Forge storage")]
     PANEL("Same Fault panel on the request")
-    ACT("Rovo agent and MCP tools, read only")
+    ACT("Rovo agent and MCP tools: read, and suggest a question")
   end
   SQE("Supplier quality engineer")
   ASK("Rovo chat or an MCP client")

@@ -172,7 +172,7 @@ claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c395
 | `check-8d-text` | A check of pasted 8D text. It saves nothing and cannot see attachments or history. |
 | `suggest-supplier-question` | Saves a question for the engineer to decide on. Works only while a reviewed reply has questions waiting to be sent; up to five per review. |
 
-`list-scars-needing-attention`, `get-scar-review`, `get-supplier-history` and `check-8d-text` were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method. [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) adds whole jobs for outside agents; Claude Code used it on production 2.8.0 to write a supplier review brief (`submission/proof/mcp-agent-supplier-review.txt`).
+`compare-supplier-reply` and `suggest-supplier-question` were run on production 2.14.0: the comparison was right and the question was saved, unticked (`submission/proof/mcp-compare-and-suggest.txt`). `list-scars-needing-attention`, `get-scar-review`, `get-supplier-history` and `check-8d-text` were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method. [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) adds whole jobs for outside agents; Claude Code used it on production 2.8.0 to write a supplier review brief (`submission/proof/mcp-agent-supplier-review.txt`).
 
 Example prompt: "Summarise Calder Packaging's SCAR history for our quarterly supplier review."
 

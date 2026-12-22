@@ -7,7 +7,7 @@ the production install.
 **Who:** you play a supplier quality engineer at Harbor Lane, a maker of infusion tubing sets. It's late on a Friday. The
 companies, people and replies are invented; the defect is adapted from a real recall (openFDA Z-0317-2018).
 **The line to remember:** "One answer can look fine. Three of them, side by side, can't."
-**Don't give away early:** that this is the *third time*. Keep it out of the title, the thumbnail and shots 1 to 5.
+**Don't give away early:** that this is the *third time*. Shots 1 to 3 only hint at it. Shot 4 says it.
 
 ## Timing
 
@@ -74,17 +74,20 @@ Retrained. Both closed. And here it is again."
 
 **Do:** on the request, open Rovo chat (top bar), choose the agent **Same Fault**, and type exactly
 `Review this supplier's reply against their earlier reports`. Press Enter. Cut the wait.
-**Appears:** the headline (third time, operator error, retrained after both earlier reports), then the three reports, oldest first, each
-in Calder's own words with its request key and date. Hold 3 s on the headline. Scroll slowly through the three quotes.
+**Appears** (real run, 22 Dec): **"Calder Packaging: Operator error for the third time. The fix after each of the 2 earlier reports was only
+retraining or reminders."** Then the three reports, oldest first, each in Calder's own words with its request key and date. Hold 3 s on the headline. Scroll slowly through the three quotes.
 **Sound:** no music on this shot.
 
 ### Shot 5 · It drafts the pushback, and asks first (0:50–1:12) · *Best Agents*
 **Say:** "One answer can look fine. Three, side by side, can't. It writes the question I was too tired to write. And it asks before it
 saves a thing."
 
-**Do:** hold 3 s on the drafted question. Type `Yes, save it`. Rovo shows its own confirmation: hold 2 s, then confirm.
+**Do:** scroll to the drafted question and hold 3 s. In the real run it was *"What physical interlock or control will be added to the sealer to
+prevent a run from starting before it reaches temperature, and from which date or lot will this be in place?"* Type `Yes, save it`. Rovo shows
+**Please review**: scroll to **Confirm selected**, hold 2 s, then click it.
 **Appears:** the agent says the question is saved for you to send, and that nothing has gone to the supplier.
-**Know this:** the wording differs every time. Retake if it misses the count or a quote.
+**Know this:** the wording differs a little every time, and each answer takes about 15 s: cut the waits. Retake if it misses the count or a quote.
+The full real run: `submission/proof/rovo-agent-review.txt`.
 
 ### Shot 6 · I decide what goes out (1:12–1:36) · *the human decision*
 **Say:** "On the request, its question waits next to the other gaps in this report. I tick the ones I want. I change a word. Nothing
@@ -146,8 +149,8 @@ the table of root causes. The wording differs every time; retake if it misses th
 
 1. [ ] **Delete any request you raised yourself** in a rehearsal. The reset doesn't touch those.
 2. [ ] **Reset (3 min):** Jira settings (⚙) → **Apps** → **Same Fault** → **Example data** → **Remove example data** → **Remove**, then
-   **Add example data**. Or from the repo folder:
-   `../tools/with-browser tools/browser/flow-reseed.sh "$PWD/.dev/browser/reset"`.
+   **Add example data**. Or run this from the repo folder (about 1 minute):
+   `../tools/pw tools/browser/reset-demo.mjs`.
 3. [ ] **Starting state:** six SCARs. Calder *Seal gap* **Waiting for supplier**; Kestrel **Ready to decide**; Brightwater *Leak*
    **Rest promised**; Brightwater *Resin* **Close as effective?**; two older Calder SCARs **Closed**.
 4. [ ] **MCP:** switch on with `../tools/mcp-enable "Same Fault"`, or admin.atlassian.com → Apps → Sites → your site → Connected
@@ -175,6 +178,8 @@ the table of root causes. The wording differs every time; retake if it misses th
 
 ## YouTube
 
+**Thumbnail:** [devpost/thumbnail-youtube.png](devpost/thumbnail-youtube.png) (1280 × 720). **Visibility:** Unlisted. **Made for kids:** no.
+
 **Title**
 
 ```text
@@ -198,5 +203,4 @@ Disclosures: the opening is a re-enactment. The companies, people, emails, sprea
 Quote: Elsmar Cove quality forum, Dec 2026 (elsmar.com/elsmarqualityforum/threads/92638).
 ```
 
-**Settings:** Public, not made for kids. Thumbnail: `submission/devpost/v2/thumb-youtube.png`. Then paste the link into Devpost, `README.md`
-and `submission/DEVPOST.md`.
+Paste the link into Devpost, `README.md` and `submission/DEVPOST.md`.
