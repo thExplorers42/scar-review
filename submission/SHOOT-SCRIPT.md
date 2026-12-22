@@ -120,11 +120,11 @@ is a cause given more than once. Hold 3 s.
 **Say:** "And before the quarterly review, my own AI assistant pulls Calder's whole record: what they blamed, what they fixed, in their
 words."
 
-**Client:** Claude Code in a terminal, signed in beforehand (checklist, step 4).
-**Do:** type exactly `I meet Calder Packaging tomorrow for the quarterly supplier review. Write me a one-page brief from our SCARs.`
+**Client:** Claude Code in a terminal, already signed in (checklist, step 4).
+**Do:** type exactly `I meet Calder Packaging tomorrow for the quarterly supplier review. Use Same Fault to write me a one-page brief from our SCARs, here in the chat.`
 **Appears:** the `same-fault` skill loads, then calls to `get-supplier-history`, `list-scars-needing-attention` and `get-scar-review`,
-then a one-page brief with Calder's answers quoted by SCAR. Cut the wait (a test run took about 2 minutes). Hold on the tool calls, then on
-the table of root causes. The wording differs every time; retake if it misses the repeat. A real run: `submission/proof/mcp-agent-supplier-review.txt`.
+then a one-page brief with Calder's answers quoted by SCAR. Cut the wait (about 20 seconds in the last test). Hold on the tool calls, then on
+Calder's quoted answers. Links in the brief can show the site address: blur it. The wording differs every time; retake if it misses the repeat. A real run: `submission/proof/mcp-agent-supplier-review.txt`.
 
 ### Shot 10 · Ninety days (2:28–2:40)
 **Say:** "Brightwater changed a resin without telling us. Ninety days on, no repeat. *Now* I close it."
@@ -153,10 +153,11 @@ the table of root causes. The wording differs every time; retake if it misses th
    `../tools/pw tools/browser/reset-demo.mjs`.
 3. [ ] **Starting state:** six SCARs. Calder *Seal gap* **Waiting for supplier**; Kestrel **Ready to decide**; Brightwater *Leak*
    **Rest promised**; Brightwater *Resin* **Close as effective?**; two older Calder SCARs **Closed**.
-4. [ ] **MCP:** switch on with `../tools/mcp-enable "Same Fault"`, or admin.atlassian.com → Apps → Sites → your site → Connected
-   apps → Same Fault → View app details → **Expose tools to MCP-compatible apps** → Enable. Then
-   `claude mcp add --transport http same-fault https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`,
-   copy `skills/same-fault` to `.claude/skills/` in the folder you film from, `claude`, `/mcp`, sign in, `/clear`. The sign-in page shows your email: never record it.
+4. [ ] **MCP:** the sign-in is done. Claude Code is connected to Same Fault (server `samefault`, 6 tools), and the `same-fault` skill is in
+   the folder. Start it with:
+   `cd ~/codegeist-mcp-demo && CLAUDE_CONFIG_DIR=~/claude-accounts/him claude`
+   Ask the shot 9 question once off camera, choose "don't ask again" for each `samefault` tool, then type `/clear`. The question only reads,
+   so it doesn't change the demo. If `/mcp` shows `samefault` disconnected, sign in again there, off camera: that page shows your email.
 5. [ ] **Tour:** open the list and one panel once and click **Skip**, so the tour doesn't appear mid-shot.
 6. [ ] **Props:** print `8d.html`; open `email.html` and the CSV once. Widen the CSV's columns.
 7. [ ] **Screen:** 1920 × 1080, full screen, zoom 110%, light theme, left sidebar collapsed, one tab, Do Not Disturb on. Terminal at 20 pt.
