@@ -184,7 +184,7 @@ Calder's quoted answers. Links in the brief can show the site address: blur it. 
 
 ## YouTube
 
-**Thumbnail:** [devpost/thumbnail-youtube.png](devpost/thumbnail-youtube.png) (1280 × 720). **Visibility:** Unlisted. **Made for kids:** no.
+**Thumbnail:** [devpost/thumbnail-youtube.png](devpost/thumbnail-youtube.png) (1280 × 720). **Visibility:** Public (the rules require it). **Made for kids:** no.
 
 **Title**
 
