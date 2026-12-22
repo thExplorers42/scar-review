@@ -66,6 +66,13 @@ function derived(f) {
   const issues = Object.values(f).filter((x) => x.getPanel?.scar).map(({ getPanel: v }) => ({ key: v.issueKey, fields: { summary: v.review?.summary || v.issueKey }, properties: { scar: { ...v.scar, raisedOn: '2026-12-01', digest: { rootCauses: [{ type: 'occurrence', category: 'human_error' }] } } } }));
   out.overview = { getOverview: { configured: true, projectKey: 'SQE', ...buildOverview(issues) } };
   out['panel-not-scar'] = { getPanel: { issueKey: 'SQE-99', isScar: false, couldBeScar: true, configured: true } };
+  // A question suggested over MCP, next to the drafted ones.
+  const q = Object.values(f).find((x) => x.getPanel?.scar?.state === 'needs_more');
+  if (q) {
+    const v = clone(q.getPanel);
+    v.review.findings.push({ id: 'S-1', kind: 'suggested', group: 'suggested', title: 'Suggested question', include: false, question: 'What stops the setter from choosing the wrong sealing recipe?', reason: 'SQE-52 gave the same cause.', earlierKey: 'SQE-52', suggestedBy: 'Sam Lee', suggestedAt: '2026-12-22T00:00:00.000Z' });
+    out['panel-suggested'] = { getPanel: v };
+  }
   const admin = f.admin?.getSetup;
   if (admin) {
     out['admin-fresh'] = { getSetup: { ...clone(admin), settings: { ...admin.settings, projectKey: '', serviceDeskId: '', requestTypeId: '', demo: null }, requestType: null } };

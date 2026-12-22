@@ -97,6 +97,7 @@ modules:
         - get-scar-review
         - get-supplier-history
         - check-8d-text
+        - suggest-supplier-question
       skills:
         - supplier-8d-review
   rovo:skill:
@@ -109,6 +110,7 @@ modules:
           - get-scar-review
           - get-supplier-history
           - check-8d-text
+          - suggest-supplier-question
   rovo:mcp:
     - key: scar-mcp
       name: Same Fault
@@ -117,6 +119,7 @@ modules:
         - get-scar-review
         - get-supplier-history
         - check-8d-text
+        - suggest-supplier-question
   action:
     - key: list-scars-needing-attention
       name: List SCARs needing attention
@@ -177,6 +180,32 @@ modules:
           type: string
           required: false
           description: The problem the SCAR was raised for, if known.
+    - key: suggest-supplier-question
+      name: Suggest supplier question
+      function: rovo-suggest-question
+      actionVerb: CREATE
+      description: "Save one extra question on a SCAR for the engineer to decide on. It appears unticked in the Same Fault panel and is sent only if the engineer ticks and sends it. Read get-scar-review first; don't repeat a drafted question."
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: true
+          description: The Jira key of the SCAR, for example SQE-17. Its reply must have questions waiting to be sent.
+        question:
+          title: Question
+          type: string
+          required: true
+          description: One question for the supplier, worded so it can be sent as it is. 15 to 400 characters.
+        reason:
+          title: Reason
+          type: string
+          required: true
+          description: One sentence for the engineer on why this is worth asking, based on what the tools returned.
+        earlierScarKey:
+          title: Earlier SCAR key
+          type: string
+          required: false
+          description: An earlier SCAR from the same supplier that supports the question.
   llm:
     - key: scar-llm
       model:
@@ -205,6 +234,8 @@ modules:
       handler: index.getSupplierHistory
     - key: rovo-check-8d
       handler: index.check8dText
+    - key: rovo-suggest-question
+      handler: index.suggestSupplierQuestion
 resources:
   - key: icons
     path: static/icons

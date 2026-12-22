@@ -142,7 +142,7 @@ Because of `ignoreSelf`, the triggers never see the app's own comments or transi
 
 ## 8. Rovo agent: Same Fault
 
-Open **Rovo chat** (top bar) and choose **Same Fault**. The agent only reads; sending, accepting and closing stay in the panel.
+Open **Rovo chat** (top bar) and choose **Same Fault**. The agent reads, and can save a suggested question if you ask. Sending, accepting and closing stay in the panel.
 
 | Prompt | Tool it uses | Verified |
 |---|---|---|
@@ -155,7 +155,7 @@ Proof: `submission/proof/rovo-logs.txt`, with 3 actions `ok`, `"via":"jira"`.
 
 ## 9. MCP tools ✅
 
-The endpoint is `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`. It uses OAuth with your Atlassian account, and the tools read Jira as you (`api.asUser()`).
+The endpoint is `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`. It uses OAuth with your Atlassian account, and the tools work as you (`api.asUser()`).
 
 ```bash
 claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02
@@ -168,8 +168,9 @@ claude mcp add --transport http scar-review https://mcp.atlassian.com/forge/c395
 | `get-scar-review` | One SCAR's latest review: findings with quotes, questions, what is still to come, the draft |
 | `get-supplier-history` | A supplier's root causes and fixes in their words, grouped by category (`rootCausesByCategory`), with repeats and training-only fixes |
 | `check-8d-text` | A check of pasted 8D text. It saves nothing and cannot see attachments or history. |
+| `suggest-supplier-question` | Saves a question for the engineer to decide on. Works only while a reviewed reply has questions waiting to be sent; up to five per review. |
 
-All four were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method. [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) adds whole jobs for outside agents; Claude Code used it on production 2.8.0 to write a supplier review brief (`submission/proof/mcp-agent-supplier-review.txt`).
+The first four were listed and called on production, and none returned `isError` (`submission/proof/mcp-logs.txt`). The open skill file [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) gives any MCP agent the method. [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) adds whole jobs for outside agents; Claude Code used it on production 2.8.0 to write a supplier review brief (`submission/proof/mcp-agent-supplier-review.txt`).
 
 Example prompt: "Summarise Calder Packaging's SCAR history for our quarterly supplier review."
 

@@ -1,4 +1,5 @@
-// Drafted replies to the supplier. Fixed templates only: nothing an LLM wrote is sent to a supplier.
+// Drafted replies to the supplier. The app's own questions are fixed templates: nothing its model wrote is sent.
+// A question suggested by someone's assistant is added only when the engineer ticks it (lib/suggest.js).
 import { CHECKLIST } from './rules';
 
 const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || 'there';

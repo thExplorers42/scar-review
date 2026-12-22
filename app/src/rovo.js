@@ -1,11 +1,13 @@
 // Rovo actions for the "Same Fault" agent, also exposed as MCP tools (manifest: rovo:mcp).
 //
-// Every action only reads, and reads Jira as the person asking (api.asUser), so it returns only requests they
-// can see. "check-8d-text" runs the same extraction and rules as the panel on text pasted into the chat and
+// Every action works as the person asking (api.asUser), so it reaches only requests they can see. All but one only
+// read. "suggest-supplier-question" saves a question for the engineer to decide on in the panel (see lib/suggest.js);
+// no action can send, accept or close anything. "check-8d-text" runs the same extraction and rules as the panel on text pasted into the chat and
 // saves nothing. Each handler logs one "action <name>: ok" line so `forge logs` shows real invocations.
 import api, { route } from '@forge/api';
-import { call, search } from './lib/jira';
-import { getReview, getSettings, PROP } from './lib/store';
+import { call, myself, search } from './lib/jira';
+import { getReview, getSettings, patchScar, saveSuggestion, PROP } from './lib/store';
+import { checkSuggestion, suggestionFinding, SUGGEST_STATE } from './lib/suggest';
 import { extract, verifyQuotes } from './lib/extract';
 import { applyRules } from './lib/rules';
 import { questionsDraft } from './lib/draft';
@@ -155,6 +157,7 @@ export const getScarReview = action('get-scar-review', async (payload, context, 
   const asked = review.findings.filter((f) => f.include);
   const pending = review.findings.filter((f) => f.pending);
   const answered = review.findings.filter((f) => f.resolved);
+  const suggested = review.findings.filter((f) => f.kind === 'suggested');
   const draft = questionsDraft({ issueKey, contactName: scar.contactName, findings: review.findings, senderName: '' });
   return {
     ...out,
@@ -165,6 +168,7 @@ export const getScarReview = action('get-scar-review', async (payload, context, 
     repeatAnswered: answered.length ? answered.map((f) => ({ title: f.title, earlierScars: (f.earlier?.all || [f.earlier]).map((e) => ({ key: e.key, date: e.date, quote: e.quote, outcome: e.outcome })), fixThisTime: f.resolved.quote })) : undefined,
     stillToCome: pending.map((f) => ({ title: f.title, promisedBy: f.pending.date || f.pending.when || 'no date given', supplierQuote: f.pending.quote })),
     draftMessage: asked.length ? draft : undefined,
+    suggestedQuestions: suggested.length ? suggested.map((f) => ({ question: f.question, reason: f.reason, earlierScar: f.earlierKey || undefined, suggestedBy: f.suggestedBy, status: 'waiting for the engineer to decide' })) : undefined,
     howItWasChecked: 'The model only extracted quotes from the supplier text; each quote was found in the reply, and fixed rules turned them into findings and questions.',
     whereToAct: 'Open the request and use the Same Fault panel to edit and send the questions, or to accept the response.',
   };
@@ -250,6 +254,49 @@ export const getSupplierHistory = action('get-supplier-history', async (payload,
     acceptedButFailedAgain: scars.filter((sc) => sc.samePartFailedAgainIn || sc.outcome.startsWith('accepted, then came back')).map((sc) => sc.key),
     scars,
     note: 'Root causes and fixes are the supplier\'s own words, quoted from each SCAR\'s latest review.',
+  };
+});
+
+// ---------------------------------------------------------------- suggest-supplier-question
+
+/**
+ * The only action that writes. It saves one question next to the drafted ones, unticked and marked as a suggestion.
+ * Nothing is posted on the request and nothing reaches the supplier: the engineer decides in the panel.
+ */
+export const suggestSupplierQuestion = action('suggest-supplier-question', async (payload, context, asUser) => {
+  const issueKey = issueKeyFrom(payload);
+  if (!issueKey) return { error: 'Which request? Give its key, for example SQE-17.' };
+  const issue = await call(asUser, route`/rest/api/3/issue/${issueKey}?fields=summary&properties=${PROP}`);
+  const scar = issue.properties?.[PROP];
+  if (!scar) return { error: `${issueKey} is not a supplier corrective action request.` };
+  // The app stores the suggestion as itself, so check here that the person may edit this request, as the panel does.
+  const perms = await call(asUser, route`/rest/api/3/mypermissions?issueKey=${issueKey}&permissions=EDIT_ISSUES`);
+  if (!perms?.permissions?.EDIT_ISSUES?.havePermission) return { error: `You need permission to edit ${issueKey} to suggest a question on it.` };
+  const review = await getReview(issue.id, scar.lastReviewSeq);
+  if (scar.state !== SUGGEST_STATE || !review) return { saved: false, error: `${issueKey} has no questions waiting to be sent, so there is nothing to add to. ${headline(scar, review)}` };
+
+  const checked = checkSuggestion(payload, review.findings);
+  if (checked.error) return { saved: false, error: checked.error };
+  let earlierKey = null;
+  if (String(payload.earlierScarKey || '').trim()) {
+    earlierKey = String(payload.earlierScarKey).trim().toUpperCase();
+    if (!KEY_RE.test(earlierKey) || earlierKey === issueKey) return { saved: false, error: 'earlierScarKey must be the key of another SCAR from this supplier.' };
+    // Read as the person, so a suggestion can't point at a request they can't see.
+    const earlier = await call(asUser, route`/rest/api/3/issue/${earlierKey}?fields=summary&properties=${PROP}`);
+    const theirs = earlier.properties?.[PROP]?.supplierOrgId;
+    if (!theirs || theirs !== scar.supplierOrgId) return { saved: false, error: `${earlierKey} is not a SCAR from ${scar.supplierName || 'this supplier'}.` };
+  }
+  const by = asUser ? await myself(true).then((m) => m?.displayName || '').catch(() => '') : '';
+  const finding = suggestionFinding({ ...checked, earlierKey, by, at: new Date().toISOString() });
+  await saveSuggestion(issue.id, scar.lastReviewSeq, finding);
+  if (scar.suggestRound !== (scar.round || 1)) await patchScar(issueKey, { suggestRound: scar.round || 1 });
+  return {
+    saved: true,
+    issueKey,
+    question: finding.question,
+    status: 'Saved for the engineer to decide. It is unticked and has not been sent to the supplier.',
+    whereToAct: `Open ${issueKey}, then Same Fault, then Suggested questions. Tick the question to include it, then use Send to supplier.`,
+    url: linkTo(await siteUrl(), issueKey),
   };
 });
 

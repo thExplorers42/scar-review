@@ -102,7 +102,7 @@ flowchart TB
 1. Collects every supplier reply on the request so far (customer comments, forwarded emails, and replies the engineer pasted), the questions asked last round, and the supplier's earlier SCARs (JQL on the indexed `scar` property).
 2. Calls **Forge LLM** (`claude-sonnet-5-5`) once, with a forced tool call and a JSON schema. The model only extracts: containment by location, root causes (occurrence, escape, systemic; human error or process; verified or not), actions (training, inspection, error-proofing…), effectiveness, documents, read-across, promised items and history matches. **Every item carries a verbatim quote.**
 3. **Checks every quote in code** against the supplier's text and drops anything that isn't there word for word.
-4. Applies **fixed rules** (C1–C11, Q1–Q6, H1–H2, P1–P2), each tied to a published 8D guideline, which turn the extraction into findings and questions. The questions come from templates, so nothing the model writes is sent to the supplier.
+4. Applies **fixed rules** (C1–C11, Q1–Q6, H1–H2, P1–P2), each tied to a published 8D guideline, which turn the extraction into findings and questions. The questions come from templates, so nothing the app's model writes is sent to the supplier.
 5. Saves the full record to Forge storage and a small summary to the issue property, which is indexed: `scarState = "needs_more"` works in JSM queues and filters.
 
 **The engineer decides** in the panel: untick findings, edit the draft, **Send to supplier** (a public comment as the engineer, and the request moves to Waiting for customer), **Accept** (an optional note to the supplier and a repeat watch), or **Close as effective** when the watch ends.
@@ -161,7 +161,7 @@ stateDiagram-v2
 | `jira:entityProperty` | Indexed `scar` property: `scarState`, `scarSupplier`, `scarPart`, `scarWatchUntil` and more, usable in JQL queues |
 | `trigger`, `consumer` (`@forge/events`), `scheduledTrigger` | Intake, review queue, daily end of watches |
 | `llm` (`@forge/llm`) | One extraction call per review, no external AI service |
-| `rovo:agent`, `action`, `rovo:skill`, `rovo:mcp`, `app.rovo` | The Same Fault agent, four read-only actions, the reusable `supplier-8d-review` skill, and the same actions as MCP tools |
+| `rovo:agent`, `action`, `rovo:skill`, `rovo:mcp`, `app.rovo` | The Same Fault agent, five actions (four only read), the reusable `supplier-8d-review` skill, and the same actions as MCP tools |
 | Forge storage (`@forge/kvs`) | Full review records, settings, idempotency |
 
 ### Rovo agent, skill and MCP tools
@@ -172,16 +172,18 @@ stateDiagram-v2
 | `get-scar-review` | The latest review of one SCAR: findings with quotes and questions, what's still to come, the draft |
 | `get-supplier-history` | A supplier's root causes and fixes in their own words, repeats, training-only fixes, failures after acceptance |
 | `check-8d-text` | A check of pasted 8D text against the same rules; saves nothing |
+| `suggest-supplier-question` | Saves one question for the engineer to decide on, with the reason and the earlier SCAR behind it. It waits unticked in the panel and never contacts the supplier |
 
 ### Bonus: Best app with Atlassian MCP
 
 Before a supplier review, an engineer asks their own assistant: *"I meet Calder Packaging tomorrow for the quarterly supplier review. Write me a one-page brief from our SCARs."* The assistant pulls the record through Atlassian's MCP server and shows that Calder blamed the operator twice and retrained people both times, in Calder's own words.
 
-- **Four read-only tools** (above), served by `rovo:mcp` and run as the signed-in person.
-- **An open skill for any agent:** [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) teaches three jobs: a supplier review brief, morning triage, and checking a reply before it goes into Jira. For Claude Code, copy the folder to `.claude/skills/`.
+- **Five tools** (above), served by `rovo:mcp` and run as the signed-in person. Four only read.
+- **One safe way to act.** One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends.
+- **An open skill for any agent:** [`skills/same-fault/SKILL.md`](skills/same-fault/SKILL.md) teaches four jobs: a supplier review brief, strengthening the questions before they go out, morning triage, and checking a reply before it goes into Jira. For Claude Code, copy the folder to `.claude/skills/`.
 - **Proof:** [a full run by Claude Code](submission/proof/mcp-agent-supplier-review.txt) on the production app, with every tool call and the finished brief. Repeat it with `tools/mcp/agent-run.sh`.
 
-The actions only read. Sending, accepting and closing stay in the panel, behind the engineer's click. [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) is both the Rovo skill module and an open Agent Skills file that third-party agents using the MCP tools can load.
+No action can send, accept or close anything. Sending, accepting and closing stay in the panel, behind the engineer's click. [`app/skills/supplier-8d-review/SKILL.md`](app/skills/supplier-8d-review/SKILL.md) is both the Rovo skill module and an open Agent Skills file that third-party agents using the MCP tools can load.
 
 ## Review quality
 

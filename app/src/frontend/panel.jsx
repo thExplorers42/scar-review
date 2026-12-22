@@ -46,9 +46,17 @@ const Confirm = ({ title, children, confirmLabel, onConfirm, onClose, busy, isDi
 function Finding({ f, onToggle, checked, hideTitle }) {
   return (
     <Stack space="space.075">
-      <Checkbox isChecked={checked} onChange={() => onToggle(f.id)} label={hideTitle ? 'Ask about this' : f.title} />
+      <Checkbox isChecked={checked} onChange={() => onToggle(f.id)} label={hideTitle || f.kind === 'suggested' ? 'Ask about this' : f.title} />
       {f.earlier ? <Answers f={f} /> : null}
       <Text size="small">{f.question}{f.askedBefore ? ' (Asked before.)' : ''}</Text>
+      {f.kind === 'suggested' ? (
+        <Stack space="space.050">
+          <Text size="small" color="color.text.subtle">Why: {f.reason}</Text>
+          <Text size="small" color="color.text.subtlest">
+            From {f.suggestedBy ? `${f.suggestedBy}'s` : 'an'} assistant, {fmtWhen(f.suggestedAt)}{f.earlierKey ? <> · See <Link href={`/browse/${f.earlierKey}`}>{f.earlierKey}</Link></> : null}
+          </Text>
+        </Stack>
+      ) : null}
       {f.source?.url ? (
         <Text size="small" color="color.text.subtlest">
           Based on <Tooltip content={f.source.label}><Link href={f.source.url} openNewTab>{sourceName(f.source)}</Link></Tooltip>
@@ -99,6 +107,7 @@ const ICON = {
   done: { glyph: 'check-circle', color: 'color.icon.success', label: 'Covered' },
   ask: { glyph: 'warning', color: 'color.icon.warning', label: 'Question to ask' },
   repeat: { glyph: 'error', color: 'color.icon.danger', label: 'Repeat' },
+  suggested: { glyph: 'comment', color: 'color.icon.information', label: 'Suggested' },
   later: { glyph: 'clock', color: 'color.icon.subtle', label: 'Promised for later' },
 };
 
@@ -106,7 +115,8 @@ const ICON = {
 function Steps({ view, findings, included, toggle, open, setOpen, canAsk }) {
   const flip = (id) => setOpen({ ...open, [id]: !open[id] });
   const repeats = findings.filter((f) => f.kind === 'history' && !f.resolved);
-  const askable = findings.filter((f) => !f.pending && !f.resolved && f.kind !== 'history');
+  const askable = findings.filter((f) => !f.pending && !f.resolved && f.kind !== 'history' && f.kind !== 'suggested');
+  const suggested = canAsk ? findings.filter((f) => f.kind === 'suggested') : [];
   const late = findings.filter((f) => f.pending);
   const groups = [...view.checklist.map((c) => ({ id: c.id, label: c.label })), ...(askable.some((f) => f.group === 'followup') ? [{ id: 'followup', label: 'Earlier questions' }] : [])];
   return (
@@ -137,6 +147,13 @@ function Steps({ view, findings, included, toggle, open, setOpen, canAsk }) {
             </Row>
           );
         })}
+        {suggested.length ? (
+          <Row icon={ICON.suggested} title="Suggested questions" badge={<Lozenge appearance="inprogress">{`${suggested.length} to check`}</Lozenge>} isOpen={Boolean(open.suggested)} onToggle={() => flip('suggested')}>
+            <Stack space="space.200">
+              {suggested.map((f) => <Finding key={f.id} f={f} checked={Boolean(included[f.id])} onToggle={toggle} />)}
+            </Stack>
+          </Row>
+        ) : null}
       </Stack>
     </Box>
   );

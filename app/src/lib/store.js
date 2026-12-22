@@ -1,6 +1,7 @@
 // App storage: settings and full review records in Forge KVS; the per-request state in an indexed issue property.
-import { kvs } from '@forge/kvs';
+import { kvs, WhereConditions } from '@forge/kvs';
 import { getProperty, setProperty } from './jira';
+import { withSuggestions } from './suggest';
 
 export const PROP = 'scar';
 
@@ -39,7 +40,24 @@ export async function patchScar(issueKey, patch) {
 
 export const reviewKey = (issueId, seq) => `review:${issueId}:${seq}`;
 export const saveReview = (issueId, seq, record) => kvs.set(reviewKey(issueId, seq), record);
-export const getReview = (issueId, seq) => (seq ? kvs.get(reviewKey(issueId, seq)) : null);
+
+// One key per suggested question, so an agent that sends several at once can't overwrite its own suggestions.
+const suggestionPrefix = (issueId, seq) => `suggest:${issueId}:${seq}:`;
+export const saveSuggestion = (issueId, seq, s) => kvs.set(`${suggestionPrefix(issueId, seq)}${s.id}`, s);
+export async function getSuggestions(issueId, seq) {
+  const { results } = await kvs.query().where('key', WhereConditions.beginsWith(suggestionPrefix(issueId, seq))).limit(20).getMany();
+  return (results || []).map((r) => r.value);
+}
+
+/** A review with the questions people's assistants suggested on it. A failed lookup never hides the review itself. */
+export async function getReview(issueId, seq) {
+  if (!seq) return null;
+  const [review, suggestions] = await Promise.all([
+    kvs.get(reviewKey(issueId, seq)),
+    getSuggestions(issueId, seq).catch((e) => { console.warn('suggestions not loaded', e.message); return []; }),
+  ]);
+  return withSuggestions(review, suggestions);
+}
 
 /** Returns true the first time a comment ID is seen; false after that (idempotent triggers). */
 export async function firstTimeSeen(commentId) {

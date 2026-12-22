@@ -35,11 +35,12 @@ Devpost's "elevator pitch" field takes up to 200 characters. Paste: `Blame the o
 
 ### Bonus write-up: Best app with Atlassian MCP (lead)
 
-Same Fault's `rovo:mcp` module serves four read-only tools at `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`:
+Same Fault's `rovo:mcp` module serves five tools (four only read) at `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`:
 - `list-scars-needing-attention`
 - `get-scar-review`
 - `get-supplier-history`
 - `check-8d-text`
+- `suggest-supplier-question`
 
 The job they are built for is the **quarterly supplier review**. The engineer asks their own AI assistant to "summarise Calder Packaging's SCAR history". The assistant gets back each root cause in the supplier's words, which fixes were training only, which accepted fixes failed again, and what is still open. Without it, that evidence sits in old SCARs that someone has to remember to search.
 
@@ -48,7 +49,7 @@ The tools read Jira as the signed-in person (`api.asUser()`), so they return onl
 - to quote the supplier exactly, with the SCAR key, and put repeats first;
 - to leave every decision to the engineer.
 
-Called on the **production** build through Atlassian's MCP endpoint (21 Dec 2026). A real MCP client signed in with OAuth and listed the four tools. It then called each one. `list-scars-needing-attention` put SQE-30 first: *"The problem came back during the effectiveness watch: decide whether to reopen it with the supplier."* `forge logs -e production` (`submission/proof/mcp-logs.txt`):
+Called on the **production** build through Atlassian's MCP endpoint (21 Dec 2026). A real MCP client signed in with OAuth and listed the first four tools and called each one. `list-scars-needing-attention` put SQE-30 first: *"The problem came back during the effectiveness watch: decide whether to reopen it with the supplier."* `forge logs -e production` (`submission/proof/mcp-logs.txt`):
 ```
 INFO 2026-12-21T10:24:52.145Z action list-scars-needing-attention: ok {"ms":856,"via":"chat or mcp"}
 INFO 2026-12-21T10:24:55.420Z action get-scar-review: ok {"ms":721,"via":"chat or mcp"}
@@ -60,10 +61,10 @@ INFO 2026-12-21T10:25:06.351Z action check-8d-text: ok {"ms":5341,"via":"chat or
 
 ### Bonus write-up: Best Agents
 
-The Rovo agent **Same Fault** is the engineer's memory of every supplier. It uses the same four tools as `action` modules, and its reusable `rovo:skill`, **supplier-8d-review**, holds the method. It has four conversation starters, from "Which SCARs need my attention?" to "Check an 8D reply that I paste here".
+The Rovo agent **Same Fault** is the engineer's memory of every supplier. It uses the same five tools as `action` modules, and its reusable `rovo:skill`, **supplier-8d-review**, holds the method. It has four conversation starters, from "Which SCARs need my attention?" to "Check an 8D reply that I paste here".
 
 Guard rails:
-- Every action only reads.
+- One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends.
 - Sending questions, accepting a reply and closing a SCAR stay behind the engineer's click in the panel.
 - The agent never says a reply is accepted or rejected.
 
@@ -135,7 +136,7 @@ A supplier scorecard from the indexed review data, and reading attached 8D forms
 ## Bonus prizes
 
 - **MCP:** at the quarterly supplier review, an engineer's own AI assistant pulls a supplier's SCAR history in the supplier's own words. To try it, switch the tools on once: admin.atlassian.com › Apps › Sites › your site › Connected apps › Same Fault › View app details › **Expose tools to MCP-compatible apps** › Enable. Then connect an MCP client to `https://mcp.atlassian.com/forge/c3956479-c6c4-4cde-bc7a-624dabeb1a02`.
-- **Agents:** the Rovo agent Same Fault, with four read-only actions and the reusable skill supplier-8d-review, answers "Has Calder Packaging given the same root cause before?" with quotes and SCAR keys.
+- **Agents:** the Rovo agent Same Fault, with five actions (four only read) and the reusable skill supplier-8d-review, answers "Has Calder Packaging given the same root cause before?" with quotes and SCAR keys.
 
 ![Rovo chat with the Same Fault agent: Has Calder Packaging given the same root cause before? Yes, human error twice before, with quotes from SQE-39 and SQE-38](devpost/gallery-4-rovo.png)
 

@@ -53,7 +53,7 @@ The other example SCARs show the other states. **Kestrel** is ready to accept. *
    - On a SCAR, "What is missing from the supplier's reply on this request?"
    - "Check an 8D reply that I paste here", followed by any 8D text.
 
-   The agent quotes the supplier and links each request. It only reads: sending, accepting and closing stay in the panel.
+   The agent quotes the supplier and links each request. Sending, accepting and closing stay in the panel.
 
 ## 5. MCP tools (optional, 3 minutes)
 
@@ -67,7 +67,9 @@ The other example SCARs show the other states. **Kestrel** is ready to accept. *
    Then run `/mcp` to sign in.
 3. Ask: "Summarise Calder Packaging's SCAR history for our quarterly supplier review" or "Which supplier corrective action requests need me today?"
 
-   The four tools are `list-scars-needing-attention`, `get-scar-review`, `get-supplier-history` and `check-8d-text`. They read Jira as you, so they return only requests you can see. To give a third-party agent the method as well, load the open skill file [`app/skills/supplier-8d-review/SKILL.md`](../app/skills/supplier-8d-review/SKILL.md).
+   Four tools read: `list-scars-needing-attention`, `get-scar-review`, `get-supplier-history` and `check-8d-text`. One tool writes, `suggest-supplier-question`: it saves a question next to the drafted ones, unticked and marked as a suggestion. It needs edit permission on the request, and nothing goes out unless the engineer ticks it and sends. All five work as you, so they reach only requests you can see. To give a third-party agent the method as well, load the open skill file [`app/skills/supplier-8d-review/SKILL.md`](../app/skills/supplier-8d-review/SKILL.md).
+
+4. To see the tool that writes, use a SCAR that shows *questions to send* (the golden SCAR after its first reply). Ask: "Check Calder's reply on SQE-… against their earlier SCARs. If the draft misses something important, suggest a question." Then reopen the panel: it waits under **Suggested questions**.
 
 ## If something looks off
 

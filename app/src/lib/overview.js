@@ -15,7 +15,7 @@ const fmtDay = (iso) => new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).toLoca
 export function nextStep(s, now = Date.now()) {
   const today = new Date(now).toISOString().slice(0, 10);
   switch (s.state) {
-    case 'repeat_found': return { group: 'you', rank: 1, next: s.repeat?.key ? `Check repeat ${s.repeat.key}` : 'Check the repeat' };
+    case 'repeat_found': return { group: 'you', rank: 1, next: 'Check the repeat' };
     case 'error': return { group: 'you', rank: 2, next: 'Review again' };
     case 'ready': return { group: 'you', rank: 3, next: 'Accept the response' };
     case 'needs_more': return { group: 'you', rank: 4, next: `Send ${s.questions || 0} question${s.questions === 1 ? '' : 's'}` };

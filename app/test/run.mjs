@@ -15,7 +15,7 @@ for (const f of fs.readdirSync(lib)) {
   fs.writeFileSync(path.join(tmp, f.replace(/\.js$/, '.mjs')), src);
 }
 fs.writeFileSync(path.join(tmp, 'stub-llm.mjs'), 'export const chat = async () => { throw new Error("no llm in tests"); };');
-fs.writeFileSync(path.join(tmp, 'stub-kvs.mjs'), 'const m = new Map(); export const kvs = { get: async (k) => m.get(k) ?? null, set: async (k, v) => { m.set(k, v); } };');
+fs.writeFileSync(path.join(tmp, 'stub-kvs.mjs'), 'const m = new Map(); export const kvs = { get: async (k) => m.get(k) ?? null, set: async (k, v) => { m.set(k, v); }, query: () => { let p = ""; const q = { where: (_, c) => { p = c; return q; }, limit: () => q, getMany: async () => ({ results: [...m].filter(([k]) => k.startsWith(p)).map(([key, value]) => ({ key, value })) }) }; return q; } }; export const WhereConditions = { beginsWith: (v) => v };');
 fs.writeFileSync(path.join(tmp, 'stub-api.mjs'), 'export const route = (s, ...v) => s.raw.map((x, i) => x + (v[i] ?? "")).join(""); export default { asApp: () => ({}), asUser: () => ({}) };');
 
 const imp = (m) => import(pathToFileURL(path.join(tmp, `${m}.mjs`)).href);
@@ -216,6 +216,34 @@ ok(draft.startsWith('Hello Dana,') && /\n1\. /.test(draft) && draft.endsWith('Sa
   ok(o.rows[1].next === 'Send 1 question' && o.rows[2].next === 'Waiting 2 days', 'overview: next step in plain words');
   ok(nextStep({ state: 'awaiting_reply', lastSentAt: '2027-01-02T09:00:00Z' }, now).group === 'you' && nextStep({ state: 'waiting_for_rest', promisedBy: '2027-01-19' }, now).group === 'you' && nextStep({ state: 'waiting_for_rest', promisedBy: '2027-01-20' }, now).group === 'supplier', 'overview: a silent supplier or a missed date needs the engineer');
   ok(journey('ready').map((x) => x.status).join() === 'visited,visited,current,unvisited,unvisited' && journey('closed').every((x) => x.status === 'visited'), 'progress steps follow the state');
+}
+
+// Questions suggested by an outside assistant.
+{
+  const { checkSuggestion, suggestionFinding, withSuggestions, suggestionId } = await imp('suggest');
+  const store = await imp('store');
+  const drafted = { id: 'C1', kind: 'missing', include: true, group: 'cause', question: 'Why was the defect made?' };
+  const review = { seq: 1, findings: [drafted] };
+  const good = { question: 'What stops the setter from choosing the wrong sealing recipe?', reason: 'SQE-2 gave the same cause and only retrained the setter.' };
+  const at = '2026-12-22T00:00:00.000Z';
+  ok(!checkSuggestion(good, review.findings).error, 'suggest: a full question with a reason is accepted');
+  ok([{ ...good, question: 'Why?' }, { ...good, question: 'x'.repeat(401) }, { question: good.question }].every((x) => checkSuggestion(x, []).error), 'suggest: too short, too long or without a reason is refused');
+  ok(/already in the draft/.test(checkSuggestion({ ...good, question: ' why was the DEFECT  made? ' }, review.findings).error || ''), 'suggest: a drafted question is refused');
+  const s1 = suggestionFinding({ ...good, earlierKey: 'SQE-2', by: 'Sam', at });
+  ok(s1.include === false && s1.kind === 'suggested', 'suggest: saved unticked');
+  ok(suggestionId('What  now, then?') === suggestionId('what now then'), 'suggest: same wording gives the same id');
+  const merged = withSuggestions(review, [s1]);
+  ok(merged.findings.length === 2 && withSuggestions(merged, [s1]).findings.length === 2, 'suggest: merged into the review once');
+  ok(/already been suggested/.test(checkSuggestion(good, merged.findings).error || ''), 'suggest: the same suggestion twice is refused');
+  const five = [1, 2, 3, 4, 5].map((n) => suggestionFinding({ ...good, question: `Suggested question number ${n}?`, at }));
+  ok(checkSuggestion(good, five).error, 'suggest: at most five wait at once');
+  ok(!questionsDraft({ issueKey: 'SQE-1', findings: merged.findings }).includes(good.question), 'suggest: not in the message until ticked');
+  ok(questionsDraft({ issueKey: 'SQE-1', findings: merged.findings.map((f) => ({ ...f, include: true })) }).includes(good.question), 'suggest: in the message once ticked');
+  await store.saveReview('9', 1, review);
+  await Promise.all(five.map((f) => store.saveSuggestion('9', 1, f)));
+  ok((await store.getReview('9', 1)).findings.length === 6, 'suggest: several saved at once all survive');
+  await store.saveReview('9', 11, review);
+  ok((await store.getReview('9', 11)).findings.length === 1, 'suggest: reviews 1 and 11 are not mixed up');
 }
 
 // The tour opens once per person and screen.

@@ -4,7 +4,7 @@ import { addComment, getComments, getIssue, getRequest, linkIssues, organization
 import { extract, verifyQuotes, REVIEW_MODEL } from './extract';
 import { applyRules } from './rules';
 import { checklistComment, questionsDraft } from './draft';
-import { getScar, getSettings, nextSeq, patchScar, saveReview } from './store';
+import { getScar, getSettings, getSuggestions, nextSeq, patchScar, saveReview, saveSuggestion } from './store';
 
 /** States in which a new supplier reply is reviewed automatically. */
 export const OPEN_STATES = ['awaiting_reply', 'reviewing', 'needs_more', 'waiting_for_rest', 'ready', 'error', 'reopened'];
@@ -249,6 +249,12 @@ export async function runReview(issueKey, { reason = 'reply', force = false, sto
   };
   record.totalMs = Date.now() - t0;
   await saveReview(issue.id, seq, record);
+  // Suggested questions the engineer hasn't decided on yet move to the new review of the same round.
+  if (result.verdict === 'needs_more' && scar.state !== 'awaiting_reply' && scar.lastReviewSeq && (scar.suggestRound || 0) === (scar.round || 1)) {
+    try {
+      for (const s of await getSuggestions(issue.id, scar.lastReviewSeq)) await saveSuggestion(issue.id, seq, s);
+    } catch (e) { console.warn('suggestions not carried over', e.message); }
+  }
 
   // A newer review may have finished first; never overwrite it with an older one.
   const latest = (await getScar(issueKey)) || {};

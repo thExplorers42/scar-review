@@ -2,7 +2,7 @@
 name: supplier-8d-review
 description: Review supplier corrective action requests (SCARs) in Jira Service Management. Use it to find the SCARs that need the quality engineer now, explain what a supplier's 8D reply is missing with the supplier's exact words, show a supplier's history of root causes and fixes, or check 8D text that the user pastes.
 license: MIT
-allowed-tools: list-scars-needing-attention get-scar-review get-supplier-history check-8d-text
+allowed-tools: list-scars-needing-attention get-scar-review get-supplier-history check-8d-text suggest-supplier-question
 metadata:
   app: Same Fault
   domain: supplier quality, 8D, CAPA
@@ -10,7 +10,7 @@ metadata:
 
 # Supplier 8D review
 
-A SCAR is a Jira Service Management request that asks a supplier to contain a quality problem, find its root cause and fix it. The supplier usually answers with an 8D report. Same Fault checks each reply against the 8D steps, quotes the supplier's own words and drafts follow-up questions for the supplier quality engineer. These tools read that work; they never change a request.
+A SCAR is a Jira Service Management request that asks a supplier to contain a quality problem, find its root cause and fix it. The supplier usually answers with an 8D report. Same Fault checks each reply against the 8D steps, quotes the supplier's own words and drafts follow-up questions for the supplier quality engineer. Four tools only read. One, `suggest-supplier-question`, saves a question for the engineer to decide on; it never contacts the supplier.
 
 ## Pick the tool
 
@@ -19,6 +19,7 @@ A SCAR is a Jira Service Management request that asks a supplier to contain a qu
 | What needs them today, or a supplier's open SCARs | `list-scars-needing-attention` | `supplier` (optional, part of the name), `limit` (1 to 25) |
 | What a reply covers or misses, the drafted questions, what is still to come | `get-scar-review` | `issueKey`, such as `SQE-17`. In Jira, leave it empty to use the request being viewed. |
 | Whether a supplier has given the same root cause or fix before | `get-supplier-history` | `supplier` name, or `issueKey` of one of their SCARs |
+| To add a question the draft misses | `suggest-supplier-question` | `issueKey`, `question`, `reason`, and `earlierScarKey` if an earlier SCAR supports it |
 | A check of 8D text that isn't in Jira yet | `check-8d-text` | `replyText`: the full text, unchanged. `problem` if known. |
 
 In an MCP client, use the tools of the "Same Fault" server whose names contain these keys.
@@ -33,6 +34,15 @@ In an MCP client, use the tools of the "Same Fault" server whose names contain t
   - `replySummary` is written by the model. Call it a summary, never a quote.
 - `get-supplier-history` returns each SCAR's `rootCauses` and `fixes` in the supplier's words, plus `rootCauseCounts`, `fixedByTrainingOnly` and `acceptedButFailedAgain`.
 - `check-8d-text` returns a `verdict`, `findings` and `stillToCome`. It saves nothing. It cannot see attachments or supplier history, so say that a SCAR in Jira gets the full review.
+
+- `suggest-supplier-question` returns `saved: true`, or `error` with the reason nothing was saved. The question then waits, unticked, under **Suggested questions** in the panel.
+
+## Suggest a question
+
+Use `suggest-supplier-question` only when the user asks you to add or suggest one.
+1. Call `get-scar-review` first. Skip anything already in `findings` or `suggestedQuestions`.
+2. Ask one thing, politely, in words that could go to the supplier unchanged. Base it on what the tools returned.
+3. Afterwards, say the question is saved for the engineer and has not been sent.
 
 ## Answer well
 

@@ -1,7 +1,7 @@
 // The SCAR list under Queues: what needs the engineer, what is with suppliers, and why parts keep failing.
 import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconciler, {
-  Box, Button, DynamicTable, EmptyState, Heading, HorizontalStackBarChart, Inline, Link, Pressable, SectionMessage, Spinner, Stack, xcss,
+  Box, Button, DynamicTable, EmptyState, Heading, Inline, Link, Lozenge, Pressable, SectionMessage, Spinner, Stack, xcss,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 import { Spot, Text, StateLozenge, TourCard, fmtDate, useTour } from './common';
@@ -21,7 +21,29 @@ const TOUR = [
 const tile = { padding: 'space.200', borderRadius: 'radius.medium', borderWidth: 'border.width', borderStyle: 'solid', width: '168px' };
 const tileOff = xcss({ ...tile, borderColor: 'color.border', backgroundColor: 'elevation.surface', ':hover': { backgroundColor: 'elevation.surface.hovered' } });
 const tileOn = xcss({ ...tile, borderColor: 'color.border.selected', backgroundColor: 'color.background.selected' });
-const chartBox = xcss({ maxWidth: '880px' });
+// Root-cause bars: one unit of width per SCAR. Red means the supplier gave the same cause again, as in the panel.
+const UNIT = 96;
+const MAX_UNITS = 6;
+const supplierCol = xcss({ width: '176px' });
+const causeCol = xcss({ width: '152px' });
+const bar = (n, repeated) => xcss({ width: `${Math.min(n, MAX_UNITS) * UNIT}px`, height: '20px', borderRadius: 'radius.small', backgroundColor: repeated ? 'color.background.danger.bold' : 'color.background.information.bold' });
+
+/** How often each supplier gave the same kind of root cause. Counts are small whole numbers, so each bar is labelled. */
+function Causes({ items }) {
+  return (
+    <Stack space="space.100">
+      {items.map((c, i) => (
+        <Inline key={`${c.supplier} ${c.cause}`} space="space.150" alignBlock="center">
+          <Box xcss={supplierCol}><Text>{items[i - 1]?.supplier === c.supplier ? '' : c.supplier}</Text></Box>
+          <Box xcss={causeCol}><Text color="color.text.subtle">{c.cause}</Text></Box>
+          <Box xcss={bar(c.count, c.count > 1)} />
+          <Text weight="medium">{`${c.count} SCAR${c.count === 1 ? '' : 's'}`}</Text>
+          {c.count > 1 ? <Lozenge appearance="removed">Repeat</Lozenge> : null}
+        </Inline>
+      ))}
+    </Stack>
+  );
+}
 
 const HEAD = {
   cells: [
@@ -76,7 +98,7 @@ const App = () => {
   return (
     <Stack space="space.300">
       <Inline spread="space-between" alignBlock="center">
-        <Heading size="medium">Supplier corrective actions</Heading>
+        <Text color="color.text.subtle">Every supplier corrective action request (SCAR) you can see.</Text>
         <Button appearance="subtle" onClick={tour.start}>Take the tour</Button>
       </Inline>
       <TourCard tour={tour} />
@@ -99,11 +121,9 @@ const App = () => {
       </Spot>
       {data.causes.length ? (
         <Spot tour={tour} id="causes">
-          <Stack space="space.100">
-            <Heading size="small">Root causes by supplier</Heading>
-            <Box xcss={chartBox}>
-              <HorizontalStackBarChart data={data.causes} xAccessor="supplier" yAccessor="count" colorAccessor="cause" height={280} showBorder={false} hideMenu />
-            </Box>
+          <Stack space="space.150">
+            <Heading size="medium">Root causes by supplier</Heading>
+            <Causes items={data.causes} />
           </Stack>
         </Spot>
       ) : null}
